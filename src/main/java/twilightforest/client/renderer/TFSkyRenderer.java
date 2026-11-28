@@ -7,7 +7,6 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -40,35 +39,28 @@ public class TFSkyRenderer implements AutoCloseable {
 		event.getRenderState().setRenderData(RENDER_DARK_DISC, shouldDarkenSky(event.getLevel(), event.getDeltaTracker().getGameTimeDeltaTicks()));
 	}
 
-	// [VanillaCopy] LevelRenderer.addSkyPass's overworld branch, without sun/moon/sunrise/sunset, using our own stars at full brightness, and lowering void horizon threshold height from getHorizonHeight (63) to 0
-	public boolean renderSky(LevelRenderState level, SkyRenderState sky, Matrix4fc modelmatrix, Runnable setupFog) {
+	// [VanillaCopy] of the overworld branch from SkyRenderer#render(...) with our own stars and custom height check for the void sky
+	public boolean renderSky(LevelRenderState levelRenderState, SkyRenderState skyRenderState, Matrix4fc modelViewMatrix, GpuBufferSlice skyFog) {
 		LevelRenderer levelRenderer = Minecraft.getInstance().levelRenderer;
+		GameRenderer gameRenderer = Minecraft.getInstance().gameRenderer;
 
-		setupFog.run();
+		RenderSystem.setShaderFog(skyFog);
 
-		PoseStack posestack = new PoseStack();
-		//TF: all unused
-//		float f = this.level.getSunAngle(partialTick);
-//		float f1 = this.level.getTimeOfDay(partialTick);
-//		float f2 = 1.0F - this.level.getRainLevel(partialTick);
-//		float f3 = this.level.getStarBrightness(partialTick) * f2;
-//		int i = dimensionspecialeffects.getSunriseOrSunsetColor(f1);
-//		int j = this.level.getMoonPhase();
-		levelRenderer.skyRenderer.renderSkyDisc(sky.skyColor);
-		//TF: snip out sunrise and sunset coloring
-//		if (dimensionspecialeffects.isSunriseOrSunset(f1)) {
-//			levelRenderer.skyRenderer.renderSunriseAndSunset(posestack, multibuffersource$buffersource, f, i);
-//		}
+		GpuTextureView colorTexture = gameRenderer.mainRenderTarget().getColorTextureView();
+		GpuTextureView depthTexture = gameRenderer.mainRenderTarget().getDepthTextureView();
 
-		//TF: replace sun, moon, and star rendering method with our own star renderer
-		//rotation is from SkyRenderer.renderSunMoonAndStars
-		posestack.pushPose();
-		posestack.rotate(Axis.YP.rotationDegrees(-90.0F));
-		renderStars(posestack);
-		posestack.popPose();
-		//TF: use custom height checks for the void sky as vanilla hardcodes to 63
-		if (Boolean.TRUE.equals(level.getRenderData(RENDER_DARK_DISC))) {
-			levelRenderer.skyRenderer.renderDarkDisc();
+		try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Twilight Forest Sky", colorTexture, Optional.empty(), depthTexture, OptionalDouble.empty())) {
+			PoseStack poseStack = new PoseStack();
+			levelRenderer.skyRenderer.renderSkyDisc(renderPass, skyRenderState.skyColor);
+			// TF: Use our own method for stars, rotation is taken from SkyRenderer#renderSunMoonAndStars(...)
+			poseStack.pushPose();
+			poseStack.rotateDegrees(Axis.YP, -90.0F);
+			renderStars(renderPass, poseStack);
+			poseStack.popPose();
+			// TF: Use custom height checks for the void sky as vanilla hardcodes to 63
+			if (Boolean.TRUE.equals(levelRenderState.getRenderData(RENDER_DARK_DISC))) {
+				levelRenderer.skyRenderer.renderDarkDisc(renderPass);
+			}
 		}
 
 		return true;
@@ -78,28 +70,23 @@ public class TFSkyRenderer implements AutoCloseable {
 		return Minecraft.getInstance().player.getEyePosition(partialTicks).y - level.getMinY() < 0.0;
 	}
 
-	//[VanillaCopy] of SkyRenderer.renderStars, using our own buffer instead. Coloring was also removed as the stars are always fully bright
-	private void renderStars(PoseStack stack) {
-		Matrix4fStack matrix = RenderSystem.getModelViewStack();
-		matrix.pushMatrix();
-		matrix.mul(stack.last().pose());
-		RenderPipeline renderPipeline = RenderPipelines.STARS;
-		GpuTextureView colorTexture = Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTextureView();
-		GpuTextureView depthTexture = Minecraft.getInstance().gameRenderer.mainRenderTarget().getDepthTextureView();
-		GpuBuffer indices = this.starIndices.getBuffer(this.starIndexCount);
-		GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(new Matrix4f(matrix));
-		try (RenderPass renderPass = RenderSystem.getDevice()
-				.createCommandEncoder()
-				.createRenderPass(() -> "Stars", colorTexture, Optional.empty(), depthTexture, OptionalDouble.empty())) {
-			renderPass.setPipeline(RenderSystem.getCompiledPipeline(renderPipeline));
-			RenderSystem.bindDefaultUniforms(renderPass);
-			renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-			renderPass.setVertexBuffer(0, this.starBuffer.slice());
-			renderPass.setIndexBuffer(indices, this.starIndices.type());
-			renderPass.drawIndexed(starIndexCount, 1, 0, 0, 0);
-		}
-
-		matrix.popMatrix();
+	// [VanillaCopy] of SkyRenderer#renderStars(...) that uses our own buffer and star brightness
+	private void renderStars(RenderPass renderPass, PoseStack poseStack) {
+		Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
+		modelViewStack.pushMatrix();
+		modelViewStack.mul(poseStack.last().pose());
+		GpuBuffer indexBuffer = starIndices.getBuffer(starIndexCount);
+		// TF: Stars are always full bright
+		GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(new Matrix4f(modelViewStack));
+		renderPass.pushDebugGroup(() -> "Twilight Forest Stars");
+		renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.STARS));
+		RenderSystem.bindDefaultUniforms(renderPass);
+		renderPass.setUniform("DynamicTransforms", dynamicTransforms);
+		renderPass.setVertexBuffer(0, starBuffer.slice());
+		renderPass.setIndexBuffer(indexBuffer, starIndices.type());
+		renderPass.drawIndexed(starIndexCount, 1, 0, 0, 0);
+		renderPass.popDebugGroup();
+		modelViewStack.popMatrix();
 	}
 
 	// [VanillaCopy] of SkyRenderer.buildStars but with double the number of them
