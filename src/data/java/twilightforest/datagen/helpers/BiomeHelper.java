@@ -6,6 +6,7 @@ import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.placement.AquaticPlacements;
 import net.minecraft.data.worldgen.placement.MiscOverworldPlacements;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.attribute.AmbientParticle;
@@ -81,7 +82,7 @@ public abstract class BiomeHelper {
 			.temperature(0.7F)
 			.downfall(0.8F)
 			.putAttributes(defaultEnvironmentBuilder()
-				.set(EnvironmentAttributes.WATER_FOG_COLOR, 0x005522)
+				.set(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x005522))
 				.set(EnvironmentAttributes.AMBIENT_PARTICLES, List.of(new AmbientParticle(TFParticleType.WANDERING_FIREFLY.get(), 0.001F)))
 				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(new BiomeSpecialEffects.Builder().waterColor(0x005522).build())
@@ -234,9 +235,9 @@ public abstract class BiomeHelper {
 			.temperature(0.5F)
 			.downfall(1.0F)
 			.putAttributes(EnvironmentAttributeMap.builder()
-				.set(EnvironmentAttributes.FOG_COLOR, 0x827391)
-				.set(EnvironmentAttributes.WATER_FOG_COLOR, 0xBC8857)
-				.set(EnvironmentAttributes.SKY_COLOR, 0x20224A)
+				.set(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x827391))
+				.set(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0xBC8857))
+				.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x20224A))
 				.set(EnvironmentAttributes.FOG_START_DISTANCE, 16.0F)
 				.set(EnvironmentAttributes.FOG_END_DISTANCE, 64.0F)
 				.set(EnvironmentAttributes.SKY_FOG_END_DISTANCE, 64.0F))
@@ -322,7 +323,7 @@ public abstract class BiomeHelper {
 			.temperature(1.0F)
 			.downfall(0.2F)
 			.putAttributes(defaultEnvironmentBuilderNoParticles()
-				.set(EnvironmentAttributes.CLOUD_COLOR, 0)
+				.set(EnvironmentAttributes.CLOUD_COLOR, ARGB.vector4fFromARGB32(0))
 				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.3F))
 			.specialEffects(defaultAmbientBuilder().build())
 			.mobSpawnSettings(new MobSpawnSettings.Builder()
@@ -448,9 +449,9 @@ public abstract class BiomeHelper {
 			.temperature(0.8F)
 			.downfall(0.9F)
 			.putAttributes(EnvironmentAttributeMap.builder()
-				.set(EnvironmentAttributes.FOG_COLOR, 0x003F21)
-				.set(EnvironmentAttributes.WATER_FOG_COLOR, 0x95B55F)
-				.set(EnvironmentAttributes.SKY_COLOR, 0x002112))
+				.set(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x003F21))
+				.set(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x95B55F))
+				.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x002112)))
 				.modifyAttribute(EnvironmentAttributes.WATER_FOG_END_DISTANCE, FloatModifier.MULTIPLY, 0.85F)
 			.specialEffects(defaultAmbientBuilder()
 				.grassColorOverride(0x5C694E)
@@ -487,9 +488,9 @@ public abstract class BiomeHelper {
 			.temperature(1.0F)
 			.downfall(0.4F)
 			.putAttributes(EnvironmentAttributeMap.builder()
-				.set(EnvironmentAttributes.FOG_COLOR, 0x380A00)
-				.set(EnvironmentAttributes.WATER_FOG_COLOR, 0x6C2C2C)
-				.set(EnvironmentAttributes.SKY_COLOR, 0x002112)
+				.set(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x380A00))
+				.set(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x6C2C2C))
+				.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x002112))
 				.set(EnvironmentAttributes.SNOW_GOLEM_MELTS, true)
 				.set(EnvironmentAttributes.AMBIENT_PARTICLES, List.of(new AmbientParticle(ParticleTypes.WHITE_ASH, 0.015f))))
 				.modifyAttribute(EnvironmentAttributes.WATER_FOG_END_DISTANCE, FloatModifier.MULTIPLY, 0.85F)
@@ -512,8 +513,8 @@ public abstract class BiomeHelper {
 			.temperature(0.7F)
 			.downfall(0.8F)
 			.putAttributes(EnvironmentAttributeMap.builder()
-				.set(EnvironmentAttributes.FOG_COLOR, 0x000000)
-				.set(EnvironmentAttributes.SKY_COLOR, 0x000000)
+				.set(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0))
+				.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0))
 				.set(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0.0F)
 				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.05F))
 			.specialEffects(defaultAmbientBuilder()
@@ -544,9 +545,9 @@ public abstract class BiomeHelper {
 
 	public static Biome.BiomeBuilder darkForestCenter(HolderGetter<PlacedFeature> featureGetter, HolderGetter<WorldCarver> carverGetter) {
 		return darkForest(featureGetter, carverGetter)
-			.setAttribute(EnvironmentAttributes.FOG_COLOR, 0x493000)
+			.setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x493000))
 			.setAttribute(EnvironmentAttributes.SKY_LIGHT_FACTOR, Timelines.NIGHT_SKY_LIGHT_FACTOR)
-			.setAttribute(EnvironmentAttributes.CLOUD_COLOR, 0)
+			.setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.vector4fFromARGB32(0))
 			.specialEffects(defaultAmbientBuilder()
 				.grassColorOverride(0x667540)
 				.foliageColorOverride(0xF9821E)
@@ -575,8 +576,8 @@ public abstract class BiomeHelper {
 			.temperature(0.09F)
 			.downfall(0.9F)
 			.putAttributes(EnvironmentAttributeMap.builder()
-				.set(EnvironmentAttributes.FOG_COLOR, 0xFFFFFF)
-				.set(EnvironmentAttributes.SKY_COLOR, 0x808080)
+				.set(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0xFFFFFF))
+				.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x808080))
 				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.05F))
 			.specialEffects(defaultAmbientBuilder()
 				.foliageColorOverride(0xFFFFFF)
@@ -600,8 +601,8 @@ public abstract class BiomeHelper {
 			.temperature(0.08F)
 			.downfall(0.1F)
 			.putAttributes(EnvironmentAttributeMap.builder()
-				.set(EnvironmentAttributes.FOG_COLOR, 0x361F88)
-				.set(EnvironmentAttributes.SKY_COLOR, 0x130D28)
+				.set(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x361F88))
+				.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x130D28))
 				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(defaultAmbientBuilder()
 				.foliageColorOverride(0xFFFFFF)
@@ -749,9 +750,9 @@ public abstract class BiomeHelper {
 
 	public static EnvironmentAttributeMap.Builder defaultEnvironmentBuilderNoParticles() {
 		return EnvironmentAttributeMap.builder()
-			.set(EnvironmentAttributes.FOG_COLOR, 0xC0FFD8)
-			.set(EnvironmentAttributes.WATER_FOG_COLOR, 0x050533)
-			.set(EnvironmentAttributes.SKY_COLOR, 0x20224A);
+			.set(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0xC0FFD8))
+			.set(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x050533))
+			.set(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x20224A));
 	}
 
 	// Defaults
