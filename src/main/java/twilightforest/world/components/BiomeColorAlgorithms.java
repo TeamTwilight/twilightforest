@@ -51,17 +51,17 @@ public class BiomeColorAlgorithms {
 	}
 
 	public int darkForestCenterGrass(double x, double z) {
-		double noise = Biome.TEMPERATURE_NOISE.getValue(x * 0.0225D, z * 0.0225D, false); //TODO: Check
+		double noise = Biome.TEMPERATURE_NOISE.get(x * 0.0225D, z * 0.0225D); //TODO: Check
 		return noise < -0.2D ? 0xFF667540 : 0xFF554114;
 	}
 
 	public int darkForestCenterFoliage(double x, double z) {
-		double noise = (Biome.TEMPERATURE_NOISE.getValue(x * 0.0225D, z * 0.0225D, false) + 1D) / 2D;
+		double noise = (Biome.TEMPERATURE_NOISE.get(x * 0.0225D, z * 0.0225D) + 1D) / 2D;
 		return noise < -0.1D ? 0xFFF9821E : 0xFFE94E14;
 	}
 
 	public double spookyNoise(double x, double z) {
-		return (Biome.TEMPERATURE_NOISE.getValue(x * 0.0225D, z * 0.0225D, false) + 1D) / 2D;
+		return (Biome.TEMPERATURE_NOISE.get(x * 0.0225D, z * 0.0225D) + 1D) / 2D;
 	}
 
 	public int spookyGrass(double x, double z) {
