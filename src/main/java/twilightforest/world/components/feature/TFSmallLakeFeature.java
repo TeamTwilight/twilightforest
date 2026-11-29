@@ -12,13 +12,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import org.jspecify.annotations.Nullable;
 import twilightforest.tags.TFBlockTags;
 
 import java.util.Optional;
 
 @SuppressWarnings("deprecation")
-public record TFSmallLakeFeature(BlockStateProvider fluid, @Nullable BlockStateProvider barrier, @Nullable BlockStateProvider ice) implements Feature {
+public record TFSmallLakeFeature(BlockStateProvider fluid, Optional<BlockStateProvider> barrier, Optional<BlockStateProvider> ice) implements Feature {
 
 	private static final BlockState AIR = Blocks.CAVE_AIR.defaultBlockState();
 
@@ -28,11 +27,9 @@ public record TFSmallLakeFeature(BlockStateProvider fluid, @Nullable BlockStateP
 			.forGetter(TFSmallLakeFeature::fluid),
 		BlockStateProvider.DIRECT_CODEC
 			.optionalFieldOf("barrier")
-			.xmap(optional -> optional.orElse(null), Optional::ofNullable)
 			.forGetter(TFSmallLakeFeature::barrier),
 		BlockStateProvider.DIRECT_CODEC
 			.optionalFieldOf("ice")
-			.xmap(optional -> optional.orElse(null), Optional::ofNullable)
 			.forGetter(TFSmallLakeFeature::ice)
 	).apply(instance, TFSmallLakeFeature::new));
 
@@ -101,7 +98,7 @@ public record TFSmallLakeFeature(BlockStateProvider fluid, @Nullable BlockStateP
 				}
 			}
 
-			BlockState iceState = ice() != null ? ice().getState(worldGenLevel, randomSource, blockPos) : null;
+			BlockState iceState = ice().isPresent() ? ice().orElseThrow().getState(worldGenLevel, randomSource, blockPos) : null;
 
 			for (int x = 0; x < 16; x++) {
 				for (int z = 0; z < 16; z++) {
@@ -129,8 +126,8 @@ public record TFSmallLakeFeature(BlockStateProvider fluid, @Nullable BlockStateP
 				}
 			}
 
-			if (barrier() != null) {
-				BlockState barrierState = barrier().getState(worldGenLevel, randomSource, blockPos);
+			if (barrier().isPresent()) {
+				BlockState barrierState = barrier().orElseThrow().getState(worldGenLevel, randomSource, blockPos);
 				if (!barrierState.isAir()) {
 					for (int x = 0; x < 16; x++) {
 						for (int z = 0; z < 16; z++) {

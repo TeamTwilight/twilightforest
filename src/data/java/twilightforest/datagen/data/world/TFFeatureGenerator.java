@@ -101,9 +101,9 @@ public class TFFeatureGenerator {
         HolderGetter<Feature> features = context.lookup(Registries.FEATURE);
 		HolderGetter<BlockStateProvider> blockStateProviders = context.lookup(Registries.BLOCK_STATE_PROVIDER);
 		Holder<BlockStateProvider> belowTrunkProvider = blockStateProviders.getOrThrow(BlockStateProviders.SOIL_BENEATH_TREE);
-        context.register(TFFeatures.LAKE_LAVA, new TFSmallLakeFeature(BlockStateProvider.of(Blocks.LAVA), BlockStateProvider.of(Blocks.STONE), null));
-        context.register(TFFeatures.LAKE_WATER, new TFSmallLakeFeature(BlockStateProvider.of(Blocks.WATER), null, null));
-        context.register(TFFeatures.LAKE_FROZEN, new TFSmallLakeFeature(BlockStateProvider.of(Blocks.WATER), null, BlockStateProvider.of(Blocks.ICE)));
+        context.register(TFFeatures.LAKE_LAVA, new TFSmallLakeFeature(BlockStateProvider.of(Blocks.LAVA), Optional.of(BlockStateProvider.of(Blocks.STONE)), Optional.empty()));
+        context.register(TFFeatures.LAKE_WATER, new TFSmallLakeFeature(BlockStateProvider.of(Blocks.WATER), Optional.empty(), Optional.empty()));
+        context.register(TFFeatures.LAKE_FROZEN, new TFSmallLakeFeature(BlockStateProvider.of(Blocks.WATER), Optional.empty(), Optional.of(BlockStateProvider.of(Blocks.ICE))));
 
         registerTemplateFeatures(context);
 
