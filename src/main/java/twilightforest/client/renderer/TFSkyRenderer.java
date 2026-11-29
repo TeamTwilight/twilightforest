@@ -50,6 +50,7 @@ public class TFSkyRenderer implements AutoCloseable {
 		GpuTextureView depthTexture = gameRenderer.mainRenderTarget().getDepthTextureView();
 
 		try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Twilight Forest Sky", colorTexture, Optional.empty(), depthTexture, OptionalDouble.empty())) {
+			RenderSystem.bindDefaultUniforms(renderPass);
 			PoseStack poseStack = new PoseStack();
 			levelRenderer.skyRenderer.renderSkyDisc(renderPass, skyRenderState.skyColor);
 			// TF: Use our own method for stars, rotation is taken from SkyRenderer#renderSunMoonAndStars(...)
