@@ -45,7 +45,7 @@ public class TFBlockInteractLoot implements LootTableSubProvider {
 			LootTable.lootTable().withPool(
 				LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
-					.add(LootItem.lootTableItem(TFItems.LIVEROOT).apply(ApplyBonusCount.addOreBonusCount(output.holderLookup(Registries.ENCHANTMENT).orElseThrow().getOrThrow(Enchantments.FORTUNE))))
+					.add(LootItem.lootTableItem(TFItems.LIVEROOT).apply(ApplyBonusCount.addOreBonusCount(output.lookup(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))
 					.when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(output.lookup(Registries.ITEM), ItemTags.AXES)))
 			)
 		);

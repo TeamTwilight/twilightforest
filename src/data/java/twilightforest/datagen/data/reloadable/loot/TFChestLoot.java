@@ -1,6 +1,6 @@
 package twilightforest.datagen.data.reloadable.loot;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.effect.MobEffects;
@@ -33,7 +33,7 @@ public class TFChestLoot implements LootTableSubProvider {
 
 	@Override
 	public void run() {
-		HolderLookup<Enchantment> lookup = output.holderLookup(Registries.ENCHANTMENT).orElseThrow();
+		HolderGetter<Enchantment> lookup = output.lookup(Registries.ENCHANTMENT);
 
 		output.accept(TFLootTables.SUSPICIOUS_STEW,
 			LootTable.lootTable()
