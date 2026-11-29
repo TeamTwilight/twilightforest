@@ -348,7 +348,7 @@ public class TFAdvancementSubProvider extends AdvancementSubProvider {
 				Component.translatable("advancement.twilightforest.craft_travellers_gear.desc"),
 				AdvancementType.TASK, true, true, false)
 			.addCriterion("craft_goggles", RecipeCraftedTrigger.TriggerInstance.craftedItem(lookupRecipe(recipes, TwilightForestMod.prefix("equipment/travellers_goggles"))))
-			.addCriterion("craft_vest", RecipeCraftedTrigger.TriggerInstance.craftedItem(lookupRecipe(recipes, TwilightForestMod.prefix("equipment/travellers_chest"))))
+			.addCriterion("craft_vest", RecipeCraftedTrigger.TriggerInstance.craftedItem(lookupRecipe(recipes, TwilightForestMod.prefix("equipment/travellers_vest"))))
 			.addCriterion("craft_wings", RecipeCraftedTrigger.TriggerInstance.craftedItem(lookupRecipe(recipes, TwilightForestMod.prefix("equipment/travellers_wings"))))
 			.addCriterion("craft_boots", RecipeCraftedTrigger.TriggerInstance.craftedItem(lookupRecipe(recipes, TwilightForestMod.prefix("equipment/travellers_boots"))))
 			.addCriterion("craft_belt", RecipeCraftedTrigger.TriggerInstance.craftedItem(lookupRecipe(recipes, TwilightForestMod.prefix("equipment/travellers_belt"))))
