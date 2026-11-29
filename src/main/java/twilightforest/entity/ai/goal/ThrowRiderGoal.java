@@ -59,7 +59,7 @@ public class ThrowRiderGoal extends MeleeAttackGoal {
 	protected void checkAndPerformAttack(LivingEntity victim) {
 		if (this.canPerformAttack(victim) && isTimeToAttack() && this.mob.getPassengers().isEmpty()) {
 			this.resetAttackCooldown();
-			this.mob.swing(InteractionHand.MAIN_HAND);
+			this.mob.swingForAttack(InteractionHand.MAIN_HAND);
 			if (this.mob.getPassengers().isEmpty()) {
 				Entity v = victim.getVehicle();
 

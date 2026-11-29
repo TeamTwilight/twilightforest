@@ -330,7 +330,7 @@ public class EntityEvents {
 						}
 					}
 					stack.consume(1, event.getEntity());
-					event.getEntity().swing(event.getHand());
+					event.getEntity().swing(event.getHand(), stack.getInteractAnimation(), false);
 					if (event.getEntity() instanceof ServerPlayer)
 						event.getEntity().awardStat(TFStats.SKULL_CANDLES_MADE.get());
 					//this is to prevent anything from being placed afterwords

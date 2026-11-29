@@ -259,7 +259,7 @@ public class UpperGoblinKnight extends Monster {
 			return false;
 		}
 
-		this.swing(InteractionHand.MAIN_HAND);
+		this.swingForAttack(InteractionHand.MAIN_HAND);
 		return super.doHurtTarget(server, entity);
 	}
 
