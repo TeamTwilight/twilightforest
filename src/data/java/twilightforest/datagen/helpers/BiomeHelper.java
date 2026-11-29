@@ -6,6 +6,8 @@ import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.placement.AquaticPlacements;
 import net.minecraft.data.worldgen.placement.MiscOverworldPlacements;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
+import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.attribute.AmbientParticle;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -48,7 +50,7 @@ public abstract class BiomeHelper {
 		return new Biome.BiomeBuilder()
 			.temperature(0.5F)
 			.downfall(0.5F)
-			.putAttributes(defaultEnvironmentBuilder())
+			.putAttributes(defaultEnvironmentBuilder().set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(defaultAmbientBuilder().build())
 			.mobSpawnSettings(defaultMobSpawning().build())
 			.generationSettings(biome.build());
@@ -80,7 +82,8 @@ public abstract class BiomeHelper {
 			.downfall(0.8F)
 			.putAttributes(defaultEnvironmentBuilder()
 				.set(EnvironmentAttributes.WATER_FOG_COLOR, 0x005522)
-				.set(EnvironmentAttributes.AMBIENT_PARTICLES, List.of(new AmbientParticle(TFParticleType.WANDERING_FIREFLY.get(), 0.001F))))
+				.set(EnvironmentAttributes.AMBIENT_PARTICLES, List.of(new AmbientParticle(TFParticleType.WANDERING_FIREFLY.get(), 0.001F)))
+				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(new BiomeSpecialEffects.Builder().waterColor(0x005522).build())
 			.mobSpawnSettings(defaultMobSpawning().build())
 			.generationSettings(biome.build());
@@ -111,7 +114,7 @@ public abstract class BiomeHelper {
 		return new Biome.BiomeBuilder()
 			.temperature(0.5F)
 			.downfall(1.0F)
-			.putAttributes(defaultEnvironmentBuilder())
+			.putAttributes(defaultEnvironmentBuilder().set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(defaultAmbientBuilder().build())
 			.mobSpawnSettings(defaultMobSpawning().build())
 			.generationSettings(biome.build());
@@ -133,7 +136,7 @@ public abstract class BiomeHelper {
 		return new Biome.BiomeBuilder()
 			.temperature(0.8F)
 			.downfall(0.4F)
-			.putAttributes(defaultEnvironmentBuilderNoParticles())
+			.putAttributes(defaultEnvironmentBuilderNoParticles().set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(defaultAmbientBuilder().build())
 			.mobSpawnSettings(defaultMobSpawning().build())
 			.generationSettings(biome.build());
@@ -159,7 +162,8 @@ public abstract class BiomeHelper {
 			.temperature(0.9F)
 			.downfall(0.0F)
 			.putAttributes(defaultEnvironmentBuilderNoParticles()
-				.set(EnvironmentAttributes.SNOW_GOLEM_MELTS, true))
+				.set(EnvironmentAttributes.SNOW_GOLEM_MELTS, true)
+				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(defaultAmbientBuilder().build())
 			.mobSpawnSettings(defaultMobSpawning().build())
 			.generationSettings(biome.build());
@@ -198,7 +202,7 @@ public abstract class BiomeHelper {
 			.hasPrecipitation(false)
 			.temperature(0.5F)
 			.downfall(0.0F)
-			.putAttributes(defaultEnvironmentBuilder())
+			.putAttributes(defaultEnvironmentBuilder().set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(defaultAmbientBuilder()
 				.foliageColorOverride(0x00FFFF)
 				.grassColorOverride(0x00FFFF)
@@ -243,13 +247,13 @@ public abstract class BiomeHelper {
 				.foliageColorOverride(0xFF8501)
 				.grassColorModifier(grassColorModifierEnumExtension.SPOOKY_FOREST).build())
 			.mobSpawnSettings(new MobSpawnSettings.Builder()
-				.addSpawn(MobCategory.MONSTER, 50, new MobSpawnSettings.SpawnerData(EntityTypes.SPIDER, 1, 2))
-				.addMobCharge(EntityTypes.SPIDER, 0.75D, 0.25D)
-				.addSpawn(MobCategory.MONSTER, 20, new MobSpawnSettings.SpawnerData(EntityTypes.SKELETON, 1, 2))
-				.addMobCharge(EntityTypes.SKELETON, 0.85D, 0.25D)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(TFEntities.SKELETON_DRUID.get(), 1, 1))
-				.addMobCharge(TFEntities.SKELETON_DRUID.get(), 0.95D, 0.25D)
-				.addSpawn(MobCategory.AMBIENT, 20, new MobSpawnSettings.SpawnerData(EntityTypes.BAT, 2, 4)).build())
+				.addSpawn(EntityTypes.SPIDER, MobCategory.MONSTER, 50, UniformInt.of(1, 2))
+				.addMobSpawnCost(EntityTypes.SPIDER, 0.75D, 0.25D)
+				.addSpawn(EntityTypes.SKELETON, MobCategory.MONSTER, 20, UniformInt.of(1, 2))
+				.addMobSpawnCost(EntityTypes.SKELETON, 0.85D, 0.25D)
+				.addSpawn(TFEntities.SKELETON_DRUID.get(), MobCategory.MONSTER, 5, ConstantInt.of(1))
+				.addMobSpawnCost(TFEntities.SKELETON_DRUID.get(), 0.95D, 0.25D)
+				.addSpawn(EntityTypes.BAT, MobCategory.AMBIENT, 20, UniformInt.of(2, 4)).build())
 			.generationSettings(biome.build());
 	}
 
@@ -278,7 +282,7 @@ public abstract class BiomeHelper {
 		return new Biome.BiomeBuilder()
 			.temperature(0.8F)
 			.downfall(0.8F)
-			.putAttributes(defaultEnvironmentBuilder())
+			.putAttributes(defaultEnvironmentBuilder().set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(defaultAmbientBuilder().build())
 			.mobSpawnSettings(defaultMobSpawning().build())
 			.generationSettings(biome.build());
@@ -307,7 +311,7 @@ public abstract class BiomeHelper {
 		return new Biome.BiomeBuilder()
 			.temperature(0.8F)
 			.downfall(1.0F)
-			.putAttributes(defaultEnvironmentBuilder())
+			.putAttributes(defaultEnvironmentBuilder().set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(defaultAmbientBuilder().build())
 			.mobSpawnSettings(defaultMobSpawning().build())
 			.generationSettings(biome.build());
@@ -318,11 +322,11 @@ public abstract class BiomeHelper {
 			.temperature(1.0F)
 			.downfall(0.2F)
 			.putAttributes(defaultEnvironmentBuilderNoParticles()
-				.set(EnvironmentAttributes.CLOUD_COLOR, 0))
+				.set(EnvironmentAttributes.CLOUD_COLOR, 0)
+				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.3F))
 			.specialEffects(defaultAmbientBuilder().build())
 			.mobSpawnSettings(new MobSpawnSettings.Builder()
-				.creatureGenerationProbability(0.3f)
-				.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(TFEntities.RAVEN.get(), 4, 4))
+				.addSpawn(TFEntities.RAVEN.get(), MobCategory.CREATURE, 10, ConstantInt.of(4))
 				.build())
 			.generationSettings(new BiomeGenerationSettings.Builder(featureGetter, carverGetter).build());
 	}
@@ -361,7 +365,7 @@ public abstract class BiomeHelper {
 		return new Biome.BiomeBuilder()
 			.temperature(0.4F)
 			.downfall(0.7F)
-			.putAttributes(defaultEnvironmentBuilderNoParticles())
+			.putAttributes(defaultEnvironmentBuilderNoParticles().set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(defaultAmbientBuilder().build())
 			.mobSpawnSettings(defaultMobSpawning().build())
 			.generationSettings(biome.build());
@@ -455,10 +459,10 @@ public abstract class BiomeHelper {
 				.grassColorModifier(grassColorModifierEnumExtension.SWAMP)
 				.build())
 			.mobSpawnSettings(new MobSpawnSettings.Builder()
-				.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(EntityTypes.ZOMBIE, 1, 2))
-				.addMobCharge(EntityTypes.ZOMBIE, 0.7D, 0.15D)
-				.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(TFEntities.MOSQUITO_SWARM.get(), 1, 1))
-				.addMobCharge(TFEntities.MOSQUITO_SWARM.get(), 0.7D, 0.15D)
+				.addSpawn(EntityTypes.ZOMBIE, MobCategory.MONSTER, 10, UniformInt.of(1, 2))
+				.addMobSpawnCost(EntityTypes.ZOMBIE, 0.7D, 0.15D)
+				.addSpawn(TFEntities.MOSQUITO_SWARM.get(), MobCategory.MONSTER, 10, ConstantInt.of(1))
+				.addMobSpawnCost(TFEntities.MOSQUITO_SWARM.get(), 0.7D, 0.15D)
 				.build())
 			.generationSettings(biome.build());
 	}
@@ -510,30 +514,30 @@ public abstract class BiomeHelper {
 			.putAttributes(EnvironmentAttributeMap.builder()
 				.set(EnvironmentAttributes.FOG_COLOR, 0x000000)
 				.set(EnvironmentAttributes.SKY_COLOR, 0x000000)
-				.set(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0.0F))
+				.set(EnvironmentAttributes.SKY_LIGHT_FACTOR, 0.0F)
+				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.05F))
 			.specialEffects(defaultAmbientBuilder()
 				.grassColorOverride(0x4B6754)
 				.foliageColorOverride(0x3B5E3F)
 				.grassColorModifier(grassColorModifierEnumExtension.DARK_FOREST)
 				.build())
 			.mobSpawnSettings(new MobSpawnSettings.Builder()
-				.creatureGenerationProbability(0.05f)
-				.addSpawn(MobCategory.MONSTER, 2, new MobSpawnSettings.SpawnerData(EntityTypes.ENDERMAN, 1, 2))
-				.addMobCharge(EntityTypes.ENDERMAN, 0.75D, 0.15D)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(EntityTypes.ZOMBIE, 1, 2))
-				.addMobCharge(EntityTypes.ZOMBIE, 0.7D, 0.15D)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(EntityTypes.SKELETON, 1, 2))
-				.addMobCharge(EntityTypes.SKELETON, 0.8D, 0.15D)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(TFEntities.MIST_WOLF.get(), 1, 1))
-				.addMobCharge(TFEntities.MIST_WOLF.get(), 0.75D, 0.2D)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(TFEntities.SKELETON_DRUID.get(), 1, 1))
-				.addMobCharge(TFEntities.SKELETON_DRUID.get(), 0.8D, 0.2D)
-				.addSpawn(MobCategory.MONSTER, 1, new MobSpawnSettings.SpawnerData(TFEntities.KING_SPIDER.get(), 1, 1))
-				.addMobCharge(TFEntities.KING_SPIDER.get(), 0.85D, 0.25D)
-				.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.get(), 1, 3))
-				.addMobCharge(TFEntities.KOBOLD.get(), 0.7D, 0.15D)
-				.addSpawn(MobCategory.MONSTER, 2, new MobSpawnSettings.SpawnerData(EntityTypes.WITCH, 1, 1))
-				.addMobCharge(EntityTypes.WITCH, 0.75D, 0.15D)
+				.addSpawn(EntityTypes.ENDERMAN, MobCategory.MONSTER, 2, UniformInt.of(1, 2))
+				.addMobSpawnCost(EntityTypes.ENDERMAN, 0.75D, 0.15D)
+				.addSpawn(EntityTypes.ZOMBIE, MobCategory.MONSTER, 5, UniformInt.of(1, 2))
+				.addMobSpawnCost(EntityTypes.ZOMBIE, 0.7D, 0.15D)
+				.addSpawn(EntityTypes.SKELETON, MobCategory.MONSTER, 5, UniformInt.of(1, 2))
+				.addMobSpawnCost(EntityTypes.SKELETON, 0.8D, 0.15D)
+				.addSpawn(TFEntities.MIST_WOLF.get(), MobCategory.MONSTER, 5, ConstantInt.of(1))
+				.addMobSpawnCost(TFEntities.MIST_WOLF.get(), 0.75D, 0.2D)
+				.addSpawn(TFEntities.SKELETON_DRUID.get(), MobCategory.MONSTER, 5, ConstantInt.of(1))
+				.addMobSpawnCost(TFEntities.SKELETON_DRUID.get(), 0.8D, 0.2D)
+				.addSpawn(TFEntities.KING_SPIDER.get(), MobCategory.MONSTER, 1, ConstantInt.of(1))
+				.addMobSpawnCost(TFEntities.KING_SPIDER.get(), 0.85D, 0.25D)
+				.addSpawn(TFEntities.KOBOLD.get(), MobCategory.MONSTER, 10, UniformInt.of(1, 3))
+				.addMobSpawnCost(TFEntities.KOBOLD.get(), 0.7D, 0.15D)
+				.addSpawn(EntityTypes.WITCH, MobCategory.MONSTER, 2, ConstantInt.of(1))
+				.addMobSpawnCost(EntityTypes.WITCH, 0.75D, 0.15D)
 				.build())
 			.generationSettings(biome.build());
 	}
@@ -572,17 +576,17 @@ public abstract class BiomeHelper {
 			.downfall(0.9F)
 			.putAttributes(EnvironmentAttributeMap.builder()
 				.set(EnvironmentAttributes.FOG_COLOR, 0xFFFFFF)
-				.set(EnvironmentAttributes.SKY_COLOR, 0x808080))
+				.set(EnvironmentAttributes.SKY_COLOR, 0x808080)
+				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.05F))
 			.specialEffects(defaultAmbientBuilder()
 				.foliageColorOverride(0xFFFFFF)
 				.grassColorOverride(0xFFFFFF)
 				.build())
 			.mobSpawnSettings(new MobSpawnSettings.Builder()
-				.creatureGenerationProbability(0.05F)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(TFEntities.WINTER_WOLF.get(), 1, 1))
-				.addMobCharge(TFEntities.WINTER_WOLF.get(), 0.6D, 0.15D)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(TFEntities.YETI.get(), 1, 1))
-				.addMobCharge(TFEntities.YETI.get(), 0.6D, 0.15D)
+				.addSpawn(TFEntities.WINTER_WOLF.get(), MobCategory.MONSTER, 5, ConstantInt.of(1))
+				.addMobSpawnCost(TFEntities.WINTER_WOLF.get(), 0.6D, 0.15D)
+				.addSpawn(TFEntities.YETI.get(), MobCategory.MONSTER, 5, ConstantInt.of(1))
+				.addMobSpawnCost(TFEntities.YETI.get(), 0.6D, 0.15D)
 				.build())
 			.generationSettings(biome.build());
 	}
@@ -597,14 +601,14 @@ public abstract class BiomeHelper {
 			.downfall(0.1F)
 			.putAttributes(EnvironmentAttributeMap.builder()
 				.set(EnvironmentAttributes.FOG_COLOR, 0x361F88)
-				.set(EnvironmentAttributes.SKY_COLOR, 0x130D28))
+				.set(EnvironmentAttributes.SKY_COLOR, 0x130D28)
+				.set(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0.15F))
 			.specialEffects(defaultAmbientBuilder()
 				.foliageColorOverride(0xFFFFFF)
 				.grassColorOverride(0xFFFFFF)
 				.build())
 			.mobSpawnSettings(new MobSpawnSettings.Builder()
-				.creatureGenerationProbability(0.15f)
-				.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(TFEntities.PENGUIN.get(), 2, 4))
+				.addSpawn(TFEntities.PENGUIN.get(), MobCategory.CREATURE, 10, UniformInt.of(2, 4))
 				.build())
 			.generationSettings(biome.build());
 	}
@@ -773,18 +777,15 @@ public abstract class BiomeHelper {
 
 	public static MobSpawnSettings.Builder defaultMobSpawning() {
 		MobSpawnSettings.Builder spawnInfo = new MobSpawnSettings.Builder();
-
-		spawnInfo.creatureGenerationProbability(0.15f);
-
-		spawnInfo.addSpawn(MobCategory.CREATURE, 12, new MobSpawnSettings.SpawnerData(TFEntities.BIGHORN_SHEEP.get(), 4, 4));
-		spawnInfo.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(TFEntities.BOAR.get(), 4, 4));
-		spawnInfo.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(EntityTypes.CHICKEN, 4, 4));
-		spawnInfo.addSpawn(MobCategory.CREATURE, 15, new MobSpawnSettings.SpawnerData(TFEntities.DEER.get(), 4, 5));
-		spawnInfo.addSpawn(MobCategory.CREATURE, 5, new MobSpawnSettings.SpawnerData(EntityTypes.WOLF, 4, 4));
-		spawnInfo.addSpawn(MobCategory.CREATURE, 15, new MobSpawnSettings.SpawnerData(TFEntities.TINY_BIRD.get(), 4, 8));
-		spawnInfo.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(TFEntities.SQUIRREL.get(), 2, 4));
-		spawnInfo.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(TFEntities.DWARF_RABBIT.get(), 4, 5));
-		spawnInfo.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(TFEntities.RAVEN.get(), 1, 2));
+		spawnInfo.addSpawn(TFEntities.BIGHORN_SHEEP.get(), MobCategory.CREATURE, 12, ConstantInt.of(4));
+		spawnInfo.addSpawn(TFEntities.BOAR.get(), MobCategory.CREATURE, 10, ConstantInt.of(4));
+		spawnInfo.addSpawn(EntityTypes.CHICKEN, MobCategory.CREATURE, 10, ConstantInt.of(4));
+		spawnInfo.addSpawn(TFEntities.DEER.get(), MobCategory.CREATURE, 15, UniformInt.of(4, 5));
+		spawnInfo.addSpawn(EntityTypes.WOLF, MobCategory.CREATURE, 5, ConstantInt.of(4));
+		spawnInfo.addSpawn(TFEntities.TINY_BIRD.get(), MobCategory.CREATURE, 15, UniformInt.of(4, 8));
+		spawnInfo.addSpawn(TFEntities.SQUIRREL.get(), MobCategory.CREATURE, 10, UniformInt.of(2, 4));
+		spawnInfo.addSpawn(TFEntities.DWARF_RABBIT.get(), MobCategory.CREATURE, 10, UniformInt.of(4, 5));
+		spawnInfo.addSpawn(TFEntities.RAVEN.get(), MobCategory.CREATURE, 10, UniformInt.of(1, 2));
 
 		return spawnInfo;
 	}
@@ -792,14 +793,14 @@ public abstract class BiomeHelper {
 	public static MobSpawnSettings.Builder undergroundMobSpawning() {
 		MobSpawnSettings.Builder spawnInfo = new MobSpawnSettings.Builder();
 
-		spawnInfo.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(EntityTypes.SPIDER, 2, 3)).addMobCharge(EntityTypes.SPIDER, 0.2D, 0.15D);
-		spawnInfo.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(EntityTypes.ZOMBIE, 1, 2)).addMobCharge(EntityTypes.ZOMBIE, 0.2D, 0.15D);
-		spawnInfo.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(EntityTypes.SKELETON, 1, 1)).addMobCharge(EntityTypes.SKELETON, 0.3D, 0.15D);
-		spawnInfo.addSpawn(MobCategory.MONSTER, 1, new MobSpawnSettings.SpawnerData(EntityTypes.CREEPER, 1, 1)).addMobCharge(EntityTypes.CREEPER, 0.35D, 0.15D);
-		spawnInfo.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(EntityTypes.SLIME, 2, 4)).addMobCharge(EntityTypes.SLIME, 0.2D, 0.15D);
-		spawnInfo.addSpawn(MobCategory.MONSTER, 1, new MobSpawnSettings.SpawnerData(EntityTypes.ENDERMAN, 1, 2)).addMobCharge(EntityTypes.ENDERMAN, 0.4D, 0.15D);
-		spawnInfo.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.get(), 1, 3)).addMobCharge(TFEntities.KOBOLD.get(), 0.2D, 0.15D);
-		spawnInfo.addSpawn(MobCategory.AMBIENT, 10, new MobSpawnSettings.SpawnerData(EntityTypes.BAT, 1, 1));
+		spawnInfo.addSpawn(EntityTypes.SPIDER, MobCategory.MONSTER, 10, UniformInt.of(2, 3)).addMobSpawnCost(EntityTypes.SPIDER, 0.2D, 0.15D);
+		spawnInfo.addSpawn(EntityTypes.ZOMBIE, MobCategory.MONSTER, 10, UniformInt.of(1, 2)).addMobSpawnCost(EntityTypes.ZOMBIE, 0.2D, 0.15D);
+		spawnInfo.addSpawn(EntityTypes.SKELETON, MobCategory.MONSTER, 10, ConstantInt.of(1)).addMobSpawnCost(EntityTypes.SKELETON, 0.3D, 0.15D);
+		spawnInfo.addSpawn(EntityTypes.CREEPER, MobCategory.MONSTER, 1, ConstantInt.of(1)).addMobSpawnCost(EntityTypes.CREEPER, 0.35D, 0.15D);
+		spawnInfo.addSpawn(EntityTypes.SLIME, MobCategory.MONSTER, 10, UniformInt.of(2, 4)).addMobSpawnCost(EntityTypes.SLIME, 0.2D, 0.15D);
+		spawnInfo.addSpawn(EntityTypes.ENDERMAN, MobCategory.MONSTER, 1, UniformInt.of(1, 2)).addMobSpawnCost(EntityTypes.ENDERMAN, 0.4D, 0.15D);
+		spawnInfo.addSpawn(TFEntities.KOBOLD.get(), MobCategory.MONSTER, 10, UniformInt.of(1, 3)).addMobSpawnCost(TFEntities.KOBOLD.get(), 0.2D, 0.15D);
+		spawnInfo.addSpawn(EntityTypes.BAT, MobCategory.AMBIENT, 10, ConstantInt.of(1));
 
 		return spawnInfo;
 	}
