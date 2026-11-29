@@ -5,6 +5,7 @@ import twilightforest.asm.transformers.armor.ArmorVisibilityRenderingTransformer
 import twilightforest.asm.transformers.beardifier.InjectCustomTerrainBeardifierDuringCreateNoiseChunkTransformer;
 import twilightforest.asm.transformers.block.SlimeBlockMomentumTransformer;
 import twilightforest.asm.transformers.block.UnrestrainedFrictionTransformer;
+import twilightforest.asm.transformers.carver.CustomWorldCarverTransformer;
 import twilightforest.asm.transformers.chunk.ChunkStatusTaskTransformer;
 import twilightforest.asm.transformers.cloud.PrecipitationAtTransformer;
 import twilightforest.asm.transformers.conquered.StructureStartLoadStaticTransformer;
@@ -32,6 +33,9 @@ public class TFCoreMod implements ClassProcessorProvider {
 
 		// beardifier
 		collector.add(new InjectCustomTerrainBeardifierDuringCreateNoiseChunkTransformer());
+
+		// carver
+		collector.add(new CustomWorldCarverTransformer());
 
 		//block
 		collector.add(new SlimeBlockMomentumTransformer());

@@ -4,7 +4,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
+import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import twilightforest.datagen.helpers.BiomeHelper;
 import twilightforest.init.TFBiomes;
@@ -13,7 +13,7 @@ public class TFBiomeGenerator {
 
     public static void bootstrap(BootstrapContext<Biome> context) {
         HolderGetter<PlacedFeature> featureGetter = context.lookup(Registries.PLACED_FEATURE);
-        HolderGetter<ConfiguredWorldCarver<?>> carverGetter = context.lookup(Registries.CONFIGURED_CARVER);
+        HolderGetter<WorldCarver> carverGetter = context.lookup(Registries.CARVER);
 
         context.register(TFBiomes.FOREST, BiomeHelper.twilightForest(featureGetter, carverGetter).build());
         context.register(TFBiomes.DENSE_FOREST, BiomeHelper.denseForest(featureGetter, carverGetter).build());

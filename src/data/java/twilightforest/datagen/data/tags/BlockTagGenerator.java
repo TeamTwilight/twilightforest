@@ -499,7 +499,25 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 		this.tag(TFBlockTags.PENGUINS_SPAWNABLE_ON).addTag(BlockTags.ICE);
 		this.tag(TFBlockTags.GIANTS_SPAWNABLE_ON).addTag(TFBlockTags.CLOUDS);
 		this.tag(TFBlockTags.SUPPORTS_STALAGMITES).addTag(TFBlockTags.DEADROCK).add(BlockItemIds.PACKED_ICE.block());
-		this.tag(TFBlockTags.CARVER_REPLACEABLES).add(BlockItemIds.SNOW_BLOCK.block());
+		// OVERWORLD_CARVER_REPLACEABLES no longer exists, so we're just filling this list with what the vanilla tag had prior to removal
+		tag(TFBlockTags.CARVER_REPLACEABLES)
+			.addTags(BlockTags.BASE_STONE_OVERWORLD, BlockTags.SUBSTRATE_OVERWORLD, BlockTags.SAND, BlockTags.TERRACOTTA, BlockTags.IRON_ORES, BlockTags.COPPER_ORES, BlockTags.SNOW)
+			.add(
+				BlockIds.WATER,
+				BlockItemIds.GRAVEL.block(),
+				BlockItemIds.SUSPICIOUS_GRAVEL.block(),
+				BlockItemIds.SANDSTONE.block(),
+				BlockItemIds.RED_SANDSTONE.block(),
+				BlockItemIds.CALCITE.block(),
+				BlockItemIds.PACKED_ICE.block(),
+				BlockItemIds.RAW_IRON_BLOCK.block(),
+				BlockItemIds.RAW_COPPER_BLOCK.block(),
+				BlockItemIds.CINNABAR.block(),
+				BlockItemIds.SULFUR.block(),
+				BlockItemIds.POTENT_SULFUR.block(),
+				BlockItemIds.SNOW_BLOCK.block(),
+				TFBlocks.TROLLSTEINN.key()
+			);
 		this.tag(TFBlockTags.MINEABLE_WITH_BLOCK_AND_CHAIN).addTags(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.MINEABLE_WITH_AXE, BlockTags.MINEABLE_WITH_SHOVEL, BlockTags.MINEABLE_WITH_HOE);
 		this.tag(TFBlockTags.BLOCK_AND_CHAIN_NEVER_BREAKS).addTags(TFBlockTags.MAZESTONE, TFBlockTags.CASTLE_BLOCKS, TFBlockTags.DEADROCK, BlockTags.WITHER_IMMUNE)
 			.add(TFBlocks.TIME_LOG_CORE.key(), TFBlocks.TRANSFORMATION_LOG_CORE.key(), TFBlocks.MINING_LOG_CORE.key(), TFBlocks.SORTING_LOG_CORE.key())

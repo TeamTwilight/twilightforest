@@ -42,7 +42,7 @@ public class DataGenerator {
 		.add(TFRegistries.Keys.STRUCTURE_SPELEOTHEM_SETTINGS, StructureSpeleothemConfigGenerator::bootstrap)
 		.add(Registries.STRUCTURE, TFStructureGenerator::bootstrap)
 		.add(Registries.STRUCTURE_SET, TFStructureSetGenerator::bootstrap)
-		.add(Registries.CONFIGURED_CARVER, TFCaveCarverGenerator::bootstrap)
+		.add(Registries.CARVER, TFCaveCarverGenerator::bootstrap)
 		.add(Registries.DENSITY_FUNCTION, TFDensityFunctionGenerator::bootstrap)
 		.add(Registries.NOISE_SETTINGS, TFDimensionGenerator::bootstrapNoise)
 		.add(TFRegistries.Keys.BIOME_STACK, TFBiomeLayerGenerator::bootstrap)
