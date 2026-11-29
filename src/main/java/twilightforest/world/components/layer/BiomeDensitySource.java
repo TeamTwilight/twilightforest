@@ -149,12 +149,12 @@ public class BiomeDensitySource {
 						float neighborScale = column.scale().sampleValue(context, blockX, blockY, blockZ);
 
 						falloff *= Math.exp((distSq * 2f + neighborDepth) * -0.4f);
-						totalMappedDepth += neighborDepth * falloff;
-						totalContribution += falloff;
+						totalMappedDepth = (float) (totalMappedDepth + neighborDepth * falloff);
+						totalContribution = (float) (totalContribution + falloff);
 
 						scaleFalloff *= Math.exp((distSq * 2f + neighborScale) * -0.4f);
-						totalScale += neighborScale * scaleFalloff;
-						totalScaleContribution += scaleFalloff;
+						totalScale = (float) (totalScale + neighborScale * scaleFalloff);
+						totalScaleContribution = (float) (totalScaleContribution + scaleFalloff);
 					}
 				}
 
