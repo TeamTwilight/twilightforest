@@ -38,6 +38,7 @@ public class LichTowerWingRoof extends TwilightJigsawPiece implements PieceBeard
 		return TerrainAdjustment.NONE;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 0;

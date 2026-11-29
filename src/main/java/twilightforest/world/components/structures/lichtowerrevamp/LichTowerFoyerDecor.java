@@ -55,6 +55,7 @@ public class LichTowerFoyerDecor extends TwilightJigsawPiece implements PieceBea
 		return TerrainAdjustment.NONE;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 0;

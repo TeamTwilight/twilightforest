@@ -52,6 +52,7 @@ public class LichTowerWingBeard extends TwilightJigsawPiece implements PieceBear
 		return this.generateGround ? TerrainAdjustment.BEARD_BOX : TerrainAdjustment.NONE;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 4;

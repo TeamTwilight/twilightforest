@@ -119,6 +119,7 @@ public class LichPerimeterFence extends TwilightJigsawPiece implements PieceBear
 		return TerrainAdjustment.BEARD_BOX;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 2;

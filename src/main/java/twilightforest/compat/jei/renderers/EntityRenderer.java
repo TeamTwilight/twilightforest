@@ -32,6 +32,7 @@ public class EntityRenderer implements IIngredientRenderer<FakeEntityType> {
 		return this.size;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public void render(GuiGraphicsExtractor graphics, FakeEntityType type) {
 		Matrix3x2fStack pose = graphics.pose();

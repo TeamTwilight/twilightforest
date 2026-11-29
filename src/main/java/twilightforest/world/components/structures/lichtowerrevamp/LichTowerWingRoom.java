@@ -903,6 +903,7 @@ public final class LichTowerWingRoom extends TwilightJigsawPiece implements Piec
 		return TerrainAdjustment.NONE;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 0;

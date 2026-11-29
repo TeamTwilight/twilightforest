@@ -83,6 +83,7 @@ public class LichYardGrave extends TwilightJigsawPiece implements PieceBeardifie
 		return TerrainAdjustment.BEARD_BOX;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 1;

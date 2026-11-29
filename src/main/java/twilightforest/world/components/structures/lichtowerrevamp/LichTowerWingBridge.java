@@ -94,6 +94,7 @@ public final class LichTowerWingBridge extends TwilightJigsawPiece implements Pi
 		return TerrainAdjustment.NONE;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 1;

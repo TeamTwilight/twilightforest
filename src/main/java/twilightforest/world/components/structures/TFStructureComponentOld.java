@@ -591,6 +591,7 @@ public abstract class TFStructureComponentOld extends TFStructureComponent imple
 		return TerrainAdjustment.NONE;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 0;

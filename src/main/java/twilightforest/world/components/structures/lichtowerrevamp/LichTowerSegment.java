@@ -186,6 +186,7 @@ public final class LichTowerSegment extends TwilightJigsawPiece implements Piece
 		return TerrainAdjustment.NONE;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 0;

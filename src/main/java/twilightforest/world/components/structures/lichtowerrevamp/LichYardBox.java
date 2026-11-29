@@ -169,6 +169,7 @@ public class LichYardBox extends StructurePiece implements PieceBeardifierModifi
 		return this.doDirtMotley ? TerrainAdjustment.BEARD_BOX : TerrainAdjustment.NONE;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 0;

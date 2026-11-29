@@ -288,6 +288,7 @@ public class TwilightJigsawPiece extends TwilightTemplateStructurePiece implemen
 		return this.terrainAdjustment;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return this.beardifierGroundDelta;

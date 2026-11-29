@@ -128,6 +128,7 @@ public final class LichTowerBase extends TwilightJigsawPiece implements PieceBea
 		return TerrainAdjustment.BEARD_BOX;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public int getGroundLevelDelta() {
 		return 1;

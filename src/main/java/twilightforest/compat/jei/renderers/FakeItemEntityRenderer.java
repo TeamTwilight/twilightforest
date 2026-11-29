@@ -41,6 +41,7 @@ public class FakeItemEntityRenderer implements IIngredientRenderer<FakeItemEntit
 		return this.size;
 	}
 
+	@SuppressWarnings("removal")
 	@Override
 	public void render(GuiGraphicsExtractor graphics, FakeItemEntity item) {
 		Level level = Minecraft.getInstance().level;
