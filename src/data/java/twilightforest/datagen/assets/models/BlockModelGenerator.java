@@ -398,7 +398,7 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generatePressurePlate(TFBlocks.TWILIGHT_OAK_PLATE.get(), twilightOak);
 		this.generateTrapdoor(TFBlocks.TWILIGHT_OAK_TRAPDOOR.get(), true);
 		this.generateDoor(TFBlocks.TWILIGHT_OAK_DOOR.get(), false);
-		this.generateSign(TFBlocks.TWILIGHT_OAK_SIGN.get(), TFBlocks.TWILIGHT_WALL_SIGN.get(), twilightOak);
+		this.generateSign(TFBlocks.TWILIGHT_OAK_SIGN.get(), TFBlocks.TWILIGHT_WALL_SIGN.get(), TFBlocks.TWILIGHT_OAK_PLANKS.get());
 		this.generateHangingSign(TFBlocks.TWILIGHT_OAK_HANGING_SIGN.get(), TFBlocks.TWILIGHT_OAK_WALL_HANGING_SIGN.get(), TFBlocks.STRIPPED_TWILIGHT_OAK_LOG.get());
 		this.generateBanister(TFBlocks.TWILIGHT_OAK_BANISTER.get(), twilightOak);
 		this.generateDryingRack(TFBlocks.TWILIGHT_OAK_DRYING_RACK.get(), twilightOak);
@@ -418,7 +418,7 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generatePressurePlate(TFBlocks.CANOPY_PLATE.get(), canopy);
 		this.generateTrapdoor(TFBlocks.CANOPY_TRAPDOOR.get(), true);
 		this.generateDoor(TFBlocks.CANOPY_DOOR.get(), false);
-		this.generateSign(TFBlocks.CANOPY_SIGN.get(), TFBlocks.CANOPY_WALL_SIGN.get(), canopy);
+		this.generateSign(TFBlocks.CANOPY_SIGN.get(), TFBlocks.CANOPY_WALL_SIGN.get(), TFBlocks.CANOPY_PLANKS.get());
 		this.generateHangingSign(TFBlocks.CANOPY_HANGING_SIGN.get(), TFBlocks.CANOPY_WALL_HANGING_SIGN.get(), TFBlocks.STRIPPED_CANOPY_LOG.get());
 		this.generateBanister(TFBlocks.CANOPY_BANISTER.get(), canopy);
 		this.generateDryingRack(TFBlocks.CANOPY_DRYING_RACK.get(), canopy);
@@ -443,7 +443,7 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generatePressurePlate(TFBlocks.MANGROVE_PLATE.get(), mangrove);
 		this.generateTrapdoor(TFBlocks.MANGROVE_TRAPDOOR.get(), true);
 		this.generateDoor(TFBlocks.MANGROVE_DOOR.get(), false);
-		this.generateSign(TFBlocks.MANGROVE_SIGN.get(), TFBlocks.MANGROVE_WALL_SIGN.get(), mangrove);
+		this.generateSign(TFBlocks.MANGROVE_SIGN.get(), TFBlocks.MANGROVE_WALL_SIGN.get(), TFBlocks.MANGROVE_PLANKS.get());
 		this.generateHangingSign(TFBlocks.MANGROVE_HANGING_SIGN.get(), TFBlocks.MANGROVE_WALL_HANGING_SIGN.get(), TFBlocks.STRIPPED_MANGROVE_LOG.get());
 		this.generateBanister(TFBlocks.MANGROVE_BANISTER.get(), mangrove);
 		this.generateDryingRack(TFBlocks.MANGROVE_DRYING_RACK.get(), mangrove);
@@ -464,7 +464,7 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generatePressurePlate(TFBlocks.DARK_PLATE.get(), dark);
 		this.generateTrapdoor(TFBlocks.DARK_TRAPDOOR.get(), true);
 		this.generateDoor(TFBlocks.DARK_DOOR.get(), false);
-		this.generateSign(TFBlocks.DARK_SIGN.get(), TFBlocks.DARK_WALL_SIGN.get(), dark);
+		this.generateSign(TFBlocks.DARK_SIGN.get(), TFBlocks.DARK_WALL_SIGN.get(), TFBlocks.DARK_PLANKS.get());
 		this.generateHangingSign(TFBlocks.DARK_HANGING_SIGN.get(), TFBlocks.DARK_WALL_HANGING_SIGN.get(), TFBlocks.STRIPPED_DARK_LOG.get());
 		this.generateBanister(TFBlocks.DARK_BANISTER.get(), dark);
 		this.generateDryingRack(TFBlocks.DARK_DRYING_RACK.get(), dark);
@@ -485,7 +485,7 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generatePressurePlate(TFBlocks.TIME_PLATE.get(), time);
 		this.generateTrapdoor(TFBlocks.TIME_TRAPDOOR.get(), true);
 		this.generateDoor(TFBlocks.TIME_DOOR.get(), false);
-		this.generateSign(TFBlocks.TIME_SIGN.get(), TFBlocks.TIME_WALL_SIGN.get(), time);
+		this.generateSign(TFBlocks.TIME_SIGN.get(), TFBlocks.TIME_WALL_SIGN.get(), TFBlocks.TIME_PLANKS.get());
 		this.generateHangingSign(TFBlocks.TIME_HANGING_SIGN.get(), TFBlocks.TIME_WALL_HANGING_SIGN.get(), TFBlocks.STRIPPED_TIME_LOG.get());
 		this.generateBanister(TFBlocks.TIME_BANISTER.get(), time);
 		this.generateDryingRack(TFBlocks.TIME_DRYING_RACK.get(), time);
@@ -506,7 +506,7 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generatePressurePlate(TFBlocks.TRANSFORMATION_PLATE.get(), transformation);
 		this.generateTrapdoor(TFBlocks.TRANSFORMATION_TRAPDOOR.get(), true);
 		this.generateDoor(TFBlocks.TRANSFORMATION_DOOR.get(), false);
-		this.generateSign(TFBlocks.TRANSFORMATION_SIGN.get(), TFBlocks.TRANSFORMATION_WALL_SIGN.get(), transformation);
+		this.generateSign(TFBlocks.TRANSFORMATION_SIGN.get(), TFBlocks.TRANSFORMATION_WALL_SIGN.get(), TFBlocks.TRANSFORMATION_PLANKS.get());
 		this.generateHangingSign(TFBlocks.TRANSFORMATION_HANGING_SIGN.get(), TFBlocks.TRANSFORMATION_WALL_HANGING_SIGN.get(), TFBlocks.STRIPPED_TRANSFORMATION_LOG.get());
 		this.generateBanister(TFBlocks.TRANSFORMATION_BANISTER.get(), transformation);
 		this.generateDryingRack(TFBlocks.TRANSFORMATION_DRYING_RACK.get(), transformation);
@@ -527,7 +527,7 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generatePressurePlate(TFBlocks.MINING_PLATE.get(), mining);
 		this.generateTrapdoor(TFBlocks.MINING_TRAPDOOR.get(), true);
 		this.generateDoor(TFBlocks.MINING_DOOR.get(), false);
-		this.generateSign(TFBlocks.MINING_SIGN.get(), TFBlocks.MINING_WALL_SIGN.get(), mining);
+		this.generateSign(TFBlocks.MINING_SIGN.get(), TFBlocks.MINING_WALL_SIGN.get(), TFBlocks.MINING_PLANKS.get());
 		this.generateHangingSign(TFBlocks.MINING_HANGING_SIGN.get(), TFBlocks.MINING_WALL_HANGING_SIGN.get(), TFBlocks.STRIPPED_MINING_LOG.get());
 		this.generateBanister(TFBlocks.MINING_BANISTER.get(), mining);
 		this.generateDryingRack(TFBlocks.MINING_DRYING_RACK.get(), mining);
@@ -548,7 +548,7 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generatePressurePlate(TFBlocks.SORTING_PLATE.get(), sorting);
 		this.generateTrapdoor(TFBlocks.SORTING_TRAPDOOR.get(), true);
 		this.generateDoor(TFBlocks.SORTING_DOOR.get(), true);
-		this.generateSign(TFBlocks.SORTING_SIGN.get(), TFBlocks.SORTING_WALL_SIGN.get(), sorting);
+		this.generateSign(TFBlocks.SORTING_SIGN.get(), TFBlocks.SORTING_WALL_SIGN.get(), TFBlocks.SORTING_PLANKS.get());
 		this.generateHangingSign(TFBlocks.SORTING_HANGING_SIGN.get(), TFBlocks.SORTING_WALL_HANGING_SIGN.get(), TFBlocks.STRIPPED_SORTING_LOG.get());
 		this.generateBanister(TFBlocks.SORTING_BANISTER.get(), sorting);
 		this.generateDryingRack(TFBlocks.SORTING_DRYING_RACK.get(), sorting);
