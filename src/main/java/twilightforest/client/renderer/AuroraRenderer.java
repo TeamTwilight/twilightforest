@@ -9,8 +9,6 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.device.GpuDevice;
-import com.mojang.renderpearl.api.textures.GpuTextureView;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.DynamicGpuDataStorage;
 import net.minecraft.client.renderer.DynamicGpuDataStorageMapped;
 import org.joml.Matrix4f;
@@ -18,8 +16,6 @@ import org.joml.Vector3f;
 import org.joml.Vector4f;
 
 import java.nio.ByteBuffer;
-import java.util.Optional;
-import java.util.OptionalDouble;
 import java.util.function.Supplier;
 
 public class AuroraRenderer {
@@ -32,15 +28,10 @@ public class AuroraRenderer {
 		uniformStorage.get().endFrame();
 	}
 
-	public void draw(MeshData mesh, float alpha, int seed, float x, float y, float z) {
+	public void draw(RenderPass renderPass, MeshData mesh, float alpha, int seed, float x, float y, float z) {
 		GpuDevice device = RenderSystem.getDevice();
-		GpuTextureView colorTexture = Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTextureView();
-		GpuTextureView depthTexture = Minecraft.getInstance().gameRenderer.mainRenderTarget().getDepthTextureView();
 
 		try (mesh) {
-			if (colorTexture == null)
-				return;
-
 			MeshData.DrawState drawState = mesh.drawState();
 			RenderSystem.AutoStorageIndexBuffer sequential = RenderSystem.getSequentialBuffer(drawState.primitiveTopology());
 			GpuBuffer indexBuffer = sequential.getBuffer(drawState.indexCount());
@@ -52,27 +43,14 @@ public class AuroraRenderer {
 			);
 			GpuBufferSlice aurora = uniformStorage.get().writeData(new AuroraUniform(seed, x, y, z));
 
-			try (
-				GpuBuffer vertexBuffer = device.createBuffer(
-					() -> "Twilight Forest aurora vertices",
-					GpuBuffer.USAGE_VERTEX,
-					mesh.vertexBuffer()
-				);
-				RenderPass pass = device.createCommandEncoder().createRenderPass(
-					() -> "Aurora",
-					colorTexture,
-					Optional.empty(),
-					depthTexture,
-					OptionalDouble.empty()
-				)
-			) {
-				pass.setPipeline(RenderSystem.getCompiledPipeline(TFRenderPipelines.AURORA));
-				RenderSystem.bindDefaultUniforms(pass);
-				pass.setUniform("DynamicTransforms", transforms);
-				pass.setUniform(TFRenderPipelines.AURORA_UNIFORM, aurora);
-				pass.setVertexBuffer(0, vertexBuffer.slice());
-				pass.setIndexBuffer(indexBuffer, sequential.type());
-				pass.drawIndexed(drawState.indexCount(), 1, 0, 0, 0);
+			try (GpuBuffer vertexBuffer = device.createBuffer(() -> "Twilight Forest aurora vertices", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer())) {
+				renderPass.setPipeline(RenderSystem.getCompiledPipeline(TFRenderPipelines.AURORA));
+				RenderSystem.bindDefaultUniforms(renderPass);
+				renderPass.setUniform("DynamicTransforms", transforms);
+				renderPass.setUniform(TFRenderPipelines.AURORA_UNIFORM, aurora);
+				renderPass.setVertexBuffer(0, vertexBuffer.slice());
+				renderPass.setIndexBuffer(indexBuffer, sequential.type());
+				renderPass.drawIndexed(drawState.indexCount(), 1, 0, 0, 0);
 			}
 		}
 	}

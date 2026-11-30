@@ -151,6 +151,7 @@ public class ClientGameEvents {
 
 				float alpha = Mth.lerp(mc.getDeltaTracker().getGameTimeDeltaTicks(), lastAurora, aurora) / 60F * 0.5F;
 				auroraRenderer.draw(
+					event.getRenderPass(),
 					buffer.buildOrThrow(),
 					alpha,
 					Mth.abs((int) mc.level.getBiomeManager().biomeZoomSeed),
