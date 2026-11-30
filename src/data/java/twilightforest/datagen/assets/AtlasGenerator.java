@@ -4,23 +4,17 @@ import com.google.common.collect.ImmutableMap;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations;
 import net.minecraft.client.renderer.texture.atlas.sources.SingleFile;
-import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.equipment.trim.MaterialAssetGroup;
-import net.minecraft.world.item.equipment.trim.TrimPattern;
-import net.minecraft.world.item.equipment.trim.TrimPatterns;
 import net.neoforged.neoforge.client.data.SpriteSourceProvider;
 import twilightforest.TwilightForestMod;
 import twilightforest.client.MagicPaintingAtlasInfo;
 import twilightforest.entity.MagicPaintingVariant;
-import twilightforest.init.TFMaterialAssetGroup;
+import twilightforest.init.TFTrimMaterials;
 import twilightforest.init.custom.MagicPaintingVariants;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -44,9 +38,8 @@ public class AtlasGenerator extends SpriteSourceProvider {
 			}
 		});
 
-		Identifier trimPalette = Identifier.withDefaultNamespace("trims/color_palettes/trim_palette");
+		Identifier trimPalette = Identifier.withDefaultNamespace("trim_base");
 		Map<String, Identifier> trimPermutations = trimPermutations();
-		atlas(AtlasIds.ARMOR_TRIMS).addSource(new PalettedPermutations(armorTrimTextures(), trimPalette, trimPermutations));
 		atlas(AtlasIds.ITEMS).addSource(new PalettedPermutations(
 			List.of(
 				ItemModelGenerators.TRIM_PREFIX_HELMET,
@@ -60,50 +53,13 @@ public class AtlasGenerator extends SpriteSourceProvider {
 	}
 
 	private Map<String, Identifier> trimPermutations() {
-		return ImmutableMap.ofEntries(
-			trimPermutation(TFMaterialAssetGroup.IRONWOOD, "ironwood"),
-			trimPermutation(TFMaterialAssetGroup.STEELEAF, "steeleaf"),
-			trimPermutation(TFMaterialAssetGroup.KNIGHTMETAL, "knightmetal"),
-			trimPermutation(TFMaterialAssetGroup.FIERY, "fiery"),
-			trimPermutation(TFMaterialAssetGroup.NAGA_SCALE, "naga_scale"),
-			trimPermutation(TFMaterialAssetGroup.CARMINITE, "carminite")
+		return ImmutableMap.of(
+			"ironwood", TFTrimMaterials.IRONWOOD_PALETTE,
+			"steeleaf", TFTrimMaterials.STEELEAF_PALETTE,
+			"knightmetal", TFTrimMaterials.KNIGHTMETAL_PALETTE,
+			"fiery", TFTrimMaterials.FIERY_PALETTE,
+			"naga_scale", TFTrimMaterials.NAGA_SCALE_PALETTE,
+			"carminite", TFTrimMaterials.CARMINITE_PALETTE
 		);
-	}
-
-	private Map.Entry<String, Identifier> trimPermutation(MaterialAssetGroup group, String palette) {
-		return Map.entry(group.base().suffix(), TwilightForestMod.prefix("trims/color_palettes/" + palette));
-	}
-
-	private List<Identifier> armorTrimTextures() {
-		List<ResourceKey<TrimPattern>> patterns = List.of(
-			TrimPatterns.SENTRY,
-			TrimPatterns.DUNE,
-			TrimPatterns.COAST,
-			TrimPatterns.WILD,
-			TrimPatterns.WARD,
-			TrimPatterns.EYE,
-			TrimPatterns.VEX,
-			TrimPatterns.TIDE,
-			TrimPatterns.SNOUT,
-			TrimPatterns.RIB,
-			TrimPatterns.SPIRE,
-			TrimPatterns.WAYFINDER,
-			TrimPatterns.SHAPER,
-			TrimPatterns.SILENCE,
-			TrimPatterns.RAISER,
-			TrimPatterns.HOST,
-			TrimPatterns.FLOW,
-			TrimPatterns.BOLT
-		);
-		List<EquipmentClientInfo.LayerType> layers = List.of(EquipmentClientInfo.LayerType.HUMANOID, EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS);
-
-		List<Identifier> textures = new ArrayList<>();
-		for (ResourceKey<TrimPattern> pattern : patterns) {
-			Identifier assetId = TrimPatterns.defaultAssetId(pattern);
-			for (EquipmentClientInfo.LayerType layer : layers) {
-				textures.add(assetId.withPath(path -> layer.trimAssetPrefix() + "/" + path));
-			}
-		}
-		return textures;
 	}
 }
