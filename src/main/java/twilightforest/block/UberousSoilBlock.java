@@ -20,6 +20,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -86,7 +87,7 @@ public class UberousSoilBlock extends Block implements BonemealableBlock {
 			return;
 		}
 		if (above.isSolid()) {
-			FarmlandBlock.turnToDirt(null, state, level, pos);
+			turnToDirt(state, level, pos);
 			return;
 		}
 
@@ -96,6 +97,13 @@ public class UberousSoilBlock extends Block implements BonemealableBlock {
 
 		level.setBlockAndUpdate(pos, pushEntitiesUp(state, Blocks.DIRT.defaultBlockState(), level, pos));
 		scheduleBonemeal(level, belowPos);
+	}
+
+	// [VanillaCopy] from FarmlandBlock
+	private void turnToDirt(BlockState state, Level level, BlockPos pos) {
+		BlockState newState = pushEntitiesUp(state, Blocks.DIRT.defaultBlockState(), level, pos);
+		level.setBlockAndUpdate(pos, newState);
+		level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(null, newState));
 	}
 
 	private void growAbove(BlockState state, ServerLevel level, BlockPos pos, BlockPos abovePos, BlockState above, BonemealableBlock bonemealableBlock) {
