@@ -2,6 +2,7 @@ package twilightforest.block.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -209,7 +210,7 @@ public class AntibuilderBlockEntity extends BlockEntity {
 	}
 
 	private boolean revertBlock(Level level, BlockPos pos, BlockState stateThere, BlockState replaceWith) {
-		if (stateThere.isAir() && !replaceWith.blocksMotion()) {
+		if (stateThere.isAir() && !replaceWith.is(BlockTags.BLOCKS_MOTION)) {
 			return false;
 		}
 		if (stateThere.getDestroySpeed(level, pos) < 0 || this.isUnrevertable(stateThere, replaceWith)) {
