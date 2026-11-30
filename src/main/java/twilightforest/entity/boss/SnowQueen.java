@@ -42,6 +42,7 @@ import twilightforest.entity.ai.goal.HoverSummonGoal;
 import twilightforest.entity.ai.goal.HoverThenDropGoal;
 import twilightforest.entity.monster.IceCrystal;
 import twilightforest.init.*;
+import twilightforest.tags.TFBlockTags;
 import twilightforest.util.entities.EntityUtil;
 import twilightforest.util.WorldUtil;
 
@@ -372,7 +373,7 @@ public class SnowQueen extends BaseTFBoss implements IBreathAttacker {
 				attemptY = targetedEntity.getY() + this.getRandom().nextGaussian() * 8.0D;
 				attemptZ = targetedEntity.getZ() + this.getRandom().nextGaussian() * 6.0D;
 			}
-			if (minion.randomTeleport(attemptX, attemptY, attemptZ, true)) {
+			if (minion.randomTeleport(attemptX, attemptY, attemptZ, true, TFBlockTags.SNOW_QUEEN_MINION_DOES_NOT_TELEPORT_TO)) {
 				this.gameEvent(GameEvent.ENTITY_PLACE, minion);
 				break;
 			}
