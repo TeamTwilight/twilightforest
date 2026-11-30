@@ -79,7 +79,7 @@ public class BlockModelGenerator extends BlockModelBuilders {
 			plainVariant(ModelTemplates.CROSS.create(TFBlocks.TORCHBERRY_PLANT.get(), TextureMapping.cross(TFBlocks.TORCHBERRY_PLANT.get()), this.modelOutput)))));
 		this.registerSimpleFlatItemModel(TFBlocks.TORCHBERRY_PLANT.get());
 		this.blockStateOutput.accept(createSimpleBlock(TFBlocks.MUSHGLOOM.get(), plainVariant(ModelLocationUtils.getModelLocation(TFBlocks.MUSHGLOOM.get()))));
-		this.registerTwoLayerFlatItemModel(TFBlocks.MUSHGLOOM.get(), "_head");
+		this.registerSimpleItemModel(TFBlocks.MUSHGLOOM.asItem(), this.createTwoLayeredItemModel(TFBlocks.MUSHGLOOM.asItem(), TextureMapping.getBlockTexture(TFBlocks.MUSHGLOOM.get()), TextureMapping.getBlockTexture(TFBlocks.MUSHGLOOM.get(), "_head")));
 		this.blockStateOutput.accept(createSimpleBlock(TFBlocks.POTTED_MUSHGLOOM.get(),plainVariant( ModelTemplates.FLOWER_POT_CROSS.create(TFBlocks.POTTED_MUSHGLOOM.get(), TextureMapping.singleSlot(TextureSlot.PLANT, new Material(TwilightForestMod.prefix("block/potted_mushgloom"))), this.modelOutput))));
 		this.wrapBlockItem(TFBlocks.HEDGE.get(), block -> this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of(
 			new Weighted<>(plainModel(ModelTemplates.CUBE_ALL.create(block, TextureMapping.cube(block), this.modelOutput)), 10),
