@@ -117,18 +117,37 @@ public abstract class WoodBlockBuilders extends BlockModelGenerators {
 		this.registerSimpleItemModel(pressurePlate, unpressed);
 	}
 
-	public void generateSign(Block floor, Block wall, TextureMapping mapping) {
-		MultiVariant model = plainVariant(ModelTemplates.PARTICLE_ONLY.create(floor, mapping, this.modelOutput));
-		this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(floor, model));
-		this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(wall, model));
-		this.registerSimpleFlatItemModel(floor.asItem());
+	public void generateSign(Block sign, Block wall, Block particleBlock) {
+		TextureMapping mapping = new TextureMapping().put(TextureSlot.ALL, TextureMapping.getBlockTexture(sign)).put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(particleBlock));
+		MultiVariant standingRot0 = BlockModelGenerators.plainVariant(ModelTemplates.SIGN_ROT_0.create(ModelLocationUtils.getModelLocation(sign, "_rot_0"), mapping, this.modelOutput));
+		MultiVariant standingRot1 = BlockModelGenerators.plainVariant(ModelTemplates.SIGN_ROT_1.create(ModelLocationUtils.getModelLocation(sign, "_rot_1"), mapping, this.modelOutput));
+		MultiVariant standingRot2 = BlockModelGenerators.plainVariant(ModelTemplates.SIGN_ROT_2.create(ModelLocationUtils.getModelLocation(sign, "_rot_2"), mapping, this.modelOutput));
+		MultiVariant standingRot3 = BlockModelGenerators.plainVariant(ModelTemplates.SIGN_ROT_3.create(ModelLocationUtils.getModelLocation(sign, "_rot_3"), mapping, this.modelOutput));
+		this.blockStateOutput.accept(BlockModelGenerators.createSign(sign, standingRot0, standingRot1, standingRot2, standingRot3));
+		MultiVariant wallModel = BlockModelGenerators.plainVariant(ModelTemplates.WALL_SIGN.create(wall, mapping, this.modelOutput));
+		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(wall, wallModel).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT));
+		this.registerSimpleFlatItemModel(sign.asItem());
 	}
 
-	public void generateHangingSign(Block ceiling, Block wall, Block particle) {
-		MultiVariant sign = plainVariant(ModelTemplates.PARTICLE_ONLY.create(ceiling, new TextureMapping().put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(particle)), this.modelOutput));
-		this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ceiling, sign));
-		this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(wall, sign));
-		this.registerSimpleFlatItemModel(ceiling.asItem());
+	public void generateHangingSign(Block hangingSign, Block wall, Block particleBlock) {
+		TextureMapping mapping = new TextureMapping().put(TextureSlot.ALL, TextureMapping.getBlockTexture(hangingSign)).put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(particleBlock));
+		this.blockStateOutput
+			.accept(
+				BlockModelGenerators.createHangingSign(
+					hangingSign,
+					BlockModelGenerators.plainVariant(ModelTemplates.HANGING_SIGN_ROT_0.create(ModelLocationUtils.getModelLocation(hangingSign, "_rot_0"), mapping, this.modelOutput)),
+					BlockModelGenerators.plainVariant(ModelTemplates.HANGING_SIGN_ROT_1.create(ModelLocationUtils.getModelLocation(hangingSign, "_rot_1"), mapping, this.modelOutput)),
+					BlockModelGenerators.plainVariant(ModelTemplates.HANGING_SIGN_ROT_2.create(ModelLocationUtils.getModelLocation(hangingSign, "_rot_2"), mapping, this.modelOutput)),
+					BlockModelGenerators.plainVariant(ModelTemplates.HANGING_SIGN_ROT_3.create(ModelLocationUtils.getModelLocation(hangingSign, "_rot_3"), mapping, this.modelOutput)),
+					BlockModelGenerators.plainVariant(ModelTemplates.ATTACHED_HANGING_SIGN_ROT_0.create(ModelLocationUtils.getModelLocation(hangingSign, "_attached_rot_0"), mapping, this.modelOutput)),
+					BlockModelGenerators.plainVariant(ModelTemplates.ATTACHED_HANGING_SIGN_ROT_1.create(ModelLocationUtils.getModelLocation(hangingSign, "_attached_rot_1"), mapping, this.modelOutput)),
+					BlockModelGenerators.plainVariant(ModelTemplates.ATTACHED_HANGING_SIGN_ROT_2.create(ModelLocationUtils.getModelLocation(hangingSign, "_attached_rot_2"), mapping, this.modelOutput)),
+					BlockModelGenerators.plainVariant(ModelTemplates.ATTACHED_HANGING_SIGN_ROT_3.create(ModelLocationUtils.getModelLocation(hangingSign, "_attached_rot_3"), mapping, this.modelOutput))
+				)
+			);
+		MultiVariant wallModel = BlockModelGenerators.plainVariant(ModelTemplates.WALL_HANGING_SIGN.create(wall, mapping, this.modelOutput));
+		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(wall, wallModel).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT));
+		this.registerSimpleFlatItemModel(hangingSign.asItem());
 	}
 
 	public void generateSlab(Block slab, Block full, TextureMapping mapping) {
