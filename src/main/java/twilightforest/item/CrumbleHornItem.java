@@ -102,21 +102,19 @@ public class CrumbleHornItem extends Item {
 		if (state.isAir() || crumbleMap == null)
 			return false;
 
-		if (living instanceof Player) {
-			if (NeoForge.EVENT_BUS.post(new BreakBlockEvent(serverLevel, pos, state, (Player) living)).isCanceled())
+		if (living instanceof Player player) {
+			if (NeoForge.EVENT_BUS.post(new BreakBlockEvent(serverLevel, pos, state, player)).isCanceled())
 				return false;
 		}
 
 		if (crumbleMap.result() == Blocks.AIR) {
 			if (serverLevel.getRandom().nextFloat() < crumbleMap.chanceToCrumble()) {
-				if (living instanceof Player player) {
+				if (living instanceof ServerPlayer player) {
 					if (block.canHarvestBlock(state, serverLevel, pos, player)) {
 						serverLevel.removeBlock(pos, false);
 						block.playerDestroy(serverLevel, player, pos, state, serverLevel.getBlockEntity(pos), ItemStack.EMPTY);
 						serverLevel.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
-						if (player instanceof ServerPlayer) {
-							player.awardStat(Stats.ITEM_USED.get(this));
-						}
+						player.awardStat(Stats.ITEM_USED.get(this));
 						return true;
 					}
 				} else if (EventHooks.canEntityGrief(serverLevel, living)) {
