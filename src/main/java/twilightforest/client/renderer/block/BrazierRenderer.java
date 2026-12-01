@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -56,10 +57,12 @@ public class BrazierRenderer implements BlockEntityRenderer<BrazierBlockEntity, 
 		stack.pushPose();
 		applyBrazierPose(stack);
 		Identifier loc = state.light.isLit() ? TEXTURE_ON : TEXTURE_OFF;
-		collector.submitModel(model, Unit.INSTANCE, stack, model.renderType(loc), state.lightCoords, OverlayTexture.NO_OVERLAY, 0, crumblingOverlay);
-		if (state.light.isLit()) {
-			collector.order(1).submitModel(model, Unit.INSTANCE, stack, model.renderType(TEXTURE_OVERLAY), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0, crumblingOverlay);
-		}
+		RenderType renderType = model.renderType(loc);
+		collector.submitModel(model, Unit.INSTANCE, stack, renderType, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+		if (state.light.isLit())
+			collector.order(1).submitModel(model, Unit.INSTANCE, stack, model.renderType(TEXTURE_OVERLAY), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+		if (crumblingOverlay != null)
+			collector.order(1).submitCrumblingOverlay(model, Unit.INSTANCE, stack, renderType, state.lightCoords, OverlayTexture.NO_OVERLAY, 0, crumblingOverlay);
 		stack.popPose();
 	}
 
