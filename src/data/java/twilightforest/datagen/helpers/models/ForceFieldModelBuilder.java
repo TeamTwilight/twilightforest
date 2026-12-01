@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 
 public class ForceFieldModelBuilder {
 
-	private boolean defaultShade = true;
+	private @Nullable Direction defaultShade = null;
 	private int brightnessOverride = 0;
 	private int tint = CuboidFace.NO_TINT;
 	private final List<ForceFieldElementBuilder> elements = new ArrayList<>();
@@ -41,8 +41,8 @@ public class ForceFieldModelBuilder {
 		return this;
 	}
 
-	public ForceFieldModelBuilder disableShade() {
-		this.defaultShade = false;
+	public ForceFieldModelBuilder shade(@Nullable Direction direction) {
+		this.defaultShade = direction;
 		return this;
 	}
 
@@ -60,13 +60,13 @@ public class ForceFieldModelBuilder {
 		private Vector3f from = new Vector3f();
 		private Vector3f to = new Vector3f(16, 16, 16);
 		private final Map<Direction, FaceBuilder> faces = new LinkedHashMap<>();
-		private final boolean shade;
+		private final @Nullable Direction shade;
 		private final int light;
 		private final int tint;
 		private @Nullable Pair<ExtraDirection, Boolean> condition = null;
 		private final List<ExtraDirection> parents = new ArrayList<>();
 
-		private ForceFieldElementBuilder(boolean defaultShade, int brightnessOverride, int tint) {
+		private ForceFieldElementBuilder(@Nullable Direction defaultShade, int brightnessOverride, int tint) {
 			this.shade = defaultShade;
 			this.light = brightnessOverride;
 			this.tint = tint;
@@ -141,7 +141,7 @@ public class ForceFieldModelBuilder {
 			Optional<ForceFieldElement.Condition> condition = this.condition == null
 				? Optional.empty()
 				: Optional.of(new ForceFieldElement.Condition(this.condition.getFirst(), this.condition.getSecond(), List.copyOf(this.parents)));
-			return new ForceFieldElement(this.from, this.to, faces, this.shade, this.light, condition);
+			return new ForceFieldElement(this.from, this.to, faces, Optional.ofNullable(this.shade), this.light, condition);
 		}
 
 		public ForceFieldModelBuilder end() {

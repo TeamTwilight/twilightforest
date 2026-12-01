@@ -12,13 +12,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-public record ForceFieldElement(Vector3fc from, Vector3fc to, Map<Direction, ForceFieldElement.Face> faces, boolean shade, int lightEmission, Optional<ForceFieldElement.Condition> condition) {
+public record ForceFieldElement(Vector3fc from, Vector3fc to, Map<Direction, ForceFieldElement.Face> faces, Optional<Direction> shade, int lightEmission, Optional<ForceFieldElement.Condition> condition) {
 
 	public static final Codec<ForceFieldElement> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 		ExtraCodecs.VECTOR3F.fieldOf("from").forGetter(ForceFieldElement::from),
 		ExtraCodecs.VECTOR3F.fieldOf("to").forGetter(ForceFieldElement::to),
 		Codec.unboundedMap(Direction.CODEC, ForceFieldElement.Face.CODEC).fieldOf("faces").forGetter(ForceFieldElement::faces),
-		Codec.BOOL.optionalFieldOf("shade", true).forGetter(ForceFieldElement::shade),
+		Direction.CODEC.optionalFieldOf("shade").forGetter(ForceFieldElement::shade),
 		Codec.intRange(0, 15).optionalFieldOf("light_emission", 0).forGetter(ForceFieldElement::lightEmission),
 		ForceFieldElement.Condition.CODEC.optionalFieldOf("condition").forGetter(ForceFieldElement::condition)
 	).apply(instance, ForceFieldElement::new));

@@ -744,7 +744,7 @@ public abstract class BlockModelBuilders extends WoodBlockBuilders {
 
 	public void forcefield(Block block, int tint) {
 		this.blockStateOutput.accept(createSimpleBlock(block, MultiVariant.of(new CustomBlockStateModelBuilder.Simple(new UnbakedForceFieldBlockStateModel(new Material(TwilightForestMod.prefix("block/forcefield_white")), false, ForceFieldModelBuilder.begin()
-			.tintAll(0).brightnessOverride(15).disableShade()
+			.tintAll(0).brightnessOverride(15).shade(null)
 			//WEST
 			.forceFieldElement().ifState(ForceFieldModel.ExtraDirection.WEST, true).from(0, 7, 7).to(7, 9, 9).face(Direction.WEST).cullface(Direction.WEST).uvs(7, 7, 9, 9).end()
 				.ifElse().from(7, 7, 7).to(9, 9, 9).face(Direction.WEST).uvs(7, 7, 9, 9).end().end()
