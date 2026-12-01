@@ -77,7 +77,7 @@ public class TFDimensionGenerator {
                         .set(EnvironmentAttributes.SKY_LIGHT_COLOR, new Vector3f(0.65F, 0.65F, 1.0F))
 						.set(EnvironmentAttributes.AMBIENT_LIGHT_COLOR, new Vector3f(10f / 255f, 10f / 255f, 10f / 255f))
 						.set(EnvironmentAttributes.CLOUD_HEIGHT, 128.0F)
-						.set(EnvironmentAttributes.CLOUD_COLOR, new Vector4f(1.0F, 0.5F, 0.5F, 0.55F))
+						.set(EnvironmentAttributes.CLOUD_COLOR, new Vector4f(0.5F, 0.5F, 0.55F, 1.0F))
 						.set(EnvironmentAttributes.CLOUD_FOG_END_DISTANCE, 768.0F)
                         .set(NeoForgeEnvironmentAttributes.CUSTOM_SKYBOX, TwilightForestRenderInfo.SKY_RENDERER)
                         .set(NeoForgeEnvironmentAttributes.CUSTOM_WEATHER_EFFECTS, TwilightForestRenderInfo.WEATHER_RENDERER)
