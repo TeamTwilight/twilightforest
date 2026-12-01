@@ -11,14 +11,20 @@
       "0": [
         {
           "type": "twilightforest:giant_miner",
-          "maxCount": 1,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 1,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:armored_giant",
-          "maxCount": 1,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 1,
+            "min_inclusive": 1
+          },
           "weight": 10
         }
       ]

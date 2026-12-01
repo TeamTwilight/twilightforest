@@ -1,5 +1,106 @@
 {
   "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {
+          "minecraft:creeper": {
+            "charge": 0.35,
+            "energy_budget": 0.15
+          },
+          "minecraft:enderman": {
+            "charge": 0.4,
+            "energy_budget": 0.15
+          },
+          "minecraft:skeleton": {
+            "charge": 0.3,
+            "energy_budget": 0.15
+          },
+          "minecraft:slime": {
+            "charge": 0.2,
+            "energy_budget": 0.15
+          },
+          "minecraft:spider": {
+            "charge": 0.2,
+            "energy_budget": 0.15
+          },
+          "minecraft:zombie": {
+            "charge": 0.2,
+            "energy_budget": 0.15
+          },
+          "twilightforest:kobold": {
+            "charge": 0.2,
+            "energy_budget": 0.15
+          }
+        },
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "type": "minecraft:bat",
+              "count": 1,
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "type": "minecraft:spider",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 3,
+                "min_inclusive": 2
+              },
+              "weight": 10
+            },
+            {
+              "type": "minecraft:zombie",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 2,
+                "min_inclusive": 1
+              },
+              "weight": 10
+            },
+            {
+              "type": "minecraft:skeleton",
+              "count": 1,
+              "weight": 10
+            },
+            {
+              "type": "minecraft:creeper",
+              "count": 1,
+              "weight": 1
+            },
+            {
+              "type": "minecraft:slime",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 4,
+                "min_inclusive": 2
+              },
+              "weight": 10
+            },
+            {
+              "type": "minecraft:enderman",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 2,
+                "min_inclusive": 1
+              },
+              "weight": 1
+            },
+            {
+              "type": "twilightforest:kobold",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 3,
+                "min_inclusive": 1
+              },
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
     "minecraft:visual/fog_color": "#c0ffd8",
     "minecraft:visual/sky_color": "#20224a",
     "minecraft:visual/water_fog_color": "#050533"
@@ -34,95 +135,5 @@
     ]
   ],
   "has_precipitation": true,
-  "spawn_costs": {
-    "minecraft:creeper": {
-      "charge": 0.35,
-      "energy_budget": 0.15
-    },
-    "minecraft:enderman": {
-      "charge": 0.4,
-      "energy_budget": 0.15
-    },
-    "minecraft:skeleton": {
-      "charge": 0.3,
-      "energy_budget": 0.15
-    },
-    "minecraft:slime": {
-      "charge": 0.2,
-      "energy_budget": 0.15
-    },
-    "minecraft:spider": {
-      "charge": 0.2,
-      "energy_budget": 0.15
-    },
-    "minecraft:zombie": {
-      "charge": 0.2,
-      "energy_budget": 0.15
-    },
-    "twilightforest:kobold": {
-      "charge": 0.2,
-      "energy_budget": 0.15
-    }
-  },
-  "spawners": {
-    "ambient": [
-      {
-        "type": "minecraft:bat",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 10
-      }
-    ],
-    "axolotls": [],
-    "creature": [],
-    "misc": [],
-    "monster": [
-      {
-        "type": "minecraft:spider",
-        "maxCount": 3,
-        "minCount": 2,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:zombie",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:skeleton",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:creeper",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 1
-      },
-      {
-        "type": "minecraft:slime",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:enderman",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 1
-      },
-      {
-        "type": "twilightforest:kobold",
-        "maxCount": 3,
-        "minCount": 1,
-        "weight": 10
-      }
-    ],
-    "underground_water_creature": [],
-    "water_ambient": [],
-    "water_creature": []
-  },
   "temperature": 0.35
 }

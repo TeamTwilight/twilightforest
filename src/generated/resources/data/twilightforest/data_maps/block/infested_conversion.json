@@ -1,22 +1,10 @@
 {
   "values": {
-    "minecraft:chiseled_stone_bricks": {
-      "Name": "minecraft:infested_chiseled_stone_bricks"
-    },
-    "minecraft:cobblestone": {
-      "Name": "minecraft:infested_cobblestone"
-    },
-    "minecraft:cracked_stone_bricks": {
-      "Name": "minecraft:infested_cracked_stone_bricks"
-    },
-    "minecraft:mossy_stone_bricks": {
-      "Name": "minecraft:infested_mossy_stone_bricks"
-    },
-    "minecraft:stone": {
-      "Name": "minecraft:infested_stone"
-    },
-    "minecraft:stone_bricks": {
-      "Name": "minecraft:infested_stone_bricks"
-    }
+    "minecraft:chiseled_stone_bricks": "minecraft:infested_chiseled_stone_bricks",
+    "minecraft:cobblestone": "minecraft:infested_cobblestone",
+    "minecraft:cracked_stone_bricks": "minecraft:infested_cracked_stone_bricks",
+    "minecraft:mossy_stone_bricks": "minecraft:infested_mossy_stone_bricks",
+    "minecraft:stone": "minecraft:infested_stone",
+    "minecraft:stone_bricks": "minecraft:infested_stone_bricks"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "type": "twilightforest:underground_plants",
+  "max_count": 1,
+  "spawn_in_structure": false,
+  "state": {
+    "id": "twilightforest:iron_oreberry_bush",
+    "properties": {
+      "age": "3",
+      "layers": "0"
+    }
+  }
+}

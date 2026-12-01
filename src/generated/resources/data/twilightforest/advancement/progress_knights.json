@@ -6,19 +6,17 @@
     },
     "previous_progression": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:type_specific/player": {
-                "advancements": {
-                  "twilightforest:progress_trophy_pedestal": true
-                }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "advancements": {
+                "twilightforest:progress_trophy_pedestal": true
               }
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:tick"
     },

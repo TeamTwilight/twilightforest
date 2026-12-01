@@ -7,68 +7,101 @@
       "0": [
         {
           "type": "twilightforest:redcap",
-          "maxCount": 4,
-          "minCount": 2,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 4,
+            "min_inclusive": 2
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:redcap_sapper",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 2
         },
         {
           "type": "minecraft:skeleton",
-          "maxCount": 3,
-          "minCount": 2,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 3,
+            "min_inclusive": 2
+          },
           "weight": 10
         },
         {
           "type": "minecraft:cave_spider",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "minecraft:creeper",
-          "maxCount": 1,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 1,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "minecraft:enderman",
-          "maxCount": 1,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 1,
+            "min_inclusive": 1
+          },
           "weight": 1
         },
         {
           "type": "twilightforest:wraith",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 2
         },
         {
           "type": "twilightforest:fire_beetle",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:slime_beetle",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:pinch_beetle",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "minecraft:witch",
-          "maxCount": 1,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 1,
+            "min_inclusive": 1
+          },
           "weight": 1
         }
       ]

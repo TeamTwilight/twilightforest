@@ -1,0 +1,19 @@
+{
+  "type": "twilightforest:wood_roots",
+  "root_block": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": "twilightforest:root",
+        "weight": 6
+      },
+      {
+        "data": "twilightforest:liveroot_block",
+        "weight": 1
+      }
+    ]
+  },
+  "root_ore": {
+    "id": "twilightforest:liveroot_block"
+  }
+}

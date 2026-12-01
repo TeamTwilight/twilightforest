@@ -3,15 +3,13 @@
   "criteria": {
     "giant": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "twilightforest:giant_miner"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "twilightforest:giant_miner"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     },

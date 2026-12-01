@@ -1,0 +1,6 @@
+{
+  "type": "twilightforest:underground_plants",
+  "max_count": 2147483647,
+  "spawn_in_structure": true,
+  "state": "twilightforest:trollvidr"
+}

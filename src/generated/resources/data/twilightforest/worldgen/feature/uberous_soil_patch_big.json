@@ -1,0 +1,20 @@
+{
+  "type": "twilightforest:mycelium_blob",
+  "half_height": 1,
+  "radius": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 8,
+    "min_inclusive": 4
+  },
+  "state_provider": {
+    "id": "twilightforest:uberous_soil"
+  },
+  "target": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:podzol",
+      "minecraft:coarse_dirt",
+      "minecraft:dirt"
+    ]
+  }
+}

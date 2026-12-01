@@ -3,18 +3,16 @@
   "criteria": {
     "wraith": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "twilightforest:wraith",
-              "minecraft:location": {
-                "structures": "twilightforest:large_hollow_hill"
-              }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "twilightforest:wraith",
+            "minecraft:location": {
+              "structures": "twilightforest:large_hollow_hill"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     }

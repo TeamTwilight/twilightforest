@@ -8,7 +8,7 @@
           "name": "minecraft:coal_block"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
@@ -17,7 +17,7 @@
           "name": "minecraft:iron_block"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
@@ -26,7 +26,7 @@
           "name": "minecraft:copper_block"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
@@ -35,7 +35,7 @@
           "name": "minecraft:lapis_block"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
@@ -44,7 +44,7 @@
           "name": "minecraft:gold_block"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
@@ -53,7 +53,7 @@
           "name": "minecraft:diamond_block"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
@@ -62,7 +62,7 @@
           "name": "minecraft:emerald_block"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:gameplay/questing_ram_reward_blocks"

@@ -8,7 +8,7 @@
           "value": "minecraft:entities/wolf"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:entities/mist_wolf"

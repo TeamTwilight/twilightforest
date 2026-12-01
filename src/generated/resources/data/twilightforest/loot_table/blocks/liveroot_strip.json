@@ -2,26 +2,24 @@
   "type": "minecraft:block_interact",
   "pools": [
     {
-      "conditions": [
-        {
-          "ability": "axe_strip",
-          "condition": "neoforge:can_item_perform_ability"
+      "condition": {
+        "type": "minecraft:match_tool",
+        "predicate": {
+          "items": "#minecraft:axes"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "enchantment": "minecraft:fortune",
-              "formula": "minecraft:ore_drops",
-              "function": "minecraft:apply_bonus"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:apply_bonus",
+            "enchantment": "minecraft:fortune",
+            "formula": "minecraft:ore_drops"
+          },
           "name": "twilightforest:liveroot"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:blocks/liveroot_strip"

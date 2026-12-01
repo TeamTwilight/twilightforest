@@ -26,7 +26,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             7.0,
             9.0,
@@ -55,7 +54,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -84,7 +82,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             16.0,
             9.0,
@@ -113,7 +110,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -142,7 +138,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             7.0,
@@ -171,7 +166,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -200,7 +194,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             16.0,
@@ -229,7 +222,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -258,7 +250,6 @@
             0.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -287,7 +278,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -316,7 +306,6 @@
             9.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -345,7 +334,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -406,7 +394,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             7.0,
             7.0,
@@ -438,7 +425,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             7.0,
@@ -470,7 +456,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             7.0,
             9.0,
@@ -531,7 +516,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             16.0,
             7.0,
@@ -563,7 +547,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             7.0,
@@ -595,7 +578,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             16.0,
             9.0,
@@ -656,7 +638,6 @@
             0.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             7.0,
@@ -688,7 +669,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             7.0,
@@ -720,7 +700,6 @@
             0.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -781,7 +760,6 @@
             9.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             7.0,
@@ -813,7 +791,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             7.0,
@@ -845,7 +822,6 @@
             9.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -906,7 +882,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             7.0,
             16.0,
@@ -938,7 +913,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             16.0,
@@ -970,7 +944,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             7.0,
             9.0,
@@ -1031,7 +1004,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             16.0,
             16.0,
@@ -1063,7 +1035,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             16.0,
@@ -1095,7 +1066,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             16.0,
             9.0,
@@ -1156,7 +1126,6 @@
             0.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             16.0,
@@ -1188,7 +1157,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             16.0,
@@ -1220,7 +1188,6 @@
             0.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -1281,7 +1248,6 @@
             9.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             16.0,
@@ -1313,7 +1279,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             16.0,
@@ -1345,7 +1310,6 @@
             9.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -1406,7 +1370,6 @@
             0.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             7.0,
             9.0,
@@ -1438,7 +1401,6 @@
             0.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -1470,7 +1432,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             7.0,
             9.0,
@@ -1531,7 +1492,6 @@
             0.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             16.0,
             9.0,
@@ -1563,7 +1523,6 @@
             0.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -1595,7 +1554,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             16.0,
             9.0,
@@ -1656,7 +1614,6 @@
             9.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             7.0,
             9.0,
@@ -1688,7 +1645,6 @@
             9.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -1720,7 +1676,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             7.0,
             9.0,
@@ -1781,7 +1736,6 @@
             9.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             16.0,
             9.0,
@@ -1813,7 +1767,6 @@
             9.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             9.0,
             9.0,
@@ -1845,7 +1798,6 @@
             7.0
           ],
           "light_emission": 15,
-          "shade": false,
           "to": [
             16.0,
             9.0,

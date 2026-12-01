@@ -8,26 +8,24 @@
           "value": "twilightforest:chests/labyrinth_vault"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "enchantments": {
-                "minecraft:efficiency": 4.0,
-                "minecraft:fortune": 2.0,
-                "minecraft:unbreaking": 3.0
-              },
-              "function": "minecraft:set_enchantments"
+          "modifier": {
+            "type": "minecraft:set_enchantments",
+            "enchantments": {
+              "minecraft:efficiency": 4,
+              "minecraft:fortune": 2,
+              "minecraft:unbreaking": 3
             }
-          ],
+          },
           "name": "twilightforest:mazebreaker_pickaxe"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:chests/labyrinth_vault_jackpot"

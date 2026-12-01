@@ -3,21 +3,19 @@
   "criteria": {
     "jerky": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "minecraft:zombie",
-              "minecraft:flags": {
-                "is_baby": true
-              },
-              "minecraft:vehicle": {
-                "minecraft:entity_type": "minecraft:chicken"
-              }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:zombie",
+            "minecraft:flags": {
+              "is_baby": true
+            },
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "minecraft:chicken"
             }
           }
-        ],
+        },
         "killing_blow": {
           "direct_entity": {
             "minecraft:equipment": {

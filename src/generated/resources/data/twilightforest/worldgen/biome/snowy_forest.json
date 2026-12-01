@@ -1,10 +1,39 @@
 {
   "attributes": {
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.05,
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {
+          "twilightforest:winter_wolf": {
+            "charge": 0.6,
+            "energy_budget": 0.15
+          },
+          "twilightforest:yeti": {
+            "charge": 0.6,
+            "energy_budget": 0.15
+          }
+        },
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "twilightforest:winter_wolf",
+              "count": 1,
+              "weight": 5
+            },
+            {
+              "type": "twilightforest:yeti",
+              "count": 1,
+              "weight": 5
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
     "minecraft:visual/fog_color": "#ffffff",
     "minecraft:visual/sky_color": "#808080"
   },
   "carvers": "twilightforest:tf_caves",
-  "creature_spawn_probability": 0.05,
   "downfall": 0.9,
   "effects": {
     "foliage_color": "#ffffff",
@@ -46,38 +75,5 @@
     ]
   ],
   "has_precipitation": true,
-  "spawn_costs": {
-    "twilightforest:winter_wolf": {
-      "charge": 0.6,
-      "energy_budget": 0.15
-    },
-    "twilightforest:yeti": {
-      "charge": 0.6,
-      "energy_budget": 0.15
-    }
-  },
-  "spawners": {
-    "ambient": [],
-    "axolotls": [],
-    "creature": [],
-    "misc": [],
-    "monster": [
-      {
-        "type": "twilightforest:winter_wolf",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
-      },
-      {
-        "type": "twilightforest:yeti",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
-      }
-    ],
-    "underground_water_creature": [],
-    "water_ambient": [],
-    "water_creature": []
-  },
   "temperature": 0.09
 }

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:blasting",
+  "cookingtime": 100,
   "experience": 1.0,
   "group": "copper_nugget",
   "ingredient": "twilightforest:copper_berry",

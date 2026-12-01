@@ -3,19 +3,17 @@
   "criteria": {
     "kill_lich": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:type_specific/player": {
-                "advancements": {
-                  "twilightforest:progress_lich": true
-                }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "advancements": {
+                "twilightforest:progress_lich": true
               }
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:tick"
     },

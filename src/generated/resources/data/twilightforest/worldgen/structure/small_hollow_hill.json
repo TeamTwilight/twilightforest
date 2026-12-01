@@ -7,32 +7,47 @@
       "0": [
         {
           "type": "minecraft:spider",
-          "maxCount": 4,
-          "minCount": 4,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 4,
+            "min_inclusive": 4
+          },
           "weight": 10
         },
         {
           "type": "minecraft:zombie",
-          "maxCount": 4,
-          "minCount": 4,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 4,
+            "min_inclusive": 4
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:redcap",
-          "maxCount": 4,
-          "minCount": 4,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 4,
+            "min_inclusive": 4
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:swarm_spider",
-          "maxCount": 4,
-          "minCount": 4,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 4,
+            "min_inclusive": 4
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:kobold",
-          "maxCount": 8,
-          "minCount": 4,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 8,
+            "min_inclusive": 4
+          },
           "weight": 10
         }
       ]

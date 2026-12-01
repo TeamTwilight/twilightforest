@@ -1,0 +1,32 @@
+{
+  "type": "twilightforest:mega_oak",
+  "add_first_five_chance": 1,
+  "add_second_five_chance": 1,
+  "branch_provider": {
+    "id": "twilightforest:twilight_oak_wood",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "check_water": false,
+  "decorators": [],
+  "has_leaves": true,
+  "leaves_provider": {
+    "id": "twilightforest:twilight_oak_leaves",
+    "properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
+  },
+  "minimum_size": 16,
+  "roots_provider": {
+    "id": "twilightforest:root"
+  },
+  "trunk_provider": {
+    "id": "twilightforest:twilight_oak_log",
+    "properties": {
+      "axis": "y"
+    }
+  }
+}

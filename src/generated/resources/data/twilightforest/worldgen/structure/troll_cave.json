@@ -11,40 +11,58 @@
       "0": [
         {
           "type": "minecraft:creeper",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 5
         },
         {
           "type": "minecraft:skeleton",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:troll",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 20
         },
         {
           "type": "minecraft:witch",
-          "maxCount": 1,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 1,
+            "min_inclusive": 1
+          },
           "weight": 5
         }
       ],
       "1": [
         {
           "type": "twilightforest:giant_miner",
-          "maxCount": 1,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 1,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:armored_giant",
-          "maxCount": 1,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 1,
+            "min_inclusive": 1
+          },
           "weight": 10
         }
       ]

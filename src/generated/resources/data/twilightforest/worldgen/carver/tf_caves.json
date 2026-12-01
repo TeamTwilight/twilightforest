@@ -1,0 +1,40 @@
+{
+  "type": "twilightforest:tf_caves",
+  "floor_level": -0.7,
+  "horizontal_radius_multiplier": 1.05,
+  "probability": 0.1,
+  "replaceable": "#twilightforest:carver_replaceables",
+  "vertical_radius_multiplier": 1.05,
+  "walls": {
+    "provider": {
+      "type": "minecraft:noise",
+      "noise": {
+        "base_amplitude": 0.955388882960065,
+        "base_octave": 0
+      },
+      "scale": 0.5,
+      "seed": 6972119253061020355,
+      "states": [
+        "minecraft:dirt",
+        "minecraft:dirt",
+        "minecraft:rooted_dirt",
+        "minecraft:dirt",
+        "minecraft:dirt",
+        "minecraft:coarse_dirt",
+        "minecraft:dirt",
+        "minecraft:dirt"
+      ]
+    },
+    "rule": "roof_and_sides"
+  },
+  "y": {
+    "type": "minecraft:uniform",
+    "max_inclusive": {
+      "absolute": -8
+    },
+    "min_inclusive": {
+      "above_bottom": 16
+    }
+  },
+  "yScale": 0.6
+}

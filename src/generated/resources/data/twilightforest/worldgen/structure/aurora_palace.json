@@ -10,20 +10,29 @@
       "0": [
         {
           "type": "twilightforest:snow_guardian",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:stable_ice_core",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:unstable_ice_core",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 5
         }
       ]

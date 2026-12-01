@@ -1,0 +1,11 @@
+{
+  "type": "twilightforest:underground_plants",
+  "max_count": 2147483647,
+  "spawn_in_structure": false,
+  "state": {
+    "id": "twilightforest:torchberry_plant",
+    "properties": {
+      "has_torchberries": "true"
+    }
+  }
+}

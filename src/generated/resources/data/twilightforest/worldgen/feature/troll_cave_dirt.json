@@ -1,0 +1,19 @@
+{
+  "type": "twilightforest:mycelium_blob",
+  "half_height": 0,
+  "radius": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 5,
+    "min_inclusive": 2
+  },
+  "state_provider": {
+    "id": "minecraft:dirt"
+  },
+  "target": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:stone",
+      "twilightforest:deadrock"
+    ]
+  }
+}

@@ -5,17 +5,15 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1.0,
-                "min": 0.0
-              },
-              "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:enchanted_count_increase",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 1.0,
+              "min": 0.0
+            },
+            "enchantment": "minecraft:looting"
+          },
           "name": "twilightforest:meef_stroganoff"
         }
       ],
@@ -42,27 +40,25 @@
         }
       ],
       "name": "minoshroom_trophy",
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "extra_count_per_player": {
-                "type": "minecraft:uniform",
-                "max": 1.0,
-                "min": -2.0
-              },
-              "function": "twilightforest:multiplayer_addition"
+          "modifier": {
+            "type": "twilightforest:multiplayer_addition",
+            "extra_count_per_player": {
+              "type": "minecraft:uniform",
+              "max": 1,
+              "min": -2
             }
-          ],
+          },
           "name": "twilightforest:diamond_minotaur_axe"
         }
       ],
       "name": "minoshroom_axe",
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:entities/minoshroom"

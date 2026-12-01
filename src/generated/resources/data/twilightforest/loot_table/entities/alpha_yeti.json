@@ -5,67 +5,67 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
-              "count": 6.0,
-              "function": "minecraft:set_count"
+              "type": "minecraft:set_count",
+              "count": 6
             },
             {
+              "type": "minecraft:enchanted_count_increase",
               "count": {
                 "type": "minecraft:uniform",
                 "max": 1.0,
                 "min": 0.0
               },
-              "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
+              "enchantment": "minecraft:looting"
             },
             {
+              "type": "twilightforest:multiplayer_addition",
               "extra_count_per_player": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "twilightforest:multiplayer_addition"
+                "max": 3,
+                "min": 1
+              }
             }
           ],
           "name": "twilightforest:alpha_yeti_fur"
         }
       ],
       "name": "alpha_yeti_fur",
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
-              "count": 6.0,
-              "function": "minecraft:set_count"
+              "type": "minecraft:set_count",
+              "count": 6
             },
             {
+              "type": "minecraft:enchanted_count_increase",
               "count": {
                 "type": "minecraft:uniform",
                 "max": 1.0,
                 "min": 0.0
               },
-              "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
+              "enchantment": "minecraft:looting"
             },
             {
+              "type": "twilightforest:multiplayer_addition",
               "extra_count_per_player": {
                 "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 0.0
-              },
-              "function": "twilightforest:multiplayer_addition"
+                "max": 2,
+                "min": 0
+              }
             }
           ],
           "name": "twilightforest:ice_bomb"
         }
       ],
       "name": "alpha_yeti_bombs",
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
@@ -75,7 +75,7 @@
         }
       ],
       "name": "alpha_yeti_trophy",
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:entities/alpha_yeti"

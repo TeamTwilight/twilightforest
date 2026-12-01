@@ -5,75 +5,75 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 35.0,
-                "min": 5.0
-              },
-              "function": "minecraft:set_count"
+                "max": 35,
+                "min": 5
+              }
             },
             {
+              "type": "minecraft:enchanted_count_increase",
               "count": {
                 "type": "minecraft:uniform",
                 "max": 1.0,
                 "min": 0.0
               },
-              "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
+              "enchantment": "minecraft:looting"
             },
             {
+              "type": "twilightforest:multiplayer_addition",
               "extra_count_per_player": {
                 "type": "minecraft:uniform",
-                "max": 10.0,
-                "min": 5.0
-              },
-              "function": "twilightforest:multiplayer_addition"
+                "max": 10,
+                "min": 5
+              }
             }
           ],
           "name": "twilightforest:hydra_chop"
         }
       ],
       "name": "hydra_chop",
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 10.0,
-                "min": 7.0
-              },
-              "function": "minecraft:set_count"
+                "max": 10,
+                "min": 7
+              }
             },
             {
+              "type": "minecraft:enchanted_count_increase",
               "count": {
                 "type": "minecraft:uniform",
                 "max": 2.0,
                 "min": 0.0
               },
-              "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
+              "enchantment": "minecraft:looting"
             },
             {
+              "type": "twilightforest:multiplayer_addition",
               "extra_count_per_player": {
                 "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "twilightforest:multiplayer_addition"
+                "max": 3,
+                "min": 1
+              }
             }
           ],
           "name": "twilightforest:fiery_blood"
         }
       ],
       "name": "hydra_blood",
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
@@ -83,7 +83,7 @@
         }
       ],
       "name": "hydra_trophy",
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:entities/hydra"

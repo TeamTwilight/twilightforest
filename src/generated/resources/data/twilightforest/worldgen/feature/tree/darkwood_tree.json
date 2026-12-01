@@ -1,0 +1,75 @@
+{
+  "type": "twilightforest:dark_canopy_tree",
+  "below_trunk_provider": "minecraft:soil_beneath_tree",
+  "decorators": [
+    {
+      "type": "twilightforest:tree_roots",
+      "additional_random_strands": 1,
+      "base_strand_count": 3,
+      "ground_roots_provider": {
+        "type": "minecraft:weighted",
+        "entries": [
+          {
+            "data": "twilightforest:root",
+            "weight": 6
+          },
+          {
+            "data": "twilightforest:liveroot_block",
+            "weight": 1
+          }
+        ]
+      },
+      "rootPenetrability": 1,
+      "root_length": 5,
+      "y_offset": 0
+    }
+  ],
+  "foliage_placer": {
+    "type": "twilightforest:spheroid_foliage_placer",
+    "horizontal_radius": 4.5,
+    "offset": 0,
+    "random_add_horizontal": 1,
+    "random_add_vertical": 0,
+    "shag_factor": 36,
+    "vertical_filler_bias": 0.45,
+    "vertical_radius": 2.25
+  },
+  "foliage_provider": {
+    "id": "twilightforest:hardened_dark_leaves"
+  },
+  "ignore_vines": true,
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 4,
+    "lower_size": 1
+  },
+  "trunk_placer": {
+    "type": "twilightforest:branching_trunk_placer",
+    "base_height": 9,
+    "branch_config": {
+      "branch_provider": {
+        "id": "twilightforest:dark_wood",
+        "properties": {
+          "axis": "y"
+        }
+      },
+      "count_minimum": 4,
+      "downwards_pitch": 0.23,
+      "length": 8.0,
+      "random_add_count": 0,
+      "random_add_length": 2.0,
+      "spacing_yaw": 0.23
+    },
+    "branch_start_offset_down": 6,
+    "height_rand_a": 1,
+    "height_rand_b": 1,
+    "perpendicular_branches": false,
+    "prevent_exposed_root": false
+  },
+  "trunk_provider": {
+    "id": "twilightforest:dark_log",
+    "properties": {
+      "axis": "y"
+    }
+  }
+}

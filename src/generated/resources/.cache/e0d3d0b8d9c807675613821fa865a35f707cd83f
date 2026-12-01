@@ -1,9 +1,8 @@
-// 26.2	2026-11-12T00:08:22.342928	Data Maps
+// 26.3	2026-12-01T12:45:07.365071	Data Maps
+682bcd467c668a822a5e8cee91d35e478d5ac66e data/neoforge/data_maps/block/transformables.json
 aaf736767d7e0660bb90e3835d0f1de41f25d955 data/neoforge/data_maps/entity_type/parrot_imitations.json
-30c50db57cf2c1a439799e1d9f04f334efbe0ff2 data/neoforge/data_maps/item/compostables.json
-1bda341a4fd3cfbd09ba74b7072ce0931799b473 data/neoforge/data_maps/item/furnace_fuels.json
 8a5b0485a5ac296217fe1f69fc34d7126e5ca4c9 data/twilightforest/data_maps/block/crumble_horn.json
-1e952e0cfbf77c6e7cc049de0f97e5887541e2c7 data/twilightforest/data_maps/block/infested_conversion.json
+ade796e5ddab85c07d58361487f45d4f7c9081e1 data/twilightforest/data_maps/block/infested_conversion.json
 7250563057afb29996423871be69f9cd4f78b7cc data/twilightforest/data_maps/block/ore_map_color.json
 d099ac5fbfe0eeabbacb4ef8c4d738bd2c795414 data/twilightforest/data_maps/entity_type/ominous_fire.json
 f5a5270de0e2efc94735b1807a6d8ee6e27984cd data/twilightforest/data_maps/entity_type/transformation_powder.json

@@ -5,30 +5,14 @@
       "entries": [
         {
           "type": "minecraft:dynamic",
-          "conditions": [
-            {
-              "condition": "minecraft:inverted",
-              "term": {
-                "condition": "minecraft:match_tool",
-                "predicate": {
-                  "predicates": {
-                    "minecraft:enchantments": [
-                      {
-                        "enchantments": "minecraft:silk_touch",
-                        "levels": {
-                          "min": 1
-                        }
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          ],
+          "condition": {
+            "type": "minecraft:inverted",
+            "term": "minecraft:tool/can_silk_touch"
+          },
           "name": "twilightforest:candles"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
@@ -37,59 +21,39 @@
           "children": [
             {
               "type": "minecraft:item",
-              "conditions": [
-                {
-                  "condition": "minecraft:inverted",
-                  "term": {
-                    "condition": "minecraft:match_tool",
-                    "predicate": {
-                      "predicates": {
-                        "minecraft:enchantments": [
-                          {
-                            "enchantments": "minecraft:silk_touch",
-                            "levels": {
-                              "min": 1
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              ],
-              "functions": [
-                {
-                  "function": "minecraft:copy_components",
-                  "include": [
-                    "minecraft:profile",
-                    "minecraft:note_block_sound",
-                    "minecraft:custom_name"
-                  ],
-                  "source": "block_entity"
-                }
-              ],
+              "condition": {
+                "type": "minecraft:inverted",
+                "term": "minecraft:tool/can_silk_touch"
+              },
+              "modifier": {
+                "type": "minecraft:copy_components",
+                "include": [
+                  "minecraft:profile",
+                  "minecraft:note_block_sound",
+                  "minecraft:custom_name"
+                ],
+                "source": "block_entity"
+              },
               "name": "minecraft:piglin_head"
             },
             {
               "type": "minecraft:item",
-              "functions": [
-                {
-                  "function": "minecraft:copy_components",
-                  "include": [
-                    "twilightforest:skull_candles",
-                    "minecraft:profile",
-                    "minecraft:note_block_sound",
-                    "minecraft:custom_name"
-                  ],
-                  "source": "block_entity"
-                }
-              ],
+              "modifier": {
+                "type": "minecraft:copy_components",
+                "include": [
+                  "twilightforest:skull_candles",
+                  "minecraft:profile",
+                  "minecraft:note_block_sound",
+                  "minecraft:custom_name"
+                ],
+                "source": "block_entity"
+              },
               "name": "twilightforest:piglin_skull_candle"
             }
           ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:blocks/piglin_skull_candle"

@@ -27,19 +27,19 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
-              "count": 7.0,
-              "function": "minecraft:set_count"
+              "type": "minecraft:set_count",
+              "count": 7
             },
             {
+              "type": "minecraft:enchanted_count_increase",
               "count": {
                 "type": "minecraft:uniform",
                 "max": 1.0,
                 "min": 0.0
               },
-              "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
+              "enchantment": "minecraft:looting"
             }
           ],
           "name": "minecraft:packed_ice"
@@ -48,28 +48,26 @@
       "name": "snow_queen_ice",
       "rolls": {
         "type": "minecraft:uniform",
-        "max": 4.0,
-        "min": 1.0
+        "max": 4,
+        "min": 1
       }
     },
     {
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "count": 16.0,
-              "function": "minecraft:set_count"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 16
+          },
           "name": "minecraft:snowball"
         }
       ],
       "name": "snow_queen_snowballs",
       "rolls": {
         "type": "minecraft:uniform",
-        "max": 5.0,
-        "min": 2.0
+        "max": 5,
+        "min": 2
       }
     },
     {
@@ -80,7 +78,7 @@
         }
       ],
       "name": "snow_queen_trophy",
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:entities/snow_queen"

@@ -10,50 +10,74 @@
       "0": [
         {
           "type": "twilightforest:block_and_chain_goblin",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:lower_goblin_knight",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 5
         },
         {
           "type": "twilightforest:helmet_crab",
-          "maxCount": 4,
-          "minCount": 2,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 4,
+            "min_inclusive": 2
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:slime_beetle",
-          "maxCount": 3,
-          "minCount": 2,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 3,
+            "min_inclusive": 2
+          },
           "weight": 10
         },
         {
           "type": "twilightforest:redcap_sapper",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 2
         },
         {
           "type": "twilightforest:kobold",
-          "maxCount": 4,
-          "minCount": 2,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 4,
+            "min_inclusive": 2
+          },
           "weight": 10
         },
         {
           "type": "minecraft:creeper",
-          "maxCount": 2,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+          },
           "weight": 5
         },
         {
           "type": "minecraft:slime",
-          "maxCount": 4,
-          "minCount": 4,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 4,
+            "min_inclusive": 4
+          },
           "weight": 5
         }
       ]

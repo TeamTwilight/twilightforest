@@ -5,15 +5,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          },
           "name": "twilightforest:firefly_particle_spawner"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
       "entries": [
@@ -25,192 +23,152 @@
               "children": [
                 {
                   "type": "minecraft:item",
-                  "conditions": [
-                    {
-                      "block": "twilightforest:firefly_particle_spawner",
-                      "condition": "minecraft:block_state_property",
-                      "properties": {
-                        "particle_radius": "1"
-                      }
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "twilightforest:firefly_particle_spawner",
+                    "state": {
+                      "particle_radius": "1"
                     }
-                  ],
-                  "functions": [
-                    {
-                      "count": 0.0,
-                      "function": "minecraft:set_count"
-                    }
-                  ],
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 0
+                  },
                   "name": "twilightforest:firefly"
                 },
                 {
                   "type": "minecraft:item",
-                  "conditions": [
-                    {
-                      "block": "twilightforest:firefly_particle_spawner",
-                      "condition": "minecraft:block_state_property",
-                      "properties": {
-                        "particle_radius": "2"
-                      }
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "twilightforest:firefly_particle_spawner",
+                    "state": {
+                      "particle_radius": "2"
                     }
-                  ],
-                  "functions": [
-                    {
-                      "count": 1.0,
-                      "function": "minecraft:set_count"
-                    }
-                  ],
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 1
+                  },
                   "name": "twilightforest:firefly"
                 },
                 {
                   "type": "minecraft:item",
-                  "conditions": [
-                    {
-                      "block": "twilightforest:firefly_particle_spawner",
-                      "condition": "minecraft:block_state_property",
-                      "properties": {
-                        "particle_radius": "3"
-                      }
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "twilightforest:firefly_particle_spawner",
+                    "state": {
+                      "particle_radius": "3"
                     }
-                  ],
-                  "functions": [
-                    {
-                      "count": 2.0,
-                      "function": "minecraft:set_count"
-                    }
-                  ],
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 2
+                  },
                   "name": "twilightforest:firefly"
                 },
                 {
                   "type": "minecraft:item",
-                  "conditions": [
-                    {
-                      "block": "twilightforest:firefly_particle_spawner",
-                      "condition": "minecraft:block_state_property",
-                      "properties": {
-                        "particle_radius": "4"
-                      }
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "twilightforest:firefly_particle_spawner",
+                    "state": {
+                      "particle_radius": "4"
                     }
-                  ],
-                  "functions": [
-                    {
-                      "count": 3.0,
-                      "function": "minecraft:set_count"
-                    }
-                  ],
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 3
+                  },
                   "name": "twilightforest:firefly"
                 },
                 {
                   "type": "minecraft:item",
-                  "conditions": [
-                    {
-                      "block": "twilightforest:firefly_particle_spawner",
-                      "condition": "minecraft:block_state_property",
-                      "properties": {
-                        "particle_radius": "5"
-                      }
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "twilightforest:firefly_particle_spawner",
+                    "state": {
+                      "particle_radius": "5"
                     }
-                  ],
-                  "functions": [
-                    {
-                      "count": 4.0,
-                      "function": "minecraft:set_count"
-                    }
-                  ],
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 4
+                  },
                   "name": "twilightforest:firefly"
                 },
                 {
                   "type": "minecraft:item",
-                  "conditions": [
-                    {
-                      "block": "twilightforest:firefly_particle_spawner",
-                      "condition": "minecraft:block_state_property",
-                      "properties": {
-                        "particle_radius": "6"
-                      }
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "twilightforest:firefly_particle_spawner",
+                    "state": {
+                      "particle_radius": "6"
                     }
-                  ],
-                  "functions": [
-                    {
-                      "count": 5.0,
-                      "function": "minecraft:set_count"
-                    }
-                  ],
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 5
+                  },
                   "name": "twilightforest:firefly"
                 },
                 {
                   "type": "minecraft:item",
-                  "conditions": [
-                    {
-                      "block": "twilightforest:firefly_particle_spawner",
-                      "condition": "minecraft:block_state_property",
-                      "properties": {
-                        "particle_radius": "7"
-                      }
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "twilightforest:firefly_particle_spawner",
+                    "state": {
+                      "particle_radius": "7"
                     }
-                  ],
-                  "functions": [
-                    {
-                      "count": 6.0,
-                      "function": "minecraft:set_count"
-                    }
-                  ],
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 6
+                  },
                   "name": "twilightforest:firefly"
                 },
                 {
                   "type": "minecraft:item",
-                  "conditions": [
-                    {
-                      "block": "twilightforest:firefly_particle_spawner",
-                      "condition": "minecraft:block_state_property",
-                      "properties": {
-                        "particle_radius": "8"
-                      }
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "twilightforest:firefly_particle_spawner",
+                    "state": {
+                      "particle_radius": "8"
                     }
-                  ],
-                  "functions": [
-                    {
-                      "count": 7.0,
-                      "function": "minecraft:set_count"
-                    }
-                  ],
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 7
+                  },
                   "name": "twilightforest:firefly"
                 },
                 {
                   "type": "minecraft:item",
-                  "conditions": [
-                    {
-                      "block": "twilightforest:firefly_particle_spawner",
-                      "condition": "minecraft:block_state_property",
-                      "properties": {
-                        "particle_radius": "9"
-                      }
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "twilightforest:firefly_particle_spawner",
+                    "state": {
+                      "particle_radius": "9"
                     }
-                  ],
-                  "functions": [
-                    {
-                      "count": 8.0,
-                      "function": "minecraft:set_count"
-                    }
-                  ],
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 8
+                  },
                   "name": "twilightforest:firefly"
                 },
                 {
                   "type": "minecraft:item",
-                  "conditions": [
-                    {
-                      "block": "twilightforest:firefly_particle_spawner",
-                      "condition": "minecraft:block_state_property",
-                      "properties": {
-                        "particle_radius": "10"
-                      }
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "twilightforest:firefly_particle_spawner",
+                    "state": {
+                      "particle_radius": "10"
                     }
-                  ],
-                  "functions": [
-                    {
-                      "count": 9.0,
-                      "function": "minecraft:set_count"
-                    }
-                  ],
+                  },
+                  "modifier": {
+                    "type": "minecraft:set_count",
+                    "count": 9
+                  },
                   "name": "twilightforest:firefly"
                 }
               ]
@@ -218,7 +176,7 @@
           ]
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:blocks/firefly_particle_spawner"

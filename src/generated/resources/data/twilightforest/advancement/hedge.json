@@ -3,35 +3,31 @@
   "criteria": {
     "hedge_spider": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "twilightforest:hedge_spider",
-              "minecraft:location": {
-                "structures": "twilightforest:hedge_maze"
-              }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "twilightforest:hedge_spider",
+            "minecraft:location": {
+              "structures": "twilightforest:hedge_maze"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     },
     "swarm_spider": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "twilightforest:swarm_spider",
-              "minecraft:location": {
-                "structures": "twilightforest:hedge_maze"
-              }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "twilightforest:swarm_spider",
+            "minecraft:location": {
+              "structures": "twilightforest:hedge_maze"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     }

@@ -32,8 +32,8 @@
     },
     {
       "biome_layers": {
-        "-1.8": "twilightforest:dense_forest",
-        "-3.8": "twilightforest:underground"
+        "-1.7999999523162842": "twilightforest:dense_forest",
+        "-3.799999952316284": "twilightforest:underground"
       },
       "depth": -0.8,
       "key_biome": "twilightforest:dense_forest",
@@ -91,8 +91,8 @@
     },
     {
       "biome_layers": {
-        "-1.7": "twilightforest:forest",
-        "-3.7": "twilightforest:underground"
+        "-1.7000000476837158": "twilightforest:forest",
+        "-3.700000047683716": "twilightforest:underground"
       },
       "depth": -0.7,
       "key_biome": "twilightforest:forest",
@@ -101,8 +101,8 @@
     },
     {
       "biome_layers": {
-        "-1.05": "twilightforest:glacier",
-        "-3.05": "twilightforest:underground"
+        "-1.0499999523162842": "twilightforest:glacier",
+        "-3.049999952316284": "twilightforest:underground"
       },
       "depth": -0.05,
       "key_biome": "twilightforest:glacier",
@@ -121,8 +121,8 @@
     },
     {
       "biome_layers": {
-        "-3.2": "twilightforest:lake",
-        "-5.2": "twilightforest:underground"
+        "-3.200000047683716": "twilightforest:lake",
+        "-5.199999809265137": "twilightforest:underground"
       },
       "depth": -2.2,
       "key_biome": "twilightforest:lake",
@@ -141,8 +141,8 @@
     },
     {
       "biome_layers": {
-        "-1.05": "twilightforest:oak_savannah",
-        "-3.05": "twilightforest:underground"
+        "-1.0499999523162842": "twilightforest:oak_savannah",
+        "-3.049999952316284": "twilightforest:underground"
       },
       "depth": -0.05,
       "key_biome": "twilightforest:oak_savannah",
@@ -171,8 +171,8 @@
     },
     {
       "biome_layers": {
-        "-1.1": "twilightforest:stream",
-        "-3.1": "twilightforest:underground"
+        "-1.100000023841858": "twilightforest:stream",
+        "-3.0999999046325684": "twilightforest:underground"
       },
       "depth": -0.1,
       "key_biome": "twilightforest:stream",
@@ -181,8 +181,8 @@
     },
     {
       "biome_layers": {
-        "-1.6": "twilightforest:swamp",
-        "-3.6": "twilightforest:underground"
+        "-1.600000023841858": "twilightforest:swamp",
+        "-3.5999999046325684": "twilightforest:underground"
       },
       "depth": -0.6,
       "key_biome": "twilightforest:swamp",

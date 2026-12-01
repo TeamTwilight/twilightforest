@@ -1,0 +1,80 @@
+{
+  "type": "twilightforest:simple_well",
+  "palette_choices": [
+    {
+      "data": {
+        "data": "#twilightforest:common",
+        "weight": 8
+      },
+      "weight": 1
+    },
+    {
+      "data": {
+        "data": "#twilightforest:uncommon",
+        "weight": 4
+      },
+      "weight": 1
+    },
+    {
+      "data": {
+        "data": "#twilightforest:rare",
+        "weight": 3
+      },
+      "weight": 1
+    },
+    {
+      "data": {
+        "data": "#twilightforest:treasure",
+        "weight": 1
+      },
+      "weight": 1
+    }
+  ],
+  "preprocessing_rules": [
+    {
+      "input_predicate": {
+        "block": "minecraft:cobblestone",
+        "predicate_type": "minecraft:random_block_match",
+        "probability": 0.5
+      },
+      "location_predicate": {
+        "predicate_type": "minecraft:always_true"
+      },
+      "output_state": "minecraft:mossy_cobblestone"
+    },
+    {
+      "input_predicate": {
+        "block": "minecraft:cobblestone_stairs",
+        "predicate_type": "minecraft:random_block_match",
+        "probability": 0.5
+      },
+      "location_predicate": {
+        "predicate_type": "minecraft:always_true"
+      },
+      "output_state": "minecraft:mossy_cobblestone_stairs"
+    },
+    {
+      "input_predicate": {
+        "block": "minecraft:cobblestone_slab",
+        "predicate_type": "minecraft:random_block_match",
+        "probability": 0.5
+      },
+      "location_predicate": {
+        "predicate_type": "minecraft:always_true"
+      },
+      "output_state": "minecraft:mossy_cobblestone_slab"
+    },
+    {
+      "input_predicate": {
+        "block": "minecraft:cobblestone_wall",
+        "predicate_type": "minecraft:random_block_match",
+        "probability": 0.5
+      },
+      "location_predicate": {
+        "predicate_type": "minecraft:always_true"
+      },
+      "output_state": "minecraft:mossy_cobblestone_wall"
+    }
+  ],
+  "target_palettes": "#twilightforest:well_swizzle_mask"
+}

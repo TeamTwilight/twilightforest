@@ -11,7 +11,7 @@
           "name": "minecraft:paper"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:gameplay/death_tome_hurt"

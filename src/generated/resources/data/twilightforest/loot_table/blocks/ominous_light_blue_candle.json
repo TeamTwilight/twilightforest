@@ -5,54 +5,48 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "modifier": [
             {
-              "conditions": [
-                {
-                  "block": "twilightforest:ominous_light_blue_candle",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "candles": "2"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "twilightforest:ominous_light_blue_candle",
+                "state": {
+                  "candles": "2"
                 }
-              ],
-              "count": 2.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 2
             },
             {
-              "conditions": [
-                {
-                  "block": "twilightforest:ominous_light_blue_candle",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "candles": "3"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "twilightforest:ominous_light_blue_candle",
+                "state": {
+                  "candles": "3"
                 }
-              ],
-              "count": 3.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 3
             },
             {
-              "conditions": [
-                {
-                  "block": "twilightforest:ominous_light_blue_candle",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "candles": "4"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "twilightforest:ominous_light_blue_candle",
+                "state": {
+                  "candles": "4"
                 }
-              ],
-              "count": 4.0,
-              "function": "minecraft:set_count"
+              },
+              "count": 4
             },
             {
-              "function": "minecraft:explosion_decay"
+              "type": "minecraft:explosion_decay"
             }
           ],
           "name": "minecraft:light_blue_candle"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:blocks/ominous_light_blue_candle"

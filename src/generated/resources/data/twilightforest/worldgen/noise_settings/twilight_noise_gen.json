@@ -1,48 +1,28 @@
 {
-  "aquifers_enabled": true,
-  "default_block": {
-    "Name": "minecraft:stone"
-  },
-  "default_fluid": {
-    "Name": "minecraft:water",
-    "Properties": {
-      "level": "0"
-    }
-  },
-  "disable_mob_generation": false,
-  "legacy_random_source": false,
-  "noise": {
-    "height": 256,
-    "min_y": -32,
-    "size_horizontal": 2,
-    "size_vertical": 2
-  },
-  "noise_router": {
+  "aquifers": {
     "barrier": 0.0,
-    "continents": 0.0,
-    "depth": 0.0,
-    "erosion": 0.0,
-    "final_density": "twilightforest:forested_terrain",
+    "exclusion": 0.0,
     "fluid_level_floodedness": {
       "type": "twilightforest:open_water_proximity",
       "fluid_level": 0,
       "radius": 4,
-      "terrain": "twilightforest:forested_terrain"
+      "terrain": {
+        "type": "minecraft:add",
+        "left": "twilightforest:forested_terrain",
+        "right": {
+          "type": "minecraft:beardifier"
+        }
+      }
     },
     "fluid_level_spread": 0.0,
     "lava": 0.0,
-    "preliminary_surface_level": "twilightforest:forested_terrain",
-    "ridges": 0.0,
-    "temperature": 0.0,
-    "vegetation": 0.0,
-    "vein_gap": 0.0,
-    "vein_ridged": 0.0,
-    "vein_toggle": 0.0
+    "surface_level": 0.0
   },
-  "ore_veins_enabled": false,
-  "sea_level": 0,
-  "spawn_target": [],
-  "surface_rule": {
+  "default_block": "minecraft:stone",
+  "default_fluid": "minecraft:water",
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "material_rule": {
     "type": "minecraft:sequence",
     "sequence": [
       {
@@ -59,9 +39,7 @@
         },
         "then_run": {
           "type": "minecraft:block",
-          "result_state": {
-            "Name": "minecraft:bedrock"
-          }
+          "result_state": "minecraft:bedrock"
         }
       },
       {
@@ -72,13 +50,7 @@
         },
         "then_run": {
           "type": "minecraft:condition",
-          "if_true": {
-            "type": "minecraft:stone_depth",
-            "add_surface_depth": false,
-            "offset": 0,
-            "secondary_depth_range": 0,
-            "surface_type": "floor"
-          },
+          "if_true": "minecraft:on_floor",
           "then_run": {
             "type": "minecraft:sequence",
             "sequence": [
@@ -92,9 +64,7 @@
                 },
                 "then_run": {
                   "type": "minecraft:block",
-                  "result_state": {
-                    "Name": "minecraft:coarse_dirt"
-                  }
+                  "result_state": "minecraft:coarse_dirt"
                 }
               },
               {
@@ -118,19 +88,12 @@
                       },
                       "then_run": {
                         "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "minecraft:podzol",
-                          "Properties": {
-                            "snowy": "false"
-                          }
-                        }
+                        "result_state": "minecraft:podzol"
                       }
                     },
                     {
                       "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "minecraft:dirt"
-                      }
+                      "result_state": "minecraft:dirt"
                     }
                   ]
                 }
@@ -153,18 +116,10 @@
           "sequence": [
             {
               "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:stone_depth",
-                "add_surface_depth": false,
-                "offset": 0,
-                "secondary_depth_range": 0,
-                "surface_type": "floor"
-              },
+              "if_true": "minecraft:on_floor",
               "then_run": {
                 "type": "minecraft:block",
-                "result_state": {
-                  "Name": "twilightforest:weathered_deadrock"
-                }
+                "result_state": "twilightforest:weathered_deadrock"
               }
             },
             {
@@ -177,26 +132,16 @@
               },
               "then_run": {
                 "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:stone_depth",
-                  "add_surface_depth": true,
-                  "offset": 0,
-                  "secondary_depth_range": 0,
-                  "surface_type": "floor"
-                },
+                "if_true": "minecraft:under_floor",
                 "then_run": {
                   "type": "minecraft:block",
-                  "result_state": {
-                    "Name": "twilightforest:cracked_deadrock"
-                  }
+                  "result_state": "twilightforest:cracked_deadrock"
                 }
               }
             },
             {
               "type": "minecraft:block",
-              "result_state": {
-                "Name": "twilightforest:deadrock"
-              }
+              "result_state": "twilightforest:deadrock"
             }
           ]
         }
@@ -212,13 +157,7 @@
           "sequence": [
             {
               "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:stone_depth",
-                "add_surface_depth": false,
-                "offset": 0,
-                "secondary_depth_range": 0,
-                "surface_type": "floor"
-              },
+              "if_true": "minecraft:on_floor",
               "then_run": {
                 "type": "minecraft:sequence",
                 "sequence": [
@@ -232,16 +171,12 @@
                     },
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "minecraft:snow_block"
-                      }
+                      "result_state": "minecraft:snow_block"
                     }
                   },
                   {
                     "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "minecraft:dirt"
-                    }
+                    "result_state": "minecraft:dirt"
                   }
                 ]
               }
@@ -256,18 +191,10 @@
               },
               "then_run": {
                 "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:stone_depth",
-                  "add_surface_depth": true,
-                  "offset": 0,
-                  "secondary_depth_range": 0,
-                  "surface_type": "floor"
-                },
+                "if_true": "minecraft:under_floor",
                 "then_run": {
                   "type": "minecraft:block",
-                  "result_state": {
-                    "Name": "minecraft:dirt"
-                  }
+                  "result_state": "minecraft:dirt"
                 }
               }
             }
@@ -285,18 +212,10 @@
           "sequence": [
             {
               "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:stone_depth",
-                "add_surface_depth": false,
-                "offset": 0,
-                "secondary_depth_range": 0,
-                "surface_type": "floor"
-              },
+              "if_true": "minecraft:on_floor",
               "then_run": {
                 "type": "minecraft:block",
-                "result_state": {
-                  "Name": "minecraft:gravel"
-                }
+                "result_state": "minecraft:gravel"
               }
             },
             {
@@ -309,18 +228,10 @@
               },
               "then_run": {
                 "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:stone_depth",
-                  "add_surface_depth": true,
-                  "offset": 0,
-                  "secondary_depth_range": 0,
-                  "surface_type": "floor"
-                },
+                "if_true": "minecraft:under_floor",
                 "then_run": {
                   "type": "minecraft:block",
-                  "result_state": {
-                    "Name": "minecraft:gravel"
-                  }
+                  "result_state": "minecraft:gravel"
                 }
               }
             }
@@ -332,13 +243,7 @@
         "sequence": [
           {
             "type": "minecraft:condition",
-            "if_true": {
-              "type": "minecraft:stone_depth",
-              "add_surface_depth": false,
-              "offset": 0,
-              "secondary_depth_range": 0,
-              "surface_type": "floor"
-            },
+            "if_true": "minecraft:on_floor",
             "then_run": {
               "type": "minecraft:sequence",
               "sequence": [
@@ -356,18 +261,10 @@
                     "sequence": [
                       {
                         "type": "minecraft:condition",
-                        "if_true": {
-                          "type": "minecraft:stone_depth",
-                          "add_surface_depth": false,
-                          "offset": 0,
-                          "secondary_depth_range": 0,
-                          "surface_type": "ceiling"
-                        },
+                        "if_true": "minecraft:on_ceiling",
                         "then_run": {
                           "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:sandstone"
-                          }
+                          "result_state": "minecraft:sandstone"
                         }
                       },
                       {
@@ -380,19 +277,12 @@
                         },
                         "then_run": {
                           "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:grass_block",
-                            "Properties": {
-                              "snowy": "false"
-                            }
-                          }
+                          "result_state": "minecraft:grass_block"
                         }
                       },
                       {
                         "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "minecraft:sand"
-                        }
+                        "result_state": "minecraft:sand"
                       }
                     ]
                   }
@@ -419,19 +309,12 @@
                         },
                         "then_run": {
                           "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:grass_block",
-                            "Properties": {
-                              "snowy": "false"
-                            }
-                          }
+                          "result_state": "minecraft:grass_block"
                         }
                       },
                       {
                         "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "minecraft:dirt"
-                        }
+                        "result_state": "minecraft:dirt"
                       }
                     ]
                   }
@@ -456,12 +339,7 @@
                     },
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "minecraft:grass_block",
-                        "Properties": {
-                          "snowy": "false"
-                        }
-                      }
+                      "result_state": "minecraft:grass_block"
                     }
                   }
                 },
@@ -491,9 +369,7 @@
                     },
                     "then_run": {
                       "type": "minecraft:block",
-                      "result_state": {
-                        "Name": "minecraft:dirt"
-                      }
+                      "result_state": "minecraft:dirt"
                     }
                   }
                 }
@@ -520,18 +396,10 @@
               },
               "then_run": {
                 "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:stone_depth",
-                  "add_surface_depth": true,
-                  "offset": 0,
-                  "secondary_depth_range": 0,
-                  "surface_type": "floor"
-                },
+                "if_true": "minecraft:under_floor",
                 "then_run": {
                   "type": "minecraft:block",
-                  "result_state": {
-                    "Name": "minecraft:dirt"
-                  }
+                  "result_state": "minecraft:dirt"
                 }
               }
             }
@@ -539,5 +407,33 @@
         ]
       }
     ]
-  }
+  },
+  "noise": {
+    "height": 256,
+    "min_y": -32
+  },
+  "noise_router": {
+    "chunk_surface_level": {
+      "type": "minecraft:add",
+      "left": "twilightforest:forested_terrain",
+      "right": {
+        "type": "minecraft:beardifier"
+      }
+    },
+    "continents": 0.0,
+    "depth": 0.0,
+    "erosion": 0.0,
+    "final_density": {
+      "type": "minecraft:add",
+      "left": "twilightforest:forested_terrain",
+      "right": {
+        "type": "minecraft:beardifier"
+      }
+    },
+    "ridges": 0.0,
+    "temperature": 0.0,
+    "vegetation": 0.0
+  },
+  "sea_level": 0,
+  "spawn_target": []
 }

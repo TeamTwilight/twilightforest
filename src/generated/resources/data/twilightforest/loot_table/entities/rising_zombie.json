@@ -8,7 +8,7 @@
           "value": "minecraft:entities/zombie"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:entities/rising_zombie"

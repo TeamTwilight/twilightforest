@@ -2,19 +2,17 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "conditions": [
-        {
-          "ability": "shears_dig",
-          "condition": "neoforge:can_item_perform_ability"
-        }
-      ],
+      "condition": {
+        "type": "neoforge:can_item_perform_ability",
+        "ability": "shears_dig"
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "twilightforest:unripe_trollber"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:blocks/unripe_trollber"

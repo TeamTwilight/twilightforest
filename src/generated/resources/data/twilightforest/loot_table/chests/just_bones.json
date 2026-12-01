@@ -11,89 +11,77 @@
                 "entries": [
                   {
                     "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "count": {
-                          "type": "minecraft:uniform",
-                          "max": 50.0,
-                          "min": 49.0
-                        },
-                        "function": "minecraft:set_count"
+                    "modifier": {
+                      "type": "minecraft:set_count",
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 50,
+                        "min": 49
                       }
-                    ],
+                    },
                     "name": "minecraft:bone"
                   }
                 ],
-                "rolls": 1.0
+                "rolls": 1
               },
               {
                 "entries": [
                   {
                     "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "count": 39.0,
-                        "function": "minecraft:set_count"
-                      }
-                    ],
+                    "modifier": {
+                      "type": "minecraft:set_count",
+                      "count": 39
+                    },
                     "name": "minecraft:bone"
                   }
                 ],
-                "rolls": 1.0
+                "rolls": 1
               }
             ]
           }
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "count": 15.0,
-              "function": "minecraft:set_count"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 15
+          },
           "name": "minecraft:bone",
           "weight": 50
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "count": 16.0,
-              "function": "minecraft:set_count"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 16
+          },
           "name": "minecraft:bone",
           "weight": 50
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 13.0,
-                "min": 12.0
-              },
-              "function": "minecraft:set_count"
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 13,
+              "min": 12
             }
-          ],
+          },
           "name": "minecraft:bone",
           "weight": 50
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "count": 13.0,
-              "function": "minecraft:set_count"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 13
+          },
           "name": "minecraft:bone",
           "weight": 50
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "twilightforest:chests/just_bones"
