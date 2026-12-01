@@ -4,15 +4,12 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.StaticCache2D;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.chunk.CarverOutput;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.chunk.status.ChunkStep;
-import net.minecraft.world.level.chunk.status.WorldGenContext;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.carver.WorldCarver;
@@ -31,6 +28,7 @@ import twilightforest.world.components.structures.CustomDensitySource;
 import twilightforest.world.components.structures.util.CustomStructureData;
 
 import java.util.List;
+import java.util.Set;
 
 @SuppressWarnings({"JavadocReference", "unused"})
 public class WorldgenHooks {
@@ -61,9 +59,11 @@ public class WorldgenHooks {
 	 * {@link twilightforest.asm.transformers.chunk.ChunkStatusTaskTransformer}<p/>
 	 *
 	 * Injection Point:<br/>
-	 * {@link net.minecraft.world.level.chunk.status.ChunkStatusTasks#generateSurface(WorldGenContext, ChunkStep, StaticCache2D, ChunkAccess)}
+	 * {@link net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator#buildTerrain(ChunkAccess, Blender, RandomState, StructureManager, BiomeManager, WorldGenRegion, Set)}
 	 */
-	public static void chunkBlanketing(ChunkAccess access, WorldGenRegion region) {
+	public static void chunkBlanketing(ChunkAccess access, @Nullable WorldGenRegion region) {
+		if (region == null)
+			return;
 		ChunkBlanketProcessors.chunkBlanketing(access, region);
 	}
 

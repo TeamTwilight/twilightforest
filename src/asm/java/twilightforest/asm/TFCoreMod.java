@@ -6,7 +6,7 @@ import twilightforest.asm.transformers.beardifier.InjectCustomTerrainBeardifierD
 import twilightforest.asm.transformers.block.SlimeBlockMomentumTransformer;
 import twilightforest.asm.transformers.block.UnrestrainedFrictionTransformer;
 import twilightforest.asm.transformers.carver.CustomWorldCarverTransformer;
-import twilightforest.asm.transformers.chunk.ChunkStatusTaskTransformer;
+import twilightforest.asm.transformers.chunk.ChunkBlanketingTransformer;
 import twilightforest.asm.transformers.cloud.PrecipitationAtTransformer;
 import twilightforest.asm.transformers.conquered.StructureStartLoadStaticTransformer;
 import twilightforest.asm.transformers.entity.PathFinderUnrestrainedByLeashTransformer;
@@ -42,7 +42,7 @@ public class TFCoreMod implements ClassProcessorProvider {
 		collector.add(new UnrestrainedFrictionTransformer());
 
 		// chunk
-		collector.add(new ChunkStatusTaskTransformer());
+		collector.add(new ChunkBlanketingTransformer());
 
 		// cloud
 		collector.add(new PrecipitationAtTransformer());

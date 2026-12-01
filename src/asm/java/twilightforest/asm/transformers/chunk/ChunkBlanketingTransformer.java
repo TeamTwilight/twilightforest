@@ -14,7 +14,7 @@ import java.util.Set;
 /**
  * {@link twilightforest.asmhooks.WorldgenHooks#chunkBlanketing}
  */
-public class ChunkStatusTaskTransformer extends SimpleMethodProcessor {
+public class ChunkBlanketingTransformer extends SimpleMethodProcessor {
 
 	@Override
 	public ProcessorName name() {
@@ -26,14 +26,14 @@ public class ChunkStatusTaskTransformer extends SimpleMethodProcessor {
 		ASMUtil.findMethodInstructions(
 			node,
 			Opcodes.INVOKEVIRTUAL,
-			"net/minecraft/world/level/chunk/ChunkGenerator",
+			"net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator",
 			"buildSurface",
-			"(Lnet/minecraft/server/level/WorldGenRegion;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/chunk/ChunkAccess;)V"
+			"(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;)V"
 		).findFirst().ifPresent(target -> node.instructions.insert(
 			target,
 			ASMUtil.listOf(
-				new VarInsnNode(Opcodes.ALOAD, 3), // ChunkAccess param
-				new VarInsnNode(Opcodes.ALOAD, 5), // WorldGenRegion variable
+				new VarInsnNode(Opcodes.ALOAD, 1), // ChunkAccess param
+				new VarInsnNode(Opcodes.ALOAD, 8), // WorldGenRegion param
 				new MethodInsnNode(
 					Opcodes.INVOKESTATIC,
 					"twilightforest/asmhooks/WorldgenHooks",
@@ -47,9 +47,9 @@ public class ChunkStatusTaskTransformer extends SimpleMethodProcessor {
 	@Override
 	public Set<Target> targets() {
 		return Set.of(new Target(
-			"net.minecraft.world.level.chunk.status.ChunkStatusTasks",
-			"generateSurface",
-			"(Lnet/minecraft/world/level/chunk/status/WorldGenContext;Lnet/minecraft/world/level/chunk/status/ChunkStep;Lnet/minecraft/util/StaticCache2D;Lnet/minecraft/world/level/chunk/ChunkAccess;)Ljava/util/concurrent/CompletableFuture;"
+			"net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+			"lambda$buildTerrain$0",
+			"(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Lnet/minecraft/world/level/chunk/ChunkAccess;"
 		));
 	}
 
