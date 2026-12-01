@@ -5,6 +5,7 @@ import com.mojang.renderpearl.api.commands.RenderPass;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.oit.OitStage;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.client.renderer.state.level.WeatherRenderState;
@@ -23,6 +24,7 @@ public class TwilightForestRenderInfo implements CustomSkyboxRenderer, CustomWea
 	public static final Identifier SKY_RENDERER = TwilightForestMod.prefix("renderer");
 	public static final Identifier WEATHER_RENDERER = TwilightForestMod.prefix("weather");
 
+	private final TFWeatherRenderer weatherRenderer = new TFWeatherRenderer();
 	private @Nullable TFSkyRenderer skyRenderer;
 
 	@Override
@@ -34,12 +36,22 @@ public class TwilightForestRenderInfo implements CustomSkyboxRenderer, CustomWea
 	}
 
 	@Override
-	public boolean renderSnowAndRain(LevelRenderState levelRenderState, WeatherRenderState weatherRenderState, Vec3 camPos, RenderPass renderPass) {
+	public void prepare(LevelRenderState levelRenderState, WeatherRenderState weatherRenderState, Vec3 camPos) {
 		ClientLevel level = Minecraft.getInstance().level;
 		if (level == null)
-			return false;
+			return;
 
-		return TFWeatherRenderer.renderSnowAndRain(level, (int) (levelRenderState.gameTime & 131071L), Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false), camPos);
+		weatherRenderer.prepare(level, (int) (levelRenderState.gameTime & 131071L), Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false), camPos);
+	}
+
+	@Override
+	public boolean renderSnowAndRain(LevelRenderState levelRenderState, WeatherRenderState weatherRenderState, Vec3 camPos, RenderPass renderPass) {
+		return weatherRenderer.render(null, renderPass);
+	}
+
+	@Override
+	public boolean renderSnowAndRainOit(LevelRenderState levelRenderState, WeatherRenderState weatherRenderState, Vec3 camPos, OitStage stage, RenderPass renderPass) {
+		return weatherRenderer.render(stage, renderPass);
 	}
 
 	@Override

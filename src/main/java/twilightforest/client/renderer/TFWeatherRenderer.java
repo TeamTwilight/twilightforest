@@ -1,13 +1,15 @@
 package twilightforest.client.renderer;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.datafixers.util.Pair;
-import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.WeatherEffectRenderer;
+import net.minecraft.client.renderer.oit.OitStage;
+import net.minecraft.client.renderer.rendertype.PreparedRenderType;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.WeatherRenderState;
 import net.minecraft.core.BlockPos;
@@ -52,7 +54,7 @@ import java.util.Optional;
 /**
  * Copypasta of LevelRenderer.renderRainSnow() hacked to include progression environmental effects
  */
-public class TFWeatherRenderer {
+public class TFWeatherRenderer implements AutoCloseable {
 
 	public static final Identifier RAIN_TEXTURES = Identifier.withDefaultNamespace("textures/environment/rain.png");
 	public static final Identifier SNOW_TEXTURES = Identifier.withDefaultNamespace("textures/environment/snow.png");
@@ -73,6 +75,9 @@ public class TFWeatherRenderer {
 
 	public static boolean progressionEnforced = true;
 
+	private final StagedVertexBuffer stagedBuffer = new StagedVertexBuffer(() -> "Twilight Forest weather", RenderType.TRANSIENT_BUFFER_SIZE);
+	private final Map<RenderType, WeatherBatch> batches = new HashMap<>();
+
 	static {
 		for (int i = 0; i < 32; ++i) {
 			for (int j = 0; j < 32; ++j) {
@@ -85,39 +90,39 @@ public class TFWeatherRenderer {
 		}
 	}
 
-	public static boolean renderSnowAndRain(ClientLevel level, int ticks, float partialTicks, Vec3 camera) {
+	public void prepare(ClientLevel level, int ticks, float partialTicks, Vec3 camera) {
+		stagedBuffer.endFrame();
+		batches.clear();
+
 		Minecraft mc = Minecraft.getInstance();
 		if (progressionEnforced && mc.player != null && !mc.player.isCreative() && !mc.player.isSpectator()) {
-			Map<RenderType, WeatherBatch> buffer = new HashMap<>();
-
 			// locked biome weather effects
-			renderLockedBiome(ticks, partialTicks, level, mc.player, camera, buffer);
+			renderLockedBiome(ticks, partialTicks, level, mc.player, camera);
 
 			// locked structures
-			renderLockedStructure(ticks, partialTicks, camera, buffer);
+			renderLockedStructure(ticks, partialTicks, camera);
 
-			buffer.forEach(TFWeatherRenderer::drawBatch);
+			stagedBuffer.upload();
+		}
+	}
+
+	public boolean render(@Nullable OitStage stage, RenderPass renderPass) {
+		for (WeatherBatch batch : batches.values()) {
+			StagedVertexBuffer.ExecuteInfo info = stagedBuffer.getExecuteInfo(batch.draw());
+			if (info == null)
+				continue;
+
+			if (stage != null)
+				batch.renderType().drawFromBufferOit(info, stage, renderPass);
+			else
+				batch.renderType().drawFromBuffer(info, renderPass);
 		}
 
 		//render normal weather anyway
 		return false;
 	}
 
-	private static void drawBatch(RenderType renderType, WeatherBatch batch) {
-		ByteBufferBuilder byteBufferBuilder = batch.byteBufferBuilder();
-		try (byteBufferBuilder; MeshData mesh = batch.bufferBuilder().build()) {
-			if (mesh == null)
-				return;
-
-			int indexCount = mesh.drawState().indexCount();
-			RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(mesh.drawState().primitiveTopology());
-			try (GpuBuffer vertexBuffer = RenderSystem.getDevice().createBuffer(() -> "Twilight Forest weather vertices", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer())) {
-				renderType.prepare().drawFromBuffer(vertexBuffer, indices.getBuffer(indexCount), indices.type(), 0, 0, indexCount);
-			}
-		}
-	}
-
-	private static void renderLockedBiome(int ticks, float partialTicks, ClientLevel level, LocalPlayer player, Vec3 camera, Map<RenderType, WeatherBatch> buffer) {
+	private void renderLockedBiome(int ticks, float partialTicks, ClientLevel level, LocalPlayer player, Vec3 camera) {
 		// check nearby for locked biome
 		if (isNearLockedBiome(level, player)) {
 			int px = Mth.floor(camera.x());
@@ -174,7 +179,7 @@ public class TFWeatherRenderer {
 									float countFactor = ((float) (ticks & 511) + partialTicks) / 512.0F;
 									float uFactor = random.nextFloat() + combinedTicks * 0.05F * (float) random.nextGaussian();
 									float vFactor = random.nextFloat() + combinedTicks * 0.0025F * (float) random.nextGaussian();
-									renderEffect(currentType.getTextureLocation(), rainX, rainZ, minY, maxY, camera, dx, dz, countFactor, uFactor, vFactor, new float[]{1.0F, 1.0F, 1.0F, alpha}, fullbright, buffer);
+									renderEffect(currentType.getTextureLocation(), rainX, rainZ, minY, maxY, camera, dx, dz, countFactor, uFactor, vFactor, new float[]{1.0F, 1.0F, 1.0F, alpha}, fullbright);
 								}
 								case MOSQUITO -> {
 									float countFactor = 0;
@@ -183,20 +188,20 @@ public class TFWeatherRenderer {
 									float red = random.nextFloat() * 0.3F;
 									float green = random.nextFloat() * 0.3F;
 									float blue = random.nextFloat() * 0.3F;
-									renderEffect(currentType.getTextureLocation(), rainX, rainZ, minY, maxY, camera, dx, dz, countFactor, uFactor, vFactor, new float[]{red, green, blue, 1.0F}, fullbright, buffer);
+									renderEffect(currentType.getTextureLocation(), rainX, rainZ, minY, maxY, camera, dx, dz, countFactor, uFactor, vFactor, new float[]{red, green, blue, 1.0F}, fullbright);
 								}
 								case ASHES -> {
 									float countFactor = -((float) (ticks & 1023) + partialTicks) / 1024.0F;
 									float uFactor = random.nextFloat() + combinedTicks * 0.0025F * (float) random.nextGaussian();
 									float vFactor = random.nextFloat() + combinedTicks * 0.005F * (float) random.nextGaussian();
 									float color = random.nextFloat() * 0.2F + 0.8F;
-									renderEffect(currentType.getTextureLocation(), rainX, rainZ, minY, maxY, camera, dx, dz, countFactor, uFactor, vFactor, new float[]{color, color, color, alpha}, fullbright, buffer);
+									renderEffect(currentType.getTextureLocation(), rainX, rainZ, minY, maxY, camera, dx, dz, countFactor, uFactor, vFactor, new float[]{color, color, color, alpha}, fullbright);
 								}
 								case DARK_STREAM -> {
 									float countFactor = -((ticks & 511) + partialTicks) / 512.0F;
 									float uFactor = 0; //no moving horizontally
 									float vFactor = random.nextFloat() + combinedTicks * 0.005F * (float) random.nextGaussian();
-									renderEffect(currentType.getTextureLocation(), rainX, rainZ, minY, maxY, camera, dx, dz, countFactor, uFactor, vFactor, new float[]{1.0F, 1.0F, 1.0F, alpha}, fullbright, buffer);
+									renderEffect(currentType.getTextureLocation(), rainX, rainZ, minY, maxY, camera, dx, dz, countFactor, uFactor, vFactor, new float[]{1.0F, 1.0F, 1.0F, alpha}, fullbright);
 								}
 								case BIG_RAIN -> {
 									float countFactor = ((float) (ticks + dx * dx * 3121 + dx * 45238971 + dz * dz * 418711 + dz * 13761 & 31) + partialTicks) / 32.0F * (3.0F + random.nextFloat());
@@ -204,7 +209,7 @@ public class TFWeatherRenderer {
 									float vFactor = random.nextFloat();
 									int terrainHeight = level.getHeight(Heightmap.Types.MOTION_BLOCKING, dx, dz);
 									int worldBrightness = LightCoordsUtil.getLightCoords(level, pos.set(dx, Math.max(py, terrainHeight), dz));
-									renderEffect(currentType.getTextureLocation(), rainX, rainZ, minY, maxY, camera, dx, dz, countFactor, uFactor, vFactor, new float[]{1.0F, 1.0F, 1.0F, alpha}, worldBrightness, buffer);
+									renderEffect(currentType.getTextureLocation(), rainX, rainZ, minY, maxY, camera, dx, dz, countFactor, uFactor, vFactor, new float[]{1.0F, 1.0F, 1.0F, alpha}, worldBrightness);
 								}
 							}
 						}
@@ -215,7 +220,7 @@ public class TFWeatherRenderer {
 	}
 
 	@SuppressWarnings("ConstantConditions")
-	private static void renderLockedStructure(int ticks, float partialTicks, Vec3 camera, Map<RenderType, WeatherBatch> buffer) {
+	private void renderLockedStructure(int ticks, float partialTicks, Vec3 camera) {
 		int range = Minecraft.getInstance().options.weatherRadius().get();
 		int px = Mth.floor(camera.x());
 		int py = Mth.floor(camera.y());
@@ -267,8 +272,7 @@ public class TFWeatherRenderer {
 						camera, x, z,
 						countFactor, uFactor, vFactor,
 						new float[] {1.0F, 1.0F, 1.0F, alpha},
-						(15 << 20) | (15 << 4),
-						buffer
+						(15 << 20) | (15 << 4)
 					);
 				}
 			}
@@ -321,9 +325,10 @@ public class TFWeatherRenderer {
 		return intervals;
 	}
 
-	private static void renderEffect(Identifier type, double rainX, double rainZ, int minY, int maxY, Vec3 camera, int dx, int dz, float countFactor, float uFactor, float vFactor, float[] color, int light, Map<RenderType, WeatherBatch> bufferSource) {
-		RenderType renderType = RenderTypeUtil.weather(type, Minecraft.getInstance().gameRenderer.gameRenderState().useShaderTransparency());
-		VertexConsumer consumer = bufferSource.computeIfAbsent(renderType, WeatherBatch::new).bufferBuilder();
+	private void renderEffect(Identifier type, double rainX, double rainZ, int minY, int maxY, Vec3 camera, int dx, int dz, float countFactor, float uFactor, float vFactor, float[] color, int light) {
+		RenderType renderType = RenderTypeUtil.weather(type);
+		WeatherBatch batch = batches.computeIfAbsent(renderType, _ -> new WeatherBatch(renderType, stagedBuffer));
+		VertexConsumer consumer = stagedBuffer.getVertexBuilder(batch.draw());
 		consumer
 			.addVertex((float) (dx - camera.x() - rainX + 0.5F), (float) (minY - camera.y()), (float) (dz - camera.z() - rainZ + 0.5F))
 			.setUv(0.0F + uFactor, minY * 0.25F + countFactor + vFactor)
@@ -408,11 +413,10 @@ public class TFWeatherRenderer {
 		}
 	}
 
-	private record WeatherBatch(ByteBufferBuilder byteBufferBuilder, BufferBuilder bufferBuilder) {
+	private record WeatherBatch(PreparedRenderType renderType, StagedVertexBuffer.Draw draw) {
 
-		private WeatherBatch(RenderType renderType) {
-			ByteBufferBuilder byteBufferBuilder = new ByteBufferBuilder(RenderType.TRANSIENT_BUFFER_SIZE);
-			this(byteBufferBuilder, new BufferBuilder(byteBufferBuilder, renderType.primitiveTopology(), renderType.format()));
+		private WeatherBatch(RenderType renderType, StagedVertexBuffer stagedBuffer) {
+			this(renderType.prepare(), stagedBuffer.appendDraw(renderType.format(), renderType.primitiveTopology()));
 		}
 
 	}
@@ -523,5 +527,10 @@ public class TFWeatherRenderer {
 			Biome biome = level.getBiome(pos).value();
 			return biome.getPrecipitationAt(pos, level.getSeaLevel());
 		}
+	}
+
+	@Override
+	public void close() {
+		stagedBuffer.close();
 	}
 }
