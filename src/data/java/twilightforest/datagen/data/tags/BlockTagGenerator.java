@@ -526,6 +526,8 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 
 		this.tag(TFBlockTags.SMALL_LAKES_DONT_REPLACE).addTags(BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.LOGS, BlockTags.LEAVES)
 			.add(TFBlocks.ROOT_BLOCK.key(), TFBlocks.LIVEROOT_BLOCK.key(), BlockItemIds.MUSHROOM_STEM.block());
+
+		this.tag(BlockTags.BLOCKS_MOTION).add(TFBlocks.HARDENED_DARK_LEAVES.key());
 	}
 
 	@SuppressWarnings("unchecked")
