@@ -1,6 +1,5 @@
 package twilightforest.client.event;
 
-import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
@@ -10,15 +9,14 @@ import com.mojang.renderpearl.api.device.GpuDevice;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.FilterMode;
-import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -37,8 +35,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.PrepareRenderBuffersEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.apache.commons.lang3.tuple.Pair;
+import org.jspecify.annotations.Nullable;
 import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.beanification.connector.fml.RequiresDist;
@@ -50,8 +50,6 @@ import twilightforest.util.Vec2i;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
-import java.util.OptionalDouble;
 
 @Component
 @RequiresDist(Dist.CLIENT)
@@ -59,14 +57,18 @@ public class CloudEvents {
 
 	private final List<PrecipitationRenderHelper> RENDER_HELPER = new ArrayList<>();
 
+	private @Nullable AbstractTexture rainTexture;
+	private @Nullable AbstractTexture snowTexture;
+
 	@EventBusPostConstruct(EventBusPostConstruct.Bus.GAME)
 	private void setup(IEventBus bus) {
-		bus.addListener(this::renderPrecipitation);
+		bus.addListener(this::prepareTextures);
+		bus.addListener(this::renderPrecipitationClassic);
+		bus.addListener(this::renderPrecipitationOit);
 		bus.addListener(this::tickWeatherEffects);
 	}
 
 	record PrecipitationRenderHelper(BlockPos cloudPos, Biome.Precipitation precipitation, float precipitationLevel, int rainOnY) {
-
 	}
 
 	private void tickWeatherEffects(ClientTickEvent.Post event) {
@@ -183,7 +185,22 @@ public class CloudEvents {
 		}
 	}
 
-	private void renderPrecipitation(RenderLevelStageEvent.AfterWeather event) {
+	private void prepareTextures(PrepareRenderBuffersEvent event) {
+		rainTexture = Minecraft.getInstance().getTextureManager().getTexture(TFWeatherRenderer.RAIN_TEXTURES);
+		snowTexture = Minecraft.getInstance().getTextureManager().getTexture(TFWeatherRenderer.SNOW_TEXTURES);
+	}
+
+	private void renderPrecipitationClassic(RenderLevelStageEvent.AfterWeather event) {
+		RenderPipeline pipeline = RenderPipelines.WEATHER;
+		renderPrecipitation(event.getRenderPass(), pipeline, event.getLevelRenderState());
+	}
+
+	private void renderPrecipitationOit(RenderLevelStageEvent.OitTranslucent event) {
+		RenderPipeline pipeline = RenderPipelines.OIT_WEATHER.getPipeline(event.getOitStage());
+		renderPrecipitation(event.getRenderPass(), pipeline, event.getLevelRenderState());
+	}
+
+	private void renderPrecipitation(RenderPass renderPass, RenderPipeline renderPipeline, LevelRenderState levelRenderState) {
 		if (TFConfig.getClientCloudBlockPrecipitationDistance() > 0 && !RENDER_HELPER.isEmpty()) {
 			Minecraft minecraft = Minecraft.getInstance();
 			if (minecraft.level == null)
@@ -191,7 +208,7 @@ public class CloudEvents {
 			float partialTick = minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 			int ticks = (int) (minecraft.level.getGameTime() & 131071L);
 
-			Vec3 vec3 = event.getLevelRenderState().cameraRenderState.pos;
+			Vec3 vec3 = levelRenderState.cameraRenderState.pos;
 			double camX = vec3.x();
 			double camY = vec3.y();
 			double camZ = vec3.z();
@@ -261,52 +278,32 @@ public class CloudEvents {
 
 			try (byteBufferBuilder; MeshData mesh = bufferBuilder.build()) {
 				if (mesh != null)
-					drawPrecipitation(mesh, rainColumns, snowColumns);
+					drawPrecipitation(renderPass, renderPipeline, mesh, rainColumns, snowColumns);
 			}
 		}
 	}
 
-	private void drawPrecipitation(MeshData mesh, int rainColumns, int snowColumns) {
-		RenderTarget weatherTarget = OutputTarget.WEATHER_TARGET.getRenderTarget();
-		GpuTextureView colorTexture = weatherTarget.getColorTextureView();
-		if (colorTexture == null)
-			return;
-
+	private void drawPrecipitation(RenderPass renderPass, RenderPipeline renderPipeline, MeshData mesh, int rainColumns, int snowColumns) {
 		Minecraft minecraft = Minecraft.getInstance();
 		GpuDevice device = RenderSystem.getDevice();
-		RenderPipeline renderPipeline = minecraft.gameRenderer.gameRenderState().useShaderTransparency() ? RenderPipelines.WEATHER_DEPTH_WRITE : RenderPipelines.WEATHER_NO_DEPTH_WRITE;
 		RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(mesh.drawState().primitiveTopology());
 		GpuBuffer indexBuffer = indices.getBuffer(mesh.drawState().indexCount());
 		GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(RenderSystem.getModelViewMatrixCopy());
 
-		try (
-			GpuBuffer vertexBuffer = device.createBuffer(
-				() -> "Twilight Forest cloud precipitation vertices",
-				GpuBuffer.USAGE_VERTEX,
-				mesh.vertexBuffer()
-			);
-			RenderPass renderPass = device.createCommandEncoder().createRenderPass(
-				() -> "Cloud Precipitation",
-				colorTexture,
-				Optional.empty(),
-				weatherTarget.getDepthTextureView(),
-				OptionalDouble.empty()
-			)
-		) {
+		try (GpuBuffer vertexBuffer = device.createBuffer(() -> "Twilight Forest cloud precipitation vertices", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer())) {
 			renderPass.setPipeline(RenderSystem.getCompiledPipeline(renderPipeline));
 			RenderSystem.bindDefaultUniforms(renderPass);
 			renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-			renderPass.bindTexture("Sampler2", minecraft.gameRenderer.lightmap(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
+			renderPass.setUniform("Sampler2", minecraft.gameRenderer.lightmap(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
 			renderPass.setIndexBuffer(indexBuffer, indices.type());
 			renderPass.setVertexBuffer(0, vertexBuffer.slice());
-			drawColumns(renderPass, TFWeatherRenderer.RAIN_TEXTURES, 0, rainColumns);
-			drawColumns(renderPass, TFWeatherRenderer.SNOW_TEXTURES, rainColumns, snowColumns);
+			drawColumns(renderPass, rainTexture, 0, rainColumns);
+			drawColumns(renderPass, snowTexture, rainColumns, snowColumns);
 		}
 	}
 
-	private void drawColumns(RenderPass renderPass, Identifier textureLocation, int startColumn, int columnCount) {
-		AbstractTexture texture = Minecraft.getInstance().getTextureManager().getTexture(textureLocation);
-		renderPass.bindTexture("Sampler0", texture.getTextureView(), texture.getSampler());
+	private void drawColumns(RenderPass renderPass, AbstractTexture texture, int startColumn, int columnCount) {
+		renderPass.setUniform("Sampler0", texture.getTextureView(), texture.getSampler());
 		renderPass.drawIndexed(columnCount * 6, 1, startColumn * 6, 0, 0);
 	}
 }
