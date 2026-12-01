@@ -79,9 +79,12 @@ public class AvoidLandmarkGridPlacement extends RandomSpreadStructurePlacement {
 		return this.avoidOtherStructures;
 	}
 
+	// FIXME: This isn't pretty, but might be fine for now
 	@Override
 	public MapCodec<RandomSpreadStructurePlacement> codec() {
-		return CODEC;
+		@SuppressWarnings("unchecked")
+		MapCodec<RandomSpreadStructurePlacement> codec = (MapCodec<RandomSpreadStructurePlacement>) (MapCodec<?>) CODEC;
+		return codec;
 	}
 
 	public record AvoidAdditionalStructures(Object2IntArrayMap<Holder<StructureSet>> avoidStructures) {
