@@ -840,7 +840,7 @@
   "config.twilightforest.repairing_xp_cost": "Repairing Cost Multiplier",
   "config.twilightforest.repairing_xp_cost.tooltip": "Multiplies the total XP cost of repairing an item and rounds up.\nHigher values means the recipe will cost more to repair, lower means less. Set to 0 to disable the cost altogether.",
   "config.twilightforest.screen_offset_x": "Display X Offset",
-  "config.twilightforest.screen_offset_x.tooltip": "Defines the starting Y offset for all display modifiers on the screen.",
+  "config.twilightforest.screen_offset_x.tooltip": "Defines the starting X offset for all display modifiers on the screen.",
   "config.twilightforest.screen_offset_y": "Display Y Offset",
   "config.twilightforest.screen_offset_y.tooltip": "Defines the starting Y offset for all display modifiers on the screen.",
   "config.twilightforest.screen_scale": "Display Scale",
