@@ -667,7 +667,6 @@
   "config.twilightforest.item_display.tooltip": "Kontroluje, gdzie różne elementy się renderują, kiedy używasz Modyfikacji Wyświetlania Przedmiotów na Sprzęcie Podróżnika.",
   "config.twilightforest.mining_range.tooltip": "Definiuje zasięg, na którym działa Górnikodrzewiowy Rdzeń. Może być jakimkolwiek numerem od 1 do 128. Ustaw 0, żeby zatrzymać działanie Górnikodrzewiowego Rdzenia.",
   "config.twilightforest.ram_indicator": "Wskaźnik Wełny Barana Tropiącego",
-  "config.twilightforest.screen_offset_x.tooltip": "Definiuje początek ramki dla Y wszystkich wyświetlanych modyfikacji na ekranie. ",
   "config.twilightforest.screen_offset_y.tooltip": "Definiuje początek ramki dla Y wszystkich wyświetlanych modyfikacji na ekranie. ",
   "config.twilightforest.screen_scale.tooltip": "Definiuje skalę dla wszystkich wyświetlanych modyfikacji na ekranie. ",
   "config.twilightforest.screen_shake": "Trzęsienie Ekranem Magicznej Fasoli",
