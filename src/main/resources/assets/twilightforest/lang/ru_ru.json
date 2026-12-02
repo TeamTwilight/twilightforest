@@ -798,7 +798,6 @@
   "config.twilightforest.repairing_xp_cost": "Коэффициент стоимости починки",
   "config.twilightforest.repairing_xp_cost.tooltip": "Умножает общую стоимость ремонта предмета в опыте и округляет результат в большую сторону. Чем выше значение, тем дороже обойдётся ремонт, и наоборот. Установите значение 0, чтобы полностью отключить затраты.",
   "config.twilightforest.screen_offset_x": "Смещение по оси X",
-  "config.twilightforest.screen_offset_x.tooltip": "Определяет начальное смещение по оси X для всех модификаторов отображения на экране.",
   "config.twilightforest.screen_offset_y": "Смещение по оси Y",
   "config.twilightforest.screen_offset_y.tooltip": "Определяет начальное смещение по оси Y для всех модификаторов отображения на экране.",
   "config.twilightforest.screen_scale": "Масштаб экрана",
