@@ -19,10 +19,12 @@ import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -54,6 +56,7 @@ public class MiscEvents {
 		bus.addListener(this::updateCicadaSoundsOnHead);
 		bus.addListener(this::addTomesToLecterns);
 		bus.addListener(this::washOffCloth);
+		bus.addListener(EventPriority.HIGHEST, this::ignoreShroudedArmorWhileInvisible);
 		bus.addListener(this::playQueenRefillSound);
 	}
 
@@ -136,6 +139,14 @@ public class MiscEvents {
 			event.setCancellationResult(InteractionResult.SUCCESS);
 			event.setCanceled(true);
 		}
+	}
+
+	private void ignoreShroudedArmorWhileInvisible(LivingEvent.LivingVisibilityEvent event) {
+		LivingEntity entity = event.getEntity();
+		if (!entity.isInvisible())
+			return;
+		float cover = entity.getArmorCoverPercentage();
+		event.modifyVisibility(Math.max(cover - armorUtil.getShroudedArmorPercentage(entity), 0.1F) / Math.max(cover, 0.1F));
 	}
 
 	private void playQueenRefillSound(PlayerEvent.ItemCraftedEvent event) {

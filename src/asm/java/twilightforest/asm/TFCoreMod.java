@@ -1,7 +1,6 @@
 package twilightforest.asm;
 
 import net.neoforged.neoforgespi.transformation.ClassProcessorProvider;
-import twilightforest.asm.transformers.armor.ArmorVisibilityRenderingTransformer;
 import twilightforest.asm.transformers.beardifier.InjectCustomTerrainBeardifierDuringCreateNoiseChunkTransformer;
 import twilightforest.asm.transformers.block.SlimeBlockMomentumTransformer;
 import twilightforest.asm.transformers.block.UnrestrainedFrictionTransformer;
@@ -28,9 +27,6 @@ public class TFCoreMod implements ClassProcessorProvider {
 
 	@Override
 	public void createProcessors(Context context, Collector collector) {
-		// armor
-		collector.add(new ArmorVisibilityRenderingTransformer());
-
 		// beardifier
 		collector.add(new InjectCustomTerrainBeardifierDuringCreateNoiseChunkTransformer());
 
