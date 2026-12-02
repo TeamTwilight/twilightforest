@@ -4,9 +4,9 @@ import net.neoforged.neoforgespi.transformation.ProcessorName;
 import net.neoforged.neoforgespi.transformation.SimpleMethodProcessor;
 import net.neoforged.neoforgespi.transformation.SimpleTransformationContext;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
-import org.objectweb.asm.tree.VarInsnNode;
 import twilightforest.asm.ASMUtil;
 
 import java.util.Set;
@@ -29,18 +29,16 @@ public class UpdateMapsInGogglesTransformer extends SimpleMethodProcessor {
 			"net/minecraft/world/entity/player/Inventory",
 			"contains",
 			"(Ljava/util/function/Predicate;)Z"
-		).forEach(target -> node.instructions.insert(
+		).forEach(target -> ASMUtil.insertBeforeAndAfter(
+			node,
 			target,
-			ASMUtil.listOf(
-				new VarInsnNode(Opcodes.ALOAD, 2),
-				new VarInsnNode(Opcodes.ALOAD, 1),
-				new MethodInsnNode(
-					Opcodes.INVOKESTATIC,
-					"twilightforest/asmhooks/MapHooks",
-					"updateMapsInGoggles",
-					"(ZLnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)Z"
-				)
-			)
+			ASMUtil.listOf(new InsnNode(Opcodes.DUP2)),
+			ASMUtil.listOf(new MethodInsnNode(
+				Opcodes.INVOKESTATIC,
+				"twilightforest/asmhooks/MapHooks",
+				"updateMapsInGoggles",
+				"(Lnet/minecraft/world/entity/player/Inventory;Ljava/util/function/Predicate;Z)Z"
+			))
 		));
 	}
 

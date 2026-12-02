@@ -8,6 +8,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -39,11 +40,11 @@ public class MapHooks {
 	 * {@link net.minecraft.world.level.saveddata.maps.MapItemSavedData#tickCarriedBy(Player, ItemStack, ItemFrame)}<br/>
 	 * Targets: {@link net.minecraft.world.entity.player.Inventory.contains( Predicate )}
 	 */
-	public static boolean updateMapsInGoggles(boolean o, ItemStack stack, Player player) {
+	public static boolean updateMapsInGoggles(Inventory inventory, Predicate<ItemStack> mapMatcher, boolean o) {
 		if (o)
 			return true;
-		ItemStack headStack = player.getItemBySlot(EquipmentSlot.HEAD);
-		if (!TravellersModifiersManager.isModifierActive(player, headStack, TravellersModifiersManager.ITEM_DISPLAY_MODIFIER))
+		ItemStack headStack = inventory.player.getItemBySlot(EquipmentSlot.HEAD);
+		if (!TravellersModifiersManager.isModifierActive(inventory.player, headStack, TravellersModifiersManager.ITEM_DISPLAY_MODIFIER))
 			return false;
 		ItemDisplayContents contents = headStack.get(TFDataComponents.ITEM_DISPLAY);
 		if (contents == null || contents.isEmpty())
@@ -54,6 +55,6 @@ public class MapHooks {
 			return false;
 
 		ItemStack map = items.get(activeMapSlot);
-		return !map.isEmpty() && ItemStack.isSameItemSameComponents(stack, map);
+		return !map.isEmpty() && mapMatcher.test(map);
 	}
 }

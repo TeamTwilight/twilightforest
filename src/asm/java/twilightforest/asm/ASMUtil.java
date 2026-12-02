@@ -26,6 +26,11 @@ public class ASMUtil {
 		return list;
 	}
 
+	public static void insertBeforeAndAfter(MethodNode node, MethodInsnNode target, InsnList before, InsnList after) {
+		node.instructions.insertBefore(target, before);
+		node.instructions.insert(target, after);
+	}
+
 	public static Stream<AbstractInsnNode> streamInstructions(MethodNode node) {
 		return StreamSupport.stream(node.instructions.spliterator(), false);
 	}
