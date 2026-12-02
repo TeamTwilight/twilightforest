@@ -1205,7 +1205,7 @@ public class LangGenerator extends TFLangProvider {
 		this.configEntry("first_person_glove_overlay", "First-Person Glove Overlay", ConfigComments.FIRST_PERSON_GLOVE_OVERLAY);
 
 		this.configCategory("item_display", "Item Display Modifier Settings", ConfigComments.ITEM_DISPLAY);
-		this.configEntry("screen_offset_x", "Display X Offset", ConfigComments.DISPLAY_SCREEN_OFFSET_Y);
+		this.configEntry("screen_offset_x", "Display X Offset", ConfigComments.DISPLAY_SCREEN_OFFSET_X);
 		this.configEntry("screen_offset_y", "Display Y Offset", ConfigComments.DISPLAY_SCREEN_OFFSET_Y);
 		this.configEntry("screen_scale", "Display Scale", ConfigComments.DISPLAY_SCALE);
 		this.configEntry("twenty_four_hour_format", "24-Hour Format", ConfigComments.TWENTY_FOUR_HOUR_FORMAT);
