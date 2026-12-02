@@ -15,4 +15,14 @@ public class FloorQuadPillarStairs extends FloorWith3x3Map {
 			FloorParts.PILLARS
 		);
 	}
+
+	@Override
+	public List<FloorParts> getUpperDoorBlockedParts() {
+		return List.of();
+	}
+
+	@Override
+	public List<FloorParts> getLowerDoorBlockedParts() {
+		return List.of();
+	}
 }
