@@ -527,8 +527,8 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 		this.tag(TFBlockTags.SMALL_LAKES_DONT_REPLACE).addTags(BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.LOGS, BlockTags.LEAVES)
 			.add(TFBlocks.ROOT_BLOCK.key(), TFBlocks.LIVEROOT_BLOCK.key(), BlockItemIds.MUSHROOM_STEM.block());
 
-		// TODO: A lot of blocks should go in here
 		this.tag(BlockTags.BLOCKS_MOTION_NO_LEAVES)
+			.addTag(TFBlockTags.MAZESTONE)
 			.addTag(TFBlockTags.DEADROCK)
 			.add(
 				TFBlocks.HEDGE.key(),
@@ -564,8 +564,15 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 				TFBlocks.CHISELED_CANOPY_BOOKSHELF.key(),
 				TFBlocks.TERRORCOTTA_ARCS.key(),
 				TFBlocks.TERRORCOTTA_CURVES.key(),
-				TFBlocks.TERRORCOTTA_LINES.key()
-			);
+				TFBlocks.TERRORCOTTA_LINES.key(),
+				TFBlocks.MAZE_SLIME_BLOCK.key(),
+				TFBlocks.STRONGHOLD_SHIELD.key(),
+				TFBlocks.TROPHY_PEDESTAL.key(),
+				TFBlocks.UNDERBRICK.key(),
+				TFBlocks.MOSSY_UNDERBRICK.key(),
+				TFBlocks.CRACKED_UNDERBRICK.key(),
+				TFBlocks.UNDERBRICK_FLOOR.key(),
+				TFBlocks.ENCASED_TOWERWOOD.key());
 		this.tag(BlockTags.BLOCKS_MOTION).add(TFBlocks.HARDENED_DARK_LEAVES.key());
 	}
 

@@ -1,5 +1,6 @@
 {
   "values": [
+    "#twilightforest:mazestone",
     "#twilightforest:deadrock",
     "twilightforest:hedge",
     "twilightforest:mason_jar",
@@ -34,6 +35,14 @@
     "twilightforest:chiseled_canopy_bookshelf",
     "twilightforest:terrorcotta_arcs",
     "twilightforest:terrorcotta_curves",
-    "twilightforest:terrorcotta_lines"
+    "twilightforest:terrorcotta_lines",
+    "twilightforest:maze_slime_block",
+    "twilightforest:stronghold_shield",
+    "twilightforest:trophy_pedestal",
+    "twilightforest:underbrick",
+    "twilightforest:mossy_underbrick",
+    "twilightforest:cracked_underbrick",
+    "twilightforest:underbrick_floor",
+    "twilightforest:encased_towerwood"
   ]
 }
