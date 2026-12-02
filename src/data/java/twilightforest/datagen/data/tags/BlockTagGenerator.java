@@ -527,7 +527,46 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 		this.tag(TFBlockTags.SMALL_LAKES_DONT_REPLACE).addTags(BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.LOGS, BlockTags.LEAVES)
 			.add(TFBlocks.ROOT_BLOCK.key(), TFBlocks.LIVEROOT_BLOCK.key(), BlockItemIds.MUSHROOM_STEM.block());
 
-		this.tag(BlockTags.BLOCKS_MOTION).add(TFBlocks.HARDENED_DARK_LEAVES.key()).addTag(TFBlockTags.DEADROCK);
+		// TODO: A lot of blocks should go in here
+		this.tag(BlockTags.BLOCKS_MOTION_NO_LEAVES)
+			.addTag(TFBlockTags.DEADROCK)
+			.add(
+				TFBlocks.HEDGE.key(),
+				TFBlocks.MASON_JAR.key(),
+				TFBlocks.FIREFLY_JAR.key(),
+				TFBlocks.FIREFLY_SPAWNER.key(),
+				TFBlocks.CICADA_JAR.key(),
+				TFBlocks.ROOT_BLOCK.key(),
+				TFBlocks.LIVEROOT_BLOCK.key(),
+				TFBlocks.UNCRAFTING_TABLE.key(),
+				TFBlocks.SMOKER.key(),
+				TFBlocks.ENCASED_SMOKER.key(),
+				TFBlocks.FIRE_JET.key(),
+				TFBlocks.ENCASED_FIRE_JET.key(),
+				TFBlocks.CANOPY_WINDOW.key(),
+				TFBlocks.CANOPY_WINDOW_PANE.key(),
+				TFBlocks.SINISTER_SPAWNER.key(),
+				TFBlocks.BRAZIER.key(),
+				TFBlocks.NAGASTONE_HEAD.key(),
+				TFBlocks.NAGASTONE.key(),
+				TFBlocks.SPIRAL_BRICKS.key(),
+				TFBlocks.ETCHED_NAGASTONE.key(),
+				TFBlocks.NAGASTONE_PILLAR.key(),
+				TFBlocks.MOSSY_ETCHED_NAGASTONE.key(),
+				TFBlocks.MOSSY_NAGASTONE_PILLAR.key(),
+				TFBlocks.CRACKED_ETCHED_NAGASTONE.key(),
+				TFBlocks.CRACKED_NAGASTONE_PILLAR.key(),
+				TFBlocks.TWISTED_STONE.key(),
+				TFBlocks.TWISTED_STONE_PILLAR.key(),
+				TFBlocks.SKULL_CHEST.key(),
+				TFBlocks.KEEPSAKE_CASKET.key(),
+				TFBlocks.BOLD_STONE_PILLAR.key(),
+				TFBlocks.CHISELED_CANOPY_BOOKSHELF.key(),
+				TFBlocks.TERRORCOTTA_ARCS.key(),
+				TFBlocks.TERRORCOTTA_CURVES.key(),
+				TFBlocks.TERRORCOTTA_LINES.key()
+			);
+		this.tag(BlockTags.BLOCKS_MOTION).add(TFBlocks.HARDENED_DARK_LEAVES.key());
 	}
 
 	@SuppressWarnings("unchecked")
