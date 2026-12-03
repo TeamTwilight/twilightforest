@@ -6,7 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.WorldGenRegion;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
@@ -16,6 +15,7 @@ import net.minecraft.world.level.chunk.CarverOutput;
 import net.minecraft.world.level.chunk.CarvingMask.Filter;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Aquifer;
 import net.minecraft.world.level.levelgen.NoiseChunk;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -44,6 +44,8 @@ public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
 
 	private final NoiseChunk noiseChunk;
 
+	private final Aquifer aquifer;
+
 	private final RandomState randomState;
 
 	@Nullable
@@ -63,6 +65,7 @@ public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
 		this.randomState = randomState;
 		this.level = level;
 		this.materialRule = materialRule;
+		aquifer = noiseChunk.aquifer();
 		context = new WorldGenerationContext(generator, chunk.getHeightAccessorForGeneration());
 		filter = blender.getCarvingFilter();
 		oreRandom = randomState.getOrCreateRandomFactory(Identifier.withDefaultNamespace("ore"));
@@ -102,21 +105,14 @@ public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
 		if (!carver.canReplaceBlock(stateBeforeReplacement))
 			return;
 
-		BlockPos chunkOrigin = chunk.getPos().getWorldPosition();
-		for (Direction facing : Direction.values()) {
-			BlockPos relative = pos.relative(facing);
-			if (isInsideChunk(relative, chunkOrigin) && chunk.getFluidState(relative).is(FluidTags.WATER)) {
-				return; // If replacing this block will expose any neighboring water, then skip the current position param
-			}
-		}
-
-		BlockState blockStateToPlace = Blocks.CAVE_AIR.defaultBlockState();
-		RandomSource randomFromPos = oreRandom.at(pos);
-
-		if (!chunk.getFluidState(pos.above(2)).isEmpty()) // Sand doesn't quite generate until after the carvers, so we must look for liquid above possible sand instead
-			blockStateToPlace = randomFromPos.nextBoolean() ? Blocks.ROOTED_DIRT.defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState(); // normal dirt will get replaced with sand, special ones are required
+		BlockState blockStateToPlace = aquifer.computeSubstance(pos.getX(), pos.getY(), pos.getZ(), 0.0);
+		if (blockStateToPlace == null)
+			return;
 
 		boolean blockPlaced = chunk.setBlockState(pos, blockStateToPlace) != null;
+		if (aquifer.shouldScheduleFluidUpdate() && !blockStateToPlace.getFluidState().isEmpty()) {
+			chunk.markPosForPostProcessing(pos);
+		}
 
 		if (isSurface.isTrue()) {
 			BlockPos posDown = pos.relative(Direction.DOWN);
@@ -129,7 +125,7 @@ public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
 					chunk,
 					noiseChunk.cachingSamplers(),
 					posDown,
-					false
+					!blockStateToPlace.getFluidState().isEmpty()
 				);
 				topMaterial.ifPresent(state -> {
 					chunk.setBlockState(posDown, state);
@@ -140,8 +136,11 @@ public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
 			}
 		}
 
-		if (blockPlaced && level != null)
+		if (blockPlaced && level != null) {
+			BlockPos chunkOrigin = chunk.getPos().getWorldPosition();
+			RandomSource randomFromPos = oreRandom.at(pos);
 			carver.walls().ifPresent(walls -> postCarveBlock(level, walls, pos, randomFromPos, chunkOrigin));
+		}
 	}
 
 	private boolean isInsideChunk(BlockPos relative, BlockPos chunkOrigin) {
