@@ -840,6 +840,7 @@
   "config.twilightforest.repairing_xp_cost": "修繕コストの倍率",
   "config.twilightforest.repairing_xp_cost.tooltip": "アイテムを修繕する際の経験値コストの乗数（切り上げ）。\n値が高いほどレシピの修繕コストが増加し、低いほどコストが低下します。0に設定するとコストは完全に無効化されます。",
   "config.twilightforest.screen_offset_x": "表示のXオフセット",
+  "config.twilightforest.screen_offset_x.tooltip": "画面上のすべての表示系改造に対する開始Xオフセットを定義します。",
   "config.twilightforest.screen_offset_y": "表示のYオフセット",
   "config.twilightforest.screen_offset_y.tooltip": "画面上のすべての表示系改造に対する開始Yオフセットを定義します。",
   "config.twilightforest.screen_scale": "表示のサイズ",
