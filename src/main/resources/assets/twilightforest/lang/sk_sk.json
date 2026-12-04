@@ -1,1 +1,18 @@
-{}
+{
+  "Dimension Settings.button": "Upraviť",
+  "advancement.twilightforest.kill_cicada.desc": "Zabi cikádu",
+  "biome.twilightforest.dark_forest": "Temný les",
+  "biome.twilightforest.dark_forest_center": "Stred temného lesa",
+  "biome.twilightforest.dense_forest": "Hustý les",
+  "biome.twilightforest.dense_mushroom_forest": "Hustý hubový les",
+  "biome.twilightforest.enchanted_forest": "Čarovný les",
+  "biome.twilightforest.mushroom_forest": "Hubový les",
+  "biome.twilightforest.oak_savannah": "Dubová savana",
+  "biome.twilightforest.snowy_forest": "Snežný les",
+  "biome.twilightforest.spooky_forest": " Strašidelný les",
+  "biome.twilightforest.underground": "Podzemie",
+  "block.twilightforest.castle_brick": "Hradná tehla",
+  "block.twilightforest.cicada": "Cikáda",
+  "config.twilightforest.silent_cicadas": "Tiché cikády",
+  "config.twilightforest.silent_cicadas_on_head": "Tiché cikády na hlave"
+}
