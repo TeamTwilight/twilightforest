@@ -58,7 +58,8 @@ public class MazeMapItem extends MapItem {
 	}
 
 	@Nullable
-	public static TFMazeMapData getData(ItemStack stack, Level level) {
+	@Override
+	protected TFMazeMapData getCustomMapData(ItemStack stack, Level level) {
 		MapId mapId = stack.get(DataComponents.MAP_ID);
 
 		if (mapId == null) {
@@ -70,18 +71,6 @@ public class MazeMapItem extends MapItem {
 		}
 
 		return MapDataManager.getClientMazeMapData(mapId);
-	}
-
-	@Nullable
-	@Override
-	protected TFMazeMapData getCustomMapData(ItemStack stack, Level level) {
-		TFMazeMapData mapdata = getData(stack, level);
-		if (mapdata == null && level instanceof ServerLevel serverLevel) {
-			BlockPos pos = serverLevel.getRespawnData().pos();
-			mapdata = MazeMapItem.createMapData(stack, serverLevel, pos.getX(), pos.getZ(), 0, false, false, level.dimension(), pos.getY(), mapOres);
-		}
-
-		return mapdata;
 	}
 
 	private static TFMazeMapData createMapData(ItemStack stack, ServerLevel level, int x, int z, int scale, boolean trackingPosition, boolean unlimitedTracking, ResourceKey<Level> dimension, int y, boolean ore) {
