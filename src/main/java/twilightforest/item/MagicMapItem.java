@@ -57,7 +57,8 @@ public class MagicMapItem extends MapItem {
 	}
 
 	@Nullable
-	public static TFMagicMapData getData(ItemStack stack, Level level) {
+	@Override
+	protected TFMagicMapData getCustomMapData(ItemStack stack, Level level) {
 		MapId mapid = stack.get(DataComponents.MAP_ID);
 
 		if (mapid == null) {
@@ -69,24 +70,6 @@ public class MagicMapItem extends MapItem {
 		}
 
 		return MapDataManager.getClientMagicMapData(mapid);
-	}
-
-	@Nullable
-	public static TFMagicMapData getData(ItemStack stack, TooltipContext context) {
-		MapId mapid = stack.get(DataComponents.MAP_ID);
-		return mapid != null && context.mapData(mapid) instanceof TFMagicMapData mapData ? mapData : null;
-	}
-
-	@Nullable
-	@Override
-	protected TFMagicMapData getCustomMapData(ItemStack stack, Level level) {
-		TFMagicMapData mapdata = getData(stack, level);
-		if (mapdata == null && level instanceof ServerLevel serverLevel) {
-			BlockPos sharedSpawnPos = level.getRespawnData().pos();
-			mapdata = MagicMapItem.createMapData(stack, serverLevel, sharedSpawnPos.getX(), sharedSpawnPos.getZ(), 3, false, false, level.dimension());
-		}
-
-		return mapdata;
 	}
 
 	public static ColumnPos getMagicMapCenter(int x, int z) {
