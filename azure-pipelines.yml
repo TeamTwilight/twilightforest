@@ -133,7 +133,7 @@ steps:
               },
               [Ordered]@{
                   name = "NeoForge Version"
-                  value = "$($env:JAVAPROPS_NEO_VERSION)"
+                  value = "$($env:JAVAPROPS_NEOFORGE_VERSION)"
               },
               [Ordered]@{
                   name = "Commit"
