@@ -386,7 +386,7 @@ public class UncraftingMenu extends AbstractCraftingMenu {
 
 		//TODO: best that can be done for instanceof ArmorItem
 		if (inputStack.has(DataComponents.EQUIPPABLE) && resultStack.has(DataComponents.EQUIPPABLE)) {
-			if (inputStack.is(Tags.Items.ARMORS_HUMANOID) && inputStack.is(Tags.Items.ARMORS_HUMANOID)) {
+			if (inputStack.is(Tags.Items.ARMORS_HUMANOID) && resultStack.is(Tags.Items.ARMORS_HUMANOID)) {
 				return inputStack.get(DataComponents.EQUIPPABLE).slot() == resultStack.get(DataComponents.EQUIPPABLE).slot();
 			}
 		}
