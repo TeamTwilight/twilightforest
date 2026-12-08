@@ -840,7 +840,6 @@
   "config.twilightforest.repairing_xp_cost": "Коефіцієнт вартости лагодження",
   "config.twilightforest.repairing_xp_cost.tooltip": "Множить загальну вартість досвіду на лагодження предмета та округлює в більшу сторону.\nВищі значення означають, що лагодження коштуватиме більше, нижчі — менше. Установіть 0, щоби повністю вимкнути вартість.",
   "config.twilightforest.screen_offset_x": "X зміщення показу",
-  "config.twilightforest.screen_offset_x.tooltip": "Керує початковим зміщення X для всіх модифікаторів показу на екрані.",
   "config.twilightforest.screen_offset_y": "Y зміщення показу",
   "config.twilightforest.screen_offset_y.tooltip": "Керує початковим зміщення Y для всіх модифікаторів показу на екрані.",
   "config.twilightforest.screen_scale": "Розмір показу",

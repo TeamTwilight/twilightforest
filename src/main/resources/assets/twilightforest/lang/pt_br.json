@@ -798,7 +798,6 @@
   "config.twilightforest.repairing_xp_cost": "Multiplicador do Custo de Reparo",
   "config.twilightforest.repairing_xp_cost.tooltip": "Multiplica o custo total de experiência necessário para consertar um item e arredonda. Valores mais altos significam que a receita custará mais para consertar, valores mais baixos significam menos. Defina como 0 para desativar completamente o custo.",
   "config.twilightforest.screen_offset_x": "Eixo X de Exibição",
-  "config.twilightforest.screen_offset_x.tooltip": "Define o X inicial para todos os modificadores exibidos na tela.",
   "config.twilightforest.screen_offset_y": "Eixo Y de Exibição",
   "config.twilightforest.screen_offset_y.tooltip": "Define o Y inicial para todos os modificadores exibidos na tela.",
   "config.twilightforest.screen_scale": "Escala de Exibição",

@@ -840,7 +840,6 @@
   "config.twilightforest.repairing_xp_cost": "Reparaturkostenmultiplikation",
   "config.twilightforest.repairing_xp_cost.tooltip": "Multipliziert die gesamten XP-Kosten zum Reparieren und rundet auf. Höhere Werte macht Reparaturen teurer, niedrigere Werte, billiger. Setze auf 0, um Kosten vollständig zu deaktivieren.",
   "config.twilightforest.screen_offset_x": "Anzeigen-X-Verschiebung",
-  "config.twilightforest.screen_offset_x.tooltip": "Legt die X-Verschiebung für Modifizierungen auf dem Bildschirm fest.",
   "config.twilightforest.screen_offset_y": "Anzeigen-Y-Verschiebung",
   "config.twilightforest.screen_offset_y.tooltip": "Legt die Y-Verschiebung für Modifizierungen auf dem Bildschirm fest.",
   "config.twilightforest.screen_scale": "Anzeigemaßstab",

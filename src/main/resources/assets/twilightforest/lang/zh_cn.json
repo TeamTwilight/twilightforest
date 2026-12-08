@@ -840,7 +840,6 @@
   "config.twilightforest.repairing_xp_cost": "修复成本倍率",
   "config.twilightforest.repairing_xp_cost.tooltip": "将修复物品所需的总经验倍乘，向上取整。\n数值越高，修复消耗的经验越多，反之则越少。设置为0时完全不消耗经验。",
   "config.twilightforest.screen_offset_x": "显示X轴偏移",
-  "config.twilightforest.screen_offset_x.tooltip": "定义所有显示修饰符在屏幕上的起始Y轴偏移量",
   "config.twilightforest.screen_offset_y": "显示Y轴偏移",
   "config.twilightforest.screen_offset_y.tooltip": "定义所有显示修饰符在屏幕上的起始Y轴偏移量",
   "config.twilightforest.screen_scale": "显示缩放比例",
