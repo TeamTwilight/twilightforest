@@ -2,9 +2,9 @@ package twilightforest.entity.boss.bar;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.BossHealthOverlay;
 import net.minecraft.client.gui.components.LerpingBossEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -38,14 +38,14 @@ public class ClientTFBossBar extends LerpingBossEvent {
 	public void renderBossBar(GuiGraphicsExtractor graphicsExtractor, int x, int y) {
 		int tintColor = (this.color & 0x00FFFFFF) | 0xFF000000;
 
-		graphicsExtractor.blitSprite(RenderPipelines.GUI_TEXTURED, BAR_BACKGROUND, 182, 5, 0, 0, x, y, 182, 5, tintColor);
+		graphicsExtractor.blitSprite(GuiPipeline.TEXTURED, BAR_BACKGROUND, 182, 5, 0, 0, x, y, 182, 5, tintColor);
 		if (this.overlay != BossEvent.BossBarOverlay.PROGRESS)
-			graphicsExtractor.blitSprite(RenderPipelines.GUI_TEXTURED, BossHealthOverlay.OVERLAY_BACKGROUND_SPRITES[this.overlay.ordinal() - 1], 182, 5, 0, 0, x, y, 182, 5, tintColor);
+			graphicsExtractor.blitSprite(GuiPipeline.TEXTURED, BossHealthOverlay.OVERLAY_BACKGROUND_SPRITES[this.overlay.ordinal() - 1], 182, 5, 0, 0, x, y, 182, 5, tintColor);
 		int i = Mth.lerpDiscrete(this.getProgress(), 0, 182);
 		if (i > 0) {
-			graphicsExtractor.blitSprite(RenderPipelines.GUI_TEXTURED, BAR_PROGRESS, 182, 5, 0, 0, x, y, i, 5, tintColor);
+			graphicsExtractor.blitSprite(GuiPipeline.TEXTURED, BAR_PROGRESS, 182, 5, 0, 0, x, y, i, 5, tintColor);
 			if (this.overlay != BossEvent.BossBarOverlay.PROGRESS)
-				graphicsExtractor.blitSprite(RenderPipelines.GUI_TEXTURED, BossHealthOverlay.OVERLAY_PROGRESS_SPRITES[this.overlay.ordinal() - 1], 182, 5, 0, 0, x, y, i, 5, tintColor);
+				graphicsExtractor.blitSprite(GuiPipeline.TEXTURED, BossHealthOverlay.OVERLAY_PROGRESS_SPRITES[this.overlay.ordinal() - 1], 182, 5, 0, 0, x, y, i, 5, tintColor);
 		}
 
 		Component title = this.getName();

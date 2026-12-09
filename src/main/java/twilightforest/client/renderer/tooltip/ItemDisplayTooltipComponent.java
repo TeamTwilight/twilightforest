@@ -2,8 +2,8 @@ package twilightforest.client.renderer.tooltip;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -36,7 +36,7 @@ public class ItemDisplayTooltipComponent implements ClientTooltipComponent {
 	}
 
 	private void renderSlot(int x, int y, int itemIndex, GuiGraphicsExtractor graphics, Font font) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, x, y, SLOT_SIZE, SLOT_SIZE);
+		graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_BACKGROUND_SPRITE, x, y, SLOT_SIZE, SLOT_SIZE);
 
 		if (itemIndex < this.contents.size()) {
 			ItemStack itemstack = this.contents.get(itemIndex);
@@ -55,7 +55,7 @@ public class ItemDisplayTooltipComponent implements ClientTooltipComponent {
 		if (index < 0 || index >= ItemDisplayContents.LAYOUT.size())
 			return;
 		ItemDisplayType type = ItemDisplayContents.LAYOUT.get(index).get();
-		type.slotTexture().ifPresent(identifier -> graphics.blit(RenderPipelines.GUI_TEXTURED, identifier, x + ITEM_INSET, y + ITEM_INSET, 0, 0, 16, 16, 16, 16));
+		type.slotTexture().ifPresent(identifier -> graphics.blit(GuiPipeline.TEXTURED, identifier, x + ITEM_INSET, y + ITEM_INSET, 0, 0, 16, 16, 16, 16));
 	}
 
 	private int backgroundWidth() {

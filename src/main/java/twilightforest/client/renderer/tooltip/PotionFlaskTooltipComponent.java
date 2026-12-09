@@ -3,8 +3,8 @@ package twilightforest.client.renderer.tooltip;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteId;
@@ -123,11 +123,11 @@ public class PotionFlaskTooltipComponent implements ClientTooltipComponent {
 		}
 		int widthProg = segmentSplit;
 		for (int i = 1; i < this.maxDoses; i++) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, DOSE_SPRITE, x + widthProg, y, 1, 13);
+			graphics.blitSprite(GuiPipeline.TEXTURED, DOSE_SPRITE, x + widthProg, y, 1, 13);
 			widthProg += segmentSplit;
 		}
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BORDER_SPRITE, x, y, WIDTH, 13);
+		graphics.blitSprite(GuiPipeline.TEXTURED, BORDER_SPRITE, x, y, WIDTH, 13);
 	}
 
 	private void renderPotion(GuiGraphicsExtractor guiGraphics, int xPosition, int yPosition, int desiredWidth, int desiredHeight, int color) {
@@ -143,7 +143,7 @@ public class PotionFlaskTooltipComponent implements ClientTooltipComponent {
 
 			for (int y = 0; y < desiredHeight; y += 16) {
 				int height = Math.min(16, desiredHeight - y);
-				guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, xPosition + x, startY + y, width, height, tint);
+				guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite, xPosition + x, startY + y, width, height, tint);
 			}
 		}
 	}

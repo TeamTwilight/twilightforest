@@ -2,6 +2,7 @@ package twilightforest.client;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.navigation.ScreenPosition;
@@ -9,7 +10,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -98,7 +99,7 @@ public class UncraftingScreen extends AbstractRecipeBookScreen<UncraftingMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(this.font, this.title, 6, 6, 0xFF404040, false);
 		if (TFConfig.disableUncraftingOnly) {
 			graphics.text(this.font, Component.translatable("container.twilightforest.uncrafting_table.uncrafting_disabled").withStyle(ChatFormatting.DARK_RED), 6, this.imageHeight - 96 + 2, 0xFF404040, false);
@@ -108,11 +109,11 @@ public class UncraftingScreen extends AbstractRecipeBookScreen<UncraftingMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int frameX = this.leftPos;
 		int frameY = (this.height - this.imageHeight) / 2;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, frameX, frameY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, frameX, frameY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
 		UncraftingMenu tfContainer = this.menu;
 
@@ -218,7 +219,9 @@ public class UncraftingScreen extends AbstractRecipeBookScreen<UncraftingMenu> {
 		}
 
 		@Override
-		protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float ticks) {
+		protected void extractContents(GuiGraphicsExtractor guiGraphicsExtractor) {
+			int mouseX = guiGraphicsExtractor.mouseX();
+			int mouseY = guiGraphicsExtractor.mouseY();
 			if (this.visible) {
 				this.isHovered = mouseX >= this.getX() && mouseY >= this.getY() && mouseX < this.getX() + this.width && mouseY < this.getY() + this.height;
 
@@ -232,7 +235,7 @@ public class UncraftingScreen extends AbstractRecipeBookScreen<UncraftingMenu> {
 				if (!this.up)
 					textureY += this.height;
 
-				graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX(), this.getY(), textureX, textureY, this.width, this.height, 256, 256);
+				guiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX(), this.getY(), textureX, textureY, this.width, this.height, 256, 256);
 			}
 		}
 	}
@@ -247,7 +250,9 @@ public class UncraftingScreen extends AbstractRecipeBookScreen<UncraftingMenu> {
 		}
 
 		@Override
-		protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float ticks) {
+		protected void extractContents(GuiGraphicsExtractor guiGraphicsExtractor) {
+			int mouseX = guiGraphicsExtractor.mouseX();
+			int mouseY = guiGraphicsExtractor.mouseY();
 			if (this.visible) {
 				this.isHovered = mouseX >= this.getX() && mouseY >= this.getY() && mouseX < this.getX() + this.width && mouseY < this.getY() + this.height;
 
@@ -261,7 +266,7 @@ public class UncraftingScreen extends AbstractRecipeBookScreen<UncraftingMenu> {
 				if (!this.up)
 					textureY += this.height;
 
-				graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX(), this.getY(), textureX, textureY, this.width, this.height, 256, 256);
+				guiGraphicsExtractor.blit(GuiPipeline.TEXTURED, TEXTURE, this.getX(), this.getY(), textureX, textureY, this.width, this.height, 256, 256);
 			}
 		}
 	}

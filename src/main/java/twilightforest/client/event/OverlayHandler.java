@@ -6,8 +6,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -50,7 +50,7 @@ public class OverlayHandler {
 	private static QuestingRamCurrentContext questingRamCurrentContext;
 
 	protected static void registerOverlays(RegisterGuiLayersEvent event) {
-		event.registerAbove(VanillaGuiLayers.CROSSHAIR, TwilightForestMod.prefix("quest_ram_indicator"), (graphics, _) -> {
+		event.registerAbove(VanillaGuiLayers.CROSSHAIR, TwilightForestMod.prefix("quest_ram_indicator"), graphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			Gui gui = minecraft.gui;
@@ -58,7 +58,7 @@ public class OverlayHandler {
 				renderIndicator(minecraft, graphics, gui, player, graphics.guiWidth(), graphics.guiHeight());
 			}
 		});
-		event.registerAbove(VanillaGuiLayers.VEHICLE_HEALTH, TwilightForestMod.prefix("hostile_mount_hunger_bar"), (graphics, _) -> {
+		event.registerAbove(VanillaGuiLayers.VEHICLE_HEALTH, TwilightForestMod.prefix("hostile_mount_hunger_bar"), graphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			Gui gui = minecraft.gui;
@@ -69,7 +69,7 @@ public class OverlayHandler {
 				gui.hud.rightHeight += 10;
 			}
 		});
-		event.registerAboveAll(TwilightForestMod.prefix("ore_meter_stats"), (graphics, _) -> {
+		event.registerAboveAll(TwilightForestMod.prefix("ore_meter_stats"), graphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			if (player != null && !minecraft.gui.hud.isHidden() && !minecraft.debugEntries.isOverlayVisible()) {
@@ -77,7 +77,7 @@ public class OverlayHandler {
 			}
 		});
 
-		event.registerAbove(VanillaGuiLayers.ARMOR_LEVEL, TwilightForestMod.prefix("fortification_shield_count"), (graphics, _) -> {
+		event.registerAbove(VanillaGuiLayers.ARMOR_LEVEL, TwilightForestMod.prefix("fortification_shield_count"), graphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			Gui gui = minecraft.gui;
@@ -86,12 +86,12 @@ public class OverlayHandler {
 			}
 		});
 
-		event.registerAboveAll(TwilightForestMod.prefix("portal_overlay"), (graphics, _) -> {
+		event.registerAboveAll(TwilightForestMod.prefix("portal_overlay"), graphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			PortalOverlay.render(graphics, minecraft, minecraft.player);
 		});
 
-		event.registerAboveAll(TwilightForestMod.prefix("item_display_overlay"), (graphics, _) -> {
+		event.registerAboveAll(TwilightForestMod.prefix("item_display_overlay"), graphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			Gui gui = minecraft.gui;
 			ItemDisplayOverlay.render(graphics, minecraft, minecraft.getWindow(), gui, getCameraPlayer());
@@ -107,9 +107,9 @@ public class OverlayHandler {
 						int j = ((screenHeight - 1) / 2) - 11;
 						int k = ((screenWidth - 1) / 2) - 3;
 						if (!ram.isColorPresent(questEntry.getKey())) {
-							graphics.blitSprite(RenderPipelines.CROSSHAIR, QUESTING_RAM_X_SPRITE, k, j, 7, 7);
+							graphics.blitSprite(GuiPipeline.CROSSHAIR, QUESTING_RAM_X_SPRITE, k, j, 7, 7);
 						} else {
-							graphics.blitSprite(RenderPipelines.CROSSHAIR, QUESTING_RAM_CHECK_SPRITE, k, j, 7, 7);
+							graphics.blitSprite(GuiPipeline.CROSSHAIR, QUESTING_RAM_CHECK_SPRITE, k, j, 7, 7);
 						}
 						break;
 					}
@@ -120,7 +120,7 @@ public class OverlayHandler {
 
 	private static void renderShieldCount(GuiGraphicsExtractor graphics, Gui gui, int screenWidth, int screenHeight, int shieldCount) {
 		for (int i = 0; i < Math.min(shieldCount, 10); i++) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FORTIFICATION_SHIELD_SPRITE, screenWidth / 2 - 91 + (i * 8), screenHeight - gui.hud.leftHeight, 9, 9);
+			graphics.blitSprite(GuiPipeline.TEXTURED, FORTIFICATION_SHIELD_SPRITE, screenWidth / 2 - 91 + (i * 8), screenHeight - gui.hud.leftHeight, 9, 9);
 		}
 		gui.hud.leftHeight += 10;
 	}

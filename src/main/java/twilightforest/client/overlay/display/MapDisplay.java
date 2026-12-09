@@ -3,8 +3,8 @@ package twilightforest.client.overlay.display;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.MapRenderer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -34,7 +34,7 @@ public class MapDisplay implements ItemDisplay {
 			return;
 		//render map background
 		int start = Math.max(widestWidgetWidth / 2 - 50, 0);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, MAP_BACKGROUND_CHECKERBOARD, start, 0, 0.0F, 0.0F, 100, 100, 100, 100);
+		graphics.blit(GuiPipeline.TEXTURED, MAP_BACKGROUND_CHECKERBOARD, start, 0, 0.0F, 0.0F, 100, 100, 100, 100);
 		//render map data
 		minecraft.getMapRenderer().extractRenderState(mapid, data, mapRenderState);
 		int x0 = start + MAP_INSET;
