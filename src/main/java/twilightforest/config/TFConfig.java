@@ -4,6 +4,7 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.minecraft.SessionService;
 import com.mojang.authlib.services.MinecraftServicesDiscoveryService;
 import com.mojang.authlib.services.ProfileResult;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
@@ -222,7 +223,7 @@ public class TFConfig {
 				@Override
 				public void run() {
 					GAME_PROFILES.clear();
-					MinecraftServicesDiscoveryService service = MinecraftServicesDiscoveryService.create(Proxy.NO_PROXY);
+					MinecraftServicesDiscoveryService service = MinecraftServicesDiscoveryService.create(Proxy.NO_PROXY, SharedConstants.getCurrentVersion().id());
 					SessionService session = service.createMinecraftSessionService();
 					for (String stringUUID : config.giantSkinUUIDs.get()) {
 						try {
