@@ -148,13 +148,13 @@ public final class LichTowerBase extends TwilightJigsawPiece implements PieceBea
 		private static final TrimProcessor INSTANCE = new TrimProcessor();
 
 		@Override
-		public StructureTemplate.@Nullable StructureBlockInfo process(LevelReader level, BlockPos origin, BlockPos centerBottom, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo modifiedBlockInfo, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
+		public StructureTemplate.@Nullable StructureBlockInfo processBlock(LevelReader level, BlockPos origin, BlockPos centerBottom, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo modifiedBlockInfo, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
 			if (modifiedBlockInfo.state().is(Blocks.POLISHED_ANDESITE_STAIRS) && level.getBlockState(modifiedBlockInfo.pos()).is(BlockTags.STONE_BRICKS)) {
 				// Don't replace trim blocks placed by tower wings
 				return null;
 			}
 
-			return StructureProcessor.super.process(level, origin, centerBottom, originalBlockInfo, modifiedBlockInfo, settings, template);
+			return StructureProcessor.super.processBlock(level, origin, centerBottom, originalBlockInfo, modifiedBlockInfo, settings, template);
 		}
 
 		@Override
