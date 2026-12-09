@@ -1,8 +1,9 @@
 package twilightforest.dispenser;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -21,23 +22,29 @@ import twilightforest.block.entity.SkullCandleBlockEntity;
 import twilightforest.components.item.SkullCandles;
 import twilightforest.init.TFBlocks;
 
-public class CandleDispenseBehavior extends OptionalDispenseItemBehavior {
+public class CandleDispenseBehavior implements DispenseBehavior {
 
-	public CandleDispenseBehavior() {
+	public static final CandleDispenseBehavior INSTANCE = new CandleDispenseBehavior();
+	public static final MapCodec<CandleDispenseBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
+
+	private CandleDispenseBehavior() {
 	}
 
 	@Override
-	protected ItemStack execute(BlockSource source, ItemStack stack) {
+	public DispenseResult execute(BlockSource source, ItemStack stack) {
 		ServerLevel level = source.level();
-		if (!level.isClientSide()) {
-			BlockPos blockpos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-			this.setSuccess(tryAddCandle(level, blockpos, stack.getItem()) || tryCreateSkullCandle(level, blockpos, stack.getItem()));
-			if (this.isSuccess()) {
-				stack.shrink(1);
-			}
+		BlockPos blockpos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+		boolean success = tryAddCandle(level, blockpos, stack.getItem()) || tryCreateSkullCandle(level, blockpos, stack.getItem());
+		if (success) {
+			stack.shrink(1);
 		}
 
-		return stack;
+		return success ? DispenseResult.success(stack) : DispenseResult.stoppingFailure();
+	}
+
+	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return MAP_CODEC;
 	}
 
 	private static boolean tryAddCandle(ServerLevel level, BlockPos pos, Item candle) {

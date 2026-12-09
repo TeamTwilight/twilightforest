@@ -2,6 +2,7 @@ package twilightforest.events;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Mob;
@@ -24,6 +25,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
@@ -43,7 +45,6 @@ import twilightforest.block.entity.JarBlockEntity;
 import twilightforest.block.entity.TFChestBlockEntity;
 import twilightforest.command.TFCommand;
 import twilightforest.config.ConfigSetup;
-import twilightforest.dispenser.TFDispenserBehaviors;
 import twilightforest.entity.MagicPaintingVariant;
 import twilightforest.entity.RovingCube;
 import twilightforest.entity.boss.*;
@@ -92,6 +93,7 @@ public class RegistrationEvents {
 		bus.addListener(this::registerGenericItemHandlers);
 		bus.addListener(this::addEntityAttributes);
 		bus.addListener(this::registerSpawnPlacements);
+		bus.addListener(this::addCandleDispenseBehavior);
 		bus.addListener(TFCreativeTabs::addToTabs);
 
 		bus.addListener(ConfigSetup::loadConfigs);
@@ -233,7 +235,6 @@ public class RegistrationEvents {
 
 	public void init(FMLCommonSetupEvent evt) {
 		evt.enqueueWork(() -> {
-			TFDispenserBehaviors.init();
 			TFStats.init();
 
 //			CauldronInteraction.WATER.map().put(TFItems.ARCTIC_HELMET.get(), CauldronInteraction.DYED_ITEM);
@@ -610,5 +611,25 @@ public class RegistrationEvents {
 
 		//event.put(TFEntities.BOGGARD.get(), Boggard.registerAttributes().create());
 		event.put(TFEntities.RISING_ZOMBIE.get(), Zombie.createAttributes().build());
+	}
+
+	private void addCandleDispenseBehavior(ModifyDefaultComponentsEvent event) {
+		event.modify(Items.CANDLE, (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.black(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.gray(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.lightGray(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.white(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.red(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.orange(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.yellow(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.green(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.lime(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.blue(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.cyan(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.lightBlue(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.purple(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.magenta(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.pink(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
+		event.modify(Items.DYED_CANDLE.brown(), (builder, provider, _) -> builder.set(DataComponents.DISPENSE_BEHAVIOR, provider.lookupOrThrow(Registries.DISPENSE_BEHAVIOR).getOrThrow(TFDispenseBehaviors.CANDLE)));
 	}
 }

@@ -89,6 +89,7 @@ public final class TwilightForestMod {
 		ChunkBlanketProcessors.CHUNK_BLANKETING_TYPES.register(bus);
 		TFStructurePlacementTypes.STRUCTURE_PLACEMENT_TYPES.register(bus);
 		TemplateMarkerHandlers.TEMPLATE_MARKER_HANDLER_TYPES.register(bus);
+		TFDispenseBehaviorTypes.DISPENSE_BEHAVIOR_TYPES.register(bus);
 
 		TFRemapper.addRegistryAliases();
 

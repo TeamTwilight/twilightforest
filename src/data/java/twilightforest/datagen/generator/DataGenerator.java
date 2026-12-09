@@ -65,7 +65,8 @@ public class DataGenerator {
 		.add(TFRegistries.Keys.TEMPLATE_MARKER_HANDLER_LIST, TemplateMarkerHandlerGenerator::bootstrap)
 		.add(Registries.TIMELINE, TFTimelineGenerator::bootstrap)
 		.add(Registries.WORLD_CLOCK, TFWorldClockGenerator::bootstrap)
-		.add(Registries.BLOCK_SOUND_SET, TFBlockSoundSetGenerator::bootstrap);
+		.add(Registries.BLOCK_SOUND_SET, TFBlockSoundSetGenerator::bootstrap)
+		.add(Registries.DISPENSE_BEHAVIOR, TFDispenseBehaviorGenerator::bootstrap);
 
 	private static final RegistrySetBuilder RELOADABLE_BUILDER = new RegistrySetBuilder()
 		.add(
