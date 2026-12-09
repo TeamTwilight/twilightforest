@@ -14,7 +14,7 @@ import twilightforest.client.model.block.patch.UnbakedPlantPatchBlockStateModel;
 
 public final class TFBlockStateModels {
 
-	public static final DeferredRegister<MapCodec<? extends CustomUnbakedBlockStateModel>> BLOCK_STATE_MODEL_TYPES = DeferredRegister.create(NeoForgeClientRegistries.BLOCK_STATE_MODEL_TYPE, TwilightForestMod.ID);
+	public static final DeferredRegister<MapCodec<? extends CustomUnbakedBlockStateModel>> BLOCK_STATE_MODEL_TYPES = DeferredRegister.create(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE, TwilightForestMod.ID);
 
 	public static final DeferredHolder<MapCodec<? extends CustomUnbakedBlockStateModel>, MapCodec<UnbakedConnectedTextureModel>> CONNECTED_TEXTURE = BLOCK_STATE_MODEL_TYPES.register("connected_texture_block", () -> UnbakedConnectedTextureModel.MAP_CODEC);
 	public static final DeferredHolder<MapCodec<? extends CustomUnbakedBlockStateModel>, MapCodec<UnbakedForceFieldBlockStateModel>> FORCE_FIELD = BLOCK_STATE_MODEL_TYPES.register("force_field", () -> UnbakedForceFieldBlockStateModel.MAP_CODEC);

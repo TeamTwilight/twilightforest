@@ -12,9 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import org.jspecify.annotations.Nullable;
-import twilightforest.TwilightForestMod;
 import twilightforest.block.ClimbableHollowLogBlock;
-import twilightforest.client.properties.PotionFlaskTintSource;
 import twilightforest.enums.HollowLogVariants;
 import twilightforest.init.TFBlocks;
 import twilightforest.util.ColorUtil;
@@ -286,9 +284,5 @@ public class ColorHandler {
 
 	private static int auroraTint(@Nullable BlockAndTintGetter getter, @Nullable BlockPos pos) {
 		return 0xFF000000 | ColorUtil.hsvToRGB(getter == null ? 0.45F : SimplexNoiseHelper.rippleFractalNoise(2, 128.0f, pos != null ? pos.above(128) : new BlockPos(0, 0, 0), 0.37f, 0.67f, 1.5f), 1.0f, 1.0f);
-	}
-
-	protected static void registerItemColors(RegisterColorHandlersEvent.ItemTintSources event) {
-		event.register(TwilightForestMod.prefix("potion_flask"), PotionFlaskTintSource.TYPE);
 	}
 }

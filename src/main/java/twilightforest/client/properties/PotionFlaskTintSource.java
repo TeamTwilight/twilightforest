@@ -13,7 +13,7 @@ import twilightforest.components.item.PotionFlaskComponent;
 import twilightforest.init.TFDataComponents;
 
 public record PotionFlaskTintSource(int defaultColor) implements ItemTintSource {
-	public static final MapCodec<PotionFlaskTintSource> TYPE = RecordCodecBuilder.mapCodec(instance -> instance.group(
+	public static final MapCodec<PotionFlaskTintSource> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			ExtraCodecs.RGB_COLOR_CODEC.fieldOf("default").forGetter(PotionFlaskTintSource::defaultColor))
 		.apply(instance, PotionFlaskTintSource::new));
 
@@ -29,6 +29,6 @@ public record PotionFlaskTintSource(int defaultColor) implements ItemTintSource 
 
 	@Override
 	public MapCodec<PotionFlaskTintSource> type() {
-		return TYPE;
+		return MAP_CODEC;
 	}
 }

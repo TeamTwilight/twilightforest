@@ -16,7 +16,7 @@ import java.util.List;
 
 public class TFDataSerializers {
 
-	public static final DeferredRegister<EntityDataSerializer<?>> DATA_SERIALIZERS = DeferredRegister.create(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, TwilightForestMod.ID);
+	public static final DeferredRegister<EntityDataSerializer<?>> DATA_SERIALIZERS = DeferredRegister.create(NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, TwilightForestMod.ID);
 
 	public static final DeferredHolder<EntityDataSerializer<?>, EntityDataSerializer<List<String>>> STRING_LIST = DATA_SERIALIZERS.register("string_list", () -> EntityDataSerializer.forValueType(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())));
 	public static final DeferredHolder<EntityDataSerializer<?>, EntityDataSerializer<Holder<DwarfRabbitVariant>>> DWARF_RABBIT_VARIANT = DATA_SERIALIZERS.register("dwarf_rabbit_variant", () -> EntityDataSerializer.forValueType(ByteBufCodecs.holderRegistry(TFRegistries.Keys.DWARF_RABBIT_VARIANT)));
