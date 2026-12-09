@@ -631,7 +631,7 @@ public final class LichTowerWingRoom extends TwilightJigsawPiece implements Piec
 			this.configureBaseSpawner(pos, random, parameters, spawner.getSpawner());
 
 			if (parameters.length == 3 && StringUtils.isNumeric(parameters[2])) {
-				spawner.getSpawner().spawnRange = Mth.clamp(Integer.parseInt(parameters[2]), 1, 16);
+				spawner.getSpawner().spawnRange = Math.clamp(Integer.parseInt(parameters[2]), 1, 16);
 			}
 		}
 	}
@@ -648,11 +648,11 @@ public final class LichTowerWingRoom extends TwilightJigsawPiece implements Piec
 		this.configureBaseSpawner(pos, random, parameters, spawner.getSpawner());
 
 		if (parameters.length >= 3 && StringUtils.isNumeric(parameters[2])) {
-			spawner.getSpawner().spawnRange = Mth.clamp(Integer.parseInt(parameters[2]), 1, 16);
+			spawner.getSpawner().spawnRange = Math.clamp(Integer.parseInt(parameters[2]), 1, 16);
 		}
 
 		if (parameters.length >= 4 && StringUtils.isNumeric(parameters[3])) {
-			spawner.getSpawner().entityScanRange = Mth.clamp(Integer.parseInt(parameters[3]), 1, 32);
+			spawner.getSpawner().entityScanRange = Math.clamp(Integer.parseInt(parameters[3]), 1, 32);
 		} else {
 			spawner.getSpawner().entityScanRange = spawner.getSpawner().spawnRange;
 		}

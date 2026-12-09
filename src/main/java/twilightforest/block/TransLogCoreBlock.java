@@ -6,7 +6,6 @@ import net.minecraft.core.QuartPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -60,7 +59,7 @@ public class TransLogCoreBlock extends SpecialMagicLogBlock {
 			LevelChunk chunkAt = level.getChunk(dPos.getX() >> 4, dPos.getZ() >> 4);
 			for (LevelChunkSection section : chunkAt.getSections()) {
 				for (int sy = 0; sy < 16; sy += 4) {
-					int y = Mth.clamp(QuartPos.fromBlock(chunkAt.getMinSectionY() + sy), minY, maxY);
+					int y = Math.clamp(QuartPos.fromBlock(chunkAt.getMinSectionY() + sy), minY, maxY);
 					if (section.getBiomes().get(x & 3, y & 3, z & 3).is(target))
 						continue;
 					if (section.getBiomes() instanceof PalettedContainer<Holder<Biome>> container)

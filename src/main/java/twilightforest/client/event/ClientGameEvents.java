@@ -193,7 +193,7 @@ public class ClientGameEvents {
 					aurora++;
 				else
 					aurora--;
-				aurora = Mth.clamp(aurora, 0, 60);
+				aurora = Math.clamp(aurora, 0, 60);
 			} else {
 				aurora = 0;
 			}

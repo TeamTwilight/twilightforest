@@ -24,7 +24,7 @@ public class FogHandler {
 			} else {
 				spookyPercent -= 0.005F;
 			}
-			spookyPercent = Mth.clamp(spookyPercent, 0F, 1F);
+			spookyPercent = Math.clamp(spookyPercent, 0F, 1F);
 
 			event.setRed(Mth.clampedLerp(spookyPercent, colors[0], red));
 			event.setGreen(Mth.clampedLerp(spookyPercent, colors[1], green));

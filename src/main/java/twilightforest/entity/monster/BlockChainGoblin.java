@@ -6,7 +6,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -203,9 +202,9 @@ public class BlockChainGoblin extends Monster {
 
 	private void chainMove() {
 		if (this.isThrowing()) {
-			this.chainMoveLength = Mth.clamp(this.chainMoveLength + 0.5F, 0.0F, 6.0F);
+			this.chainMoveLength = Math.clamp(this.chainMoveLength + 0.5F, 0.0F, 6.0F);
 		} else {
-			this.chainMoveLength = Mth.clamp(this.chainMoveLength - 1.5F, 0.0F, 6.0F);
+			this.chainMoveLength = Math.clamp(this.chainMoveLength - 1.5F, 0.0F, 6.0F);
 		}
 	}
 

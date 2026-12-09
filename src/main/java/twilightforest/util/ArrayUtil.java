@@ -1,6 +1,5 @@
 package twilightforest.util;
 
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import org.jspecify.annotations.Nullable;
@@ -13,7 +12,7 @@ public final class ArrayUtil {
 	}
 
 	public static <T> T clamped(T[] array, int index) {
-		return array[Mth.clamp(index, 0, array.length - 1)];
+		return array[Math.clamp(index, 0, array.length - 1)];
 	}
 
 	// TODO: handle negatives

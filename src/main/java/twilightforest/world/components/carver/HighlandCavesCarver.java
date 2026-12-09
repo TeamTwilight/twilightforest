@@ -5,7 +5,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.codec.RegistryCodecs;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.FloatProvider;
 import net.minecraft.util.valueproviders.FloatProviders;
@@ -50,7 +49,7 @@ public record HighlandCavesCarver(
 	@Override
 	public boolean skipSource(ChunkPos sourceChunkPos) {
 		// If highlands, enforces a binary grid (diagonal range of 4 chunks) of possible placements around the structure center, with center being one of the zero tiles
-		return (Mth.clamp(LegacyLandmarkPlacements.manhattanDistanceFromLandmarkCenter(sourceChunkPos.x(), sourceChunkPos.z()), 0, 0b11) & 0b1) == 1;
+		return (Math.clamp(LegacyLandmarkPlacements.manhattanDistanceFromLandmarkCenter(sourceChunkPos.x(), sourceChunkPos.z()), 0, 0b11) & 0b1) == 1;
 	}
 
 	@Override

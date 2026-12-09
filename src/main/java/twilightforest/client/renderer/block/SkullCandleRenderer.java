@@ -17,7 +17,6 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.block.CandleBlock;
@@ -100,7 +99,7 @@ public class SkullCandleRenderer implements BlockEntityRenderer<SkullCandleBlock
 		resolver.update(state,
 			AbstractSkullCandleBlock.candleColorToCandle(AbstractSkullCandleBlock.CandleColors.colorFromInt(color))
 				.defaultBlockState()
-				.setValue(CandleBlock.CANDLES, Mth.clamp(count, 1, 4))
+				.setValue(CandleBlock.CANDLES, Math.clamp(count, 1, 4))
 				.setValue(CandleBlock.LIT, lit),
 			BLOCK_DISPLAY_CONTEXT);
 	}

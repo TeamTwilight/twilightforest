@@ -2,7 +2,6 @@ package twilightforest.client.renderer.block;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.LidBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,6 +28,6 @@ public class KeepsakeCasketRenderer<T extends BlockEntity & LidBlockEntity> exte
 	}
 
 	public static Identifier getTextureLocation(int damage) {
-		return CASKET_TEXTURES.get(Mth.clamp(damage, 0, CASKET_TEXTURES.size() - 1));
+		return CASKET_TEXTURES.get(Math.clamp(damage, 0, CASKET_TEXTURES.size() - 1));
 	}
 }

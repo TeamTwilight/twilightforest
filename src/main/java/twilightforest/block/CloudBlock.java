@@ -2,7 +2,6 @@ package twilightforest.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -55,9 +54,9 @@ public class CloudBlock extends Block {
 		double z = entity.getZ() + (level.getRandom().nextDouble() - 0.5D) * (double) entity.dimensions.width() * jumpMultiplier;
 
 		if (blockpos1.getX() != pos.getX())
-			x = Mth.clamp(x, pos.getX(), (double) pos.getX() + 1.0D);
+			x = Math.clamp(x, pos.getX(), (double) pos.getX() + 1.0D);
 		if (blockpos1.getZ() != pos.getZ())
-			z = Mth.clamp(z, pos.getZ(), (double) pos.getZ() + 1.0D);
+			z = Math.clamp(z, pos.getZ(), (double) pos.getZ() + 1.0D);
 
 		level.addParticle(TFParticleType.CLOUD_PUFF.get(), x, y, z, deltaMovement.x * -0.5D, 0.015D * jumpMultiplier, deltaMovement.z * -0.5D);
 	}
@@ -143,7 +142,7 @@ public class CloudBlock extends Block {
 	@Override
 	public boolean addLandingEffects(BlockState state1, ServerLevel level, BlockPos pos, BlockState state2, LivingEntity living, int numberOfParticles) { // ServerSide
 		ParticlePacket particlePacket = new ParticlePacket();
-		int maxI = Mth.clamp((int) living.fallDistance * 2, 8, 40);
+		int maxI = Math.clamp((long) living.fallDistance * 2, 8, 40);
 
 		double bbWidth = living.getBbWidth();
 

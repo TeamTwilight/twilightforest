@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -23,7 +22,7 @@ public record PotionFlaskDamage(boolean normalize) implements RangeSelectItemMod
 	@Override
 	public float get(ItemStack stack, @Nullable ClientLevel level, @Nullable ItemOwner owner, int seed) {
 		PotionFlaskComponent contents = stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY);
-		return this.normalize ? Mth.clamp((float) contents.breakage() / PotionFlaskItem.DOSES, 0.0F, 1.0F) : Mth.clamp(contents.breakage(), 0.0F, PotionFlaskItem.DOSES);
+		return this.normalize ? Math.clamp((float) contents.breakage() / PotionFlaskItem.DOSES, 0.0F, 1.0F) : Math.clamp(contents.breakage(), 0.0F, PotionFlaskItem.DOSES);
 	}
 
 	@Override

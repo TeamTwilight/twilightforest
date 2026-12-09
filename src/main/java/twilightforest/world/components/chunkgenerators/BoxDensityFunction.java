@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.Interval;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.Beardifier;
 import net.minecraft.world.level.levelgen.densityfunction.*;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -89,7 +88,7 @@ public record BoxDensityFunction(int minX, int minY, int minZ, int maxX, int max
 				default -> 0;
 			};
 
-			return (float) Mth.clamp(densityValue, function.minValue, function.maxValue);
+			return (float) Math.clamp(densityValue, function.minValue, function.maxValue);
 		}
 
 		@Override

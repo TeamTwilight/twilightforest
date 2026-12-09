@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.IntProvider;
@@ -66,7 +65,7 @@ public abstract class HollowTreePiece extends StructurePiece {
 		BlockState state = possibleBlocks.getState(world, random, worldPos);
 
 		if (state.hasProperty(LeavesBlock.DISTANCE)) {
-			int distance = leafHack ? 1 : Mth.clamp(origin.distManhattan(worldPos), 1, 7);
+			int distance = leafHack ? 1 : Math.clamp(origin.distManhattan(worldPos), 1, 7);
 			world.setBlock(worldPos, state.setValue(LeavesBlock.DISTANCE, distance), PLACE_FLAG);
 		} else {
 			world.setBlock(worldPos, state, PLACE_FLAG);

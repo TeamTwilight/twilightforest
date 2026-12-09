@@ -4,7 +4,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 public class GhastTrapParticle extends SingleQuadParticle {
@@ -46,7 +45,7 @@ public class GhastTrapParticle extends SingleQuadParticle {
 	@Override
 	public float getQuadSize(float partialTicks) {
 		float f6 = (this.age + partialTicks) / this.lifetime * 32.0F;
-		f6 = Mth.clamp(f6, 0.0F, 1.0F);
+		f6 = Math.clamp(f6, 0.0F, 1.0F);
 
 		return this.reddustParticleScale * f6;
 	}

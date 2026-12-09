@@ -6,7 +6,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -42,9 +41,9 @@ public record SpawnFallenLeafFromPacket(BlockPos pos, Vec3 motion) implements Cu
 			Random rand = new Random();
 			// I think this is the correct replacement for getColor(...), but there may be a better option I missed
 			int color = level.getClientLeafTintColor(message.pos());
-			int r = Mth.clamp(((color >> 16) & 0xFF) + rand.nextInt(0x22) - 0x11, 0x00, 0xFF);
-			int g = Mth.clamp(((color >> 8) & 0xFF) + rand.nextInt(0x22) - 0x11, 0x00, 0xFF);
-			int b = Mth.clamp((color & 0xFF) + rand.nextInt(0x22) - 0x11, 0x00, 0xFF);
+			int r = Math.clamp(((color >> 16) & 0xFF) + rand.nextInt(0x22) - 0x11, 0x00, 0xFF);
+			int g = Math.clamp(((color >> 8) & 0xFF) + rand.nextInt(0x22) - 0x11, 0x00, 0xFF);
+			int b = Math.clamp((color & 0xFF) + rand.nextInt(0x22) - 0x11, 0x00, 0xFF);
 			level.addParticle(ColorParticleOption.create(TFParticleType.FALLEN_LEAF.get(), r / 255F, g / 255F, b / 255F),
 				message.pos().getX() + level.getRandom().nextFloat(),
 				message.pos().getY(),

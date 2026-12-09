@@ -58,7 +58,7 @@ public class UnstableIceCoreRenderer extends MobRenderer<UnstableIceCore, Living
 	@Override
 	protected float getWhiteOverlayProgress(LivingEntityRenderState state) {
 		if (state.deathTime > 0.0F && (int) (state.deathTime / 2.0F) % 2 != 0) {
-			return Mth.clamp(state.deathTime * 0.2F, 0.0F, 1.0F);
+			return Math.clamp(state.deathTime * 0.2F, 0.0F, 1.0F);
 		} else {
 			return 0.0F;
 		}
