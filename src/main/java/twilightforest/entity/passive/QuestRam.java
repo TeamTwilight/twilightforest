@@ -237,7 +237,7 @@ public class QuestRam extends Animal implements EnforcedHomePoint {
 	}
 
 	@Override
-	protected boolean canBeABaby() {
+	public boolean canBeABaby() {
 		return false;
 	}
 

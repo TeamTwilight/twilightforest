@@ -177,7 +177,7 @@ public abstract class FlyingBird extends Bird {
 	}
 
 	@Override
-	protected boolean canBeABaby() {
+	public boolean canBeABaby() {
 		return false;
 	}
 

@@ -1,7 +1,7 @@
 package twilightforest.events;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.ClickEvent;
@@ -224,7 +224,7 @@ public class EntityEvents {
 			if (te instanceof SkullChestBlockEntity casket) {
 				ResolvableProfile checker = casket.owner;
 				if (checker != null && !casket.isEmpty()) {
-					if (!Commands.LEVEL_ADMINS.check(player.permissions()) || !player.getUUID().equals(checker.partialProfile().id())) {
+					if (!CommandPermissionLevels.LEVEL_ADMINS.check(player.permissions()) || !player.getUUID().equals(checker.partialProfile().id())) {
 						event.setCanceled(true);
 					}
 				}
@@ -345,7 +345,7 @@ public class EntityEvents {
 		Level level = event.getLevel();
 		if (level.getBlockEntity(event.getPos()) instanceof SkullBlockEntity skull)
 			profile = skull.getOwnerProfile();
-		level.playSound(null, event.getPos(), SoundEvents.CANDLE_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+		level.playSound(null, event.getPos(), SoundEvents.CANDLE.placeSound().orElseThrow(), SoundSource.BLOCKS, 1.0F, 1.0F);
 		level.setBlockAndUpdate(event.getPos(), newBlock.withPropertiesOf(level.getBlockState(event.getPos()))
 			.setValue(AbstractSkullCandleBlock.LIGHTING, LightableBlock.Lighting.NONE));
 		level.setBlockEntity(new SkullCandleBlockEntity(event.getPos(), newBlock.withPropertiesOf(level.getBlockState(event.getPos()))
@@ -398,7 +398,7 @@ public class EntityEvents {
 		for (StructureStart start : structureStarts) {
 			if (start.getStructure() instanceof ControlledSpawns landmark) {
 
-				if (!start.isValid())
+				if (start.isValid())
 					continue;
 
 				if (classification != MobCategory.MONSTER) {
