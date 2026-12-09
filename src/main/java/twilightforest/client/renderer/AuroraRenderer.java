@@ -44,7 +44,7 @@ public class AuroraRenderer {
 			GpuBufferSlice aurora = uniformStorage.get().writeData(new AuroraUniform(seed, x, y, z));
 
 			try (GpuBuffer vertexBuffer = device.createBuffer(() -> "Twilight Forest aurora vertices", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer())) {
-				renderPass.setPipeline(RenderSystem.getCompiledPipeline(TFRenderPipelines.AURORA));
+				renderPass.setPipeline(RenderSystem.getCompiledPipeline(TFRenderPipelines.AURORA, renderPass.activeSubpass()));
 				RenderSystem.bindDefaultUniforms(renderPass);
 				renderPass.setUniform("DynamicTransforms", transforms);
 				renderPass.setUniform(TFRenderPipelines.AURORA_UNIFORM, aurora);
