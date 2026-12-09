@@ -55,7 +55,7 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			TFEntities.TOWERWOOD_BORER.key()
 		));
 
-		this.tag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES).addAll(List.of(
+		this.tag(EntityTypeTags.IMMUNE_TO_FREEZING).addAll(List.of(
 			TFEntities.PENGUIN.key(),
 			TFEntities.STABLE_ICE_CORE.key(),
 			TFEntities.UNSTABLE_ICE_CORE.key(),

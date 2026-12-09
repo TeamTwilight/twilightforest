@@ -42,9 +42,9 @@ public class SoundGenerator extends TFSoundProvider {
 		this.generateNewSoundWithSubtitle(TFSounds.BLOCKCHAIN_GOBLIN_HURT, "mob/redcap/hurt", 4, "Block and Chain Goblin screams");
 
 		PigSoundVariant.PigSoundSet pigSounds = SoundEvents.PIG_SOUNDS.get(PigSoundVariants.SoundSet.CLASSIC).adultSounds();
-		this.generateExistingSoundWithSubtitle(TFSounds.BOAR_AMBIENT, pigSounds.ambientSound().value(), "Boar oinks");
-		this.generateExistingSoundWithSubtitle(TFSounds.BOAR_DEATH, pigSounds.deathSound().value(), "Boar dies");
-		this.generateExistingSoundWithSubtitle(TFSounds.BOAR_HURT, pigSounds.hurtSound().value(), "Boar hurts");
+		this.generateExistingSoundWithSubtitle(TFSounds.BOAR_AMBIENT, pigSounds.ambientSound().orElseThrow().value(), "Boar oinks");
+		this.generateExistingSoundWithSubtitle(TFSounds.BOAR_DEATH, pigSounds.deathSound().orElseThrow().value(), "Boar dies");
+		this.generateExistingSoundWithSubtitle(TFSounds.BOAR_HURT, pigSounds.hurtSound().orElseThrow().value(), "Boar hurts");
 		this.makeStepSound(TFSounds.BOAR_STEP, SoundEvents.PIG_STEP.value());
 
 		this.generateExistingSoundWithSubtitle(TFSounds.CARMINITE_BROODLING_AMBIENT, SoundEvents.SPIDER_AMBIENT, "Carminite Broodling hisses");
@@ -106,7 +106,7 @@ public class SoundGenerator extends TFSoundProvider {
 		this.generateNewSoundWithSubtitle(TFSounds.HELMET_CRAB_HURT, "mob/helmet_crab/hurt", 3, "Helmet Crab hurts");
 		this.makeNewGenericSound(TFSounds.HELMET_CRAB_STEP, "mob/helmet_crab/step", 6, "footsteps");
 
-		SoundEvent wolfDeath = SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().deathSound().value();
+		SoundEvent wolfDeath = SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().deathSound().orElseThrow().value();
 		this.generateNewSoundWithSubtitle(TFSounds.HOSTILE_WOLF_AMBIENT, "mob/mist_wolf/idle", 3, "Hostile Wolf growls");
 		this.generateExistingSoundWithSubtitle(TFSounds.HOSTILE_WOLF_DEATH, wolfDeath, "Hostile Wolf dies");
 		this.generateNewSoundWithSubtitle(TFSounds.HOSTILE_WOLF_HURT, "mob/mist_wolf/hurt", 2, "Hostile Wolf hurts");
@@ -169,18 +169,18 @@ public class SoundGenerator extends TFSoundProvider {
 		this.generateNewSoundWithSubtitle(TFSounds.MINION_SUMMON, "random/scepter/zombie", 1, "Lich summons new minion");
 
 		CowSoundVariant cowSounds = SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC);
-		this.generateExistingSoundWithSubtitle(TFSounds.MINOSHROOM_AMBIENT, cowSounds.ambientSound().value(), "Minoshroom moos");
+		this.generateExistingSoundWithSubtitle(TFSounds.MINOSHROOM_AMBIENT, cowSounds.ambientSound().orElseThrow().value(), "Minoshroom moos");
 		this.generateExistingSoundWithSubtitle(TFSounds.MINOSHROOM_ATTACK, SoundEvents.IRON_GOLEM_ATTACK, "Minoshroom attacks");
-		this.generateExistingSoundWithSubtitle(TFSounds.MINOSHROOM_DEATH, cowSounds.deathSound().value(), "Minoshroom dies");
-		this.generateExistingSoundWithSubtitle(TFSounds.MINOSHROOM_HURT, cowSounds.hurtSound().value(), "Minoshroom hurts");
+		this.generateExistingSoundWithSubtitle(TFSounds.MINOSHROOM_DEATH, cowSounds.deathSound().orElseThrow().value(), "Minoshroom dies");
+		this.generateExistingSoundWithSubtitle(TFSounds.MINOSHROOM_HURT, cowSounds.hurtSound().orElseThrow().value(), "Minoshroom hurts");
 		this.generateExistingSoundWithSubtitle(TFSounds.MINOSHROOM_SLAM, SoundEvents.LIGHTNING_BOLT_IMPACT, "Minoshroom slams ground");
-		this.makeStepSound(TFSounds.MINOSHROOM_STEP, cowSounds.stepSound().value());
+		this.makeStepSound(TFSounds.MINOSHROOM_STEP, cowSounds.stepSound().orElseThrow().value());
 
-		this.generateExistingSoundWithSubtitle(TFSounds.MINOTAUR_AMBIENT, cowSounds.ambientSound().value(), "Minotaur moos");
+		this.generateExistingSoundWithSubtitle(TFSounds.MINOTAUR_AMBIENT, cowSounds.ambientSound().orElseThrow().value(), "Minotaur moos");
 		this.generateExistingSoundWithSubtitle(TFSounds.MINOTAUR_ATTACK, SoundEvents.IRON_GOLEM_ATTACK, "Minotaur attacks");
-		this.generateExistingSoundWithSubtitle(TFSounds.MINOTAUR_DEATH, cowSounds.deathSound().value(), "Minotaur dies");
-		this.generateExistingSoundWithSubtitle(TFSounds.MINOTAUR_HURT, cowSounds.hurtSound().value(), "Minotaur hurts");
-		this.makeStepSound(TFSounds.MINOTAUR_STEP, cowSounds.stepSound().value());
+		this.generateExistingSoundWithSubtitle(TFSounds.MINOTAUR_DEATH, cowSounds.deathSound().orElseThrow().value(), "Minotaur dies");
+		this.generateExistingSoundWithSubtitle(TFSounds.MINOTAUR_HURT, cowSounds.hurtSound().orElseThrow().value(), "Minotaur hurts");
+		this.makeStepSound(TFSounds.MINOTAUR_STEP, cowSounds.stepSound().orElseThrow().value());
 
 		this.generateNewSoundWithSubtitle(TFSounds.MIST_WOLF_AMBIENT, "mob/mist_wolf/idle", 3, "Mist Wolf growls");
 		this.generateExistingSoundWithSubtitle(TFSounds.MIST_WOLF_DEATH, wolfDeath, "Mist Wolf dies");
@@ -251,7 +251,7 @@ public class SoundGenerator extends TFSoundProvider {
 		this.generateExistingSoundWithSubtitle(TFSounds.SWARM_SPIDER_HURT, SoundEvents.SPIDER_HURT, "Swarm Spider hurts");
 		this.makeStepSound(TFSounds.SWARM_SPIDER_STEP, SoundEvents.SPIDER_STEP);
 
-		this.generateExistingSoundWithSubtitle(TFSounds.TEAR_BREAK, SoundEvents.GLASS_BREAK, "Tear shatters");
+		this.generateExistingSoundWithSubtitle(TFSounds.TEAR_BREAK, SoundEvents.GLASS.breakSound().orElseThrow().value(), "Tear shatters");
 
 		this.generateNewSoundWithSubtitle(TFSounds.TINY_BIRD_CHIRP, "mob/tiny_bird/chirp", 3, "Tiny Bird chirps");
 		this.generateNewSoundWithSubtitle(TFSounds.TINY_BIRD_HURT, "mob/tiny_bird/hurt", 2, "Tiny Bird squeaks in pain");
@@ -357,13 +357,13 @@ public class SoundGenerator extends TFSoundProvider {
 		this.generateExistingSoundWithSubtitle(TFSounds.BLOCK_AND_CHAIN_COLLIDE, SoundEvents.ANVIL_LAND, "Block and Chain hits block");
 		this.generateExistingSoundWithSubtitle(TFSounds.BLOCK_AND_CHAIN_FIRED, SoundEvents.ARROW_SHOOT, "Block and Chain thrown");
 		this.generateExistingSoundWithSubtitle(TFSounds.BLOCK_AND_CHAIN_HIT, SoundEvents.IRON_GOLEM_ATTACK, "Block and Chain hits entity");
-		this.generateExistingSoundWithSubtitle(TFSounds.BRITTLE_FLASK_BREAK, SoundEvents.GLASS_BREAK, "Brittle Flask shatters");
-		this.generateExistingSoundWithSubtitle(TFSounds.BRITTLE_FLASK_CRACK, SoundEvents.GLASS_BREAK, "Brittle Flask cracks");
+		this.generateExistingSoundWithSubtitle(TFSounds.BRITTLE_FLASK_BREAK, SoundEvents.GLASS.breakSound().orElseThrow().value(), "Brittle Flask shatters");
+		this.generateExistingSoundWithSubtitle(TFSounds.BRITTLE_FLASK_CRACK, SoundEvents.GLASS.breakSound().orElseThrow().value(), "Brittle Flask cracks");
 		this.generateExistingSoundWithSubtitle(TFSounds.CHARM_KEEP, SoundEvents.ZOMBIE_VILLAGER_CONVERTED, "Charm of Keeping returns items");
 		this.generateExistingSoundWithSubtitle(TFSounds.CHARM_LIFE, SoundEvents.TOTEM_USE, "Charm of Keeping regenerates");
 		this.generateNewSoundMC(TFSounds.FAN_WHOOSH, "random/breath", 1, "Peacock Feather Fan blows");
 		this.generateExistingSoundWithSubtitle(TFSounds.FLASK_FILL, SoundEvents.BREWING_STAND_BREW, "Potion Flask fills");
-		this.generateExistingSoundWithSubtitle(TFSounds.GLASS_SWORD_BREAK, SoundEvents.GLASS_BREAK, "Glass Sword shatters");
+		this.generateExistingSoundWithSubtitle(TFSounds.GLASS_SWORD_BREAK, SoundEvents.GLASS.breakSound().orElseThrow().value(), "Glass Sword shatters");
 		this.generateExistingSoundWithSubtitle(TFSounds.GOGGLES_ZOOM_IN, SoundEvents.SPYGLASS_USE, "Traveller's Goggles zoom in");
 		this.generateExistingSoundWithSubtitle(TFSounds.GOGGLES_ZOOM_OUT, SoundEvents.SPYGLASS_STOP_USING, "Traveller's Goggles zoom out");
 		this.generateExistingSoundWithSubtitle(TFSounds.ICE_BOMB_FIRED, SoundEvents.ARROW_SHOOT, "Ice Bomb thrown");
