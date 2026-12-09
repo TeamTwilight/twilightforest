@@ -29,7 +29,7 @@ public class UpdateMarkingProcessor implements StructureProcessor {
 	}
 
 	@Override
-	public StructureTemplate.@Nullable StructureBlockInfo process(LevelReader level, BlockPos offset, BlockPos piecePos, StructureTemplate.StructureBlockInfo originalInfo, StructureTemplate.StructureBlockInfo modifiedInfo, StructurePlaceSettings placeSettings, @Nullable StructureTemplate template) {
+	public StructureTemplate.@Nullable StructureBlockInfo processBlock(LevelReader level, BlockPos offset, BlockPos piecePos, StructureTemplate.StructureBlockInfo originalInfo, StructureTemplate.StructureBlockInfo modifiedInfo, StructurePlaceSettings placeSettings, @Nullable StructureTemplate template) {
 		if (this.blocksToMarkUpdate.contains(modifiedInfo.state().getBlock())) {
 			if (level.getChunk(modifiedInfo.pos()) instanceof ProtoChunk protoChunk) {
 				protoChunk.markPosForPostProcessing(modifiedInfo.pos());

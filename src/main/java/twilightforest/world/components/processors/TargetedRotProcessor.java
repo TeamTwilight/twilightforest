@@ -35,10 +35,10 @@ public final class TargetedRotProcessor implements StructureProcessor {
 	}
 
 	@Override
-	public StructureTemplate.@Nullable StructureBlockInfo process(LevelReader level, BlockPos origin, BlockPos centerBottom, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo modifiedBlockInfo, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
+	public StructureTemplate.@Nullable StructureBlockInfo processBlock(LevelReader level, BlockPos origin, BlockPos centerBottom, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo modifiedBlockInfo, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
 		if (!this.blocksToRot.contains(modifiedBlockInfo.state()))
 			return modifiedBlockInfo;
-		return rotProcessor.process(level, origin, centerBottom, originalBlockInfo, modifiedBlockInfo, settings, template);
+		return rotProcessor.processBlock(level, origin, centerBottom, originalBlockInfo, modifiedBlockInfo, settings, template);
 	}
 
 	@Override
