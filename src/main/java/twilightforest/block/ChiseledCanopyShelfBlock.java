@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.block.Block;
@@ -98,7 +99,7 @@ public class ChiseledCanopyShelfBlock extends ChiseledBookShelfBlock {
 	}
 
 	private boolean changesSpawnType(ChiseledCanopyShelfBlockEntity shelf, ItemStack stack) {
-		EntityType<?> eggType = SpawnEggItem.getType(stack);
+		EntityType<?> eggType = TypedEntityData.getType(stack);
 		if (eggType == null) {
 			return false;
 		}
