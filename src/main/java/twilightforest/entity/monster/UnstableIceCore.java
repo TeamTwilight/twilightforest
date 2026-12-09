@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -140,7 +141,7 @@ public class UnstableIceCore extends BaseIceMob {
 		int bestDifference = 1024;
 
 		for (DyeColor color : DyeColor.values()) {
-			int iColor = color.getTextureDiffuseColor();
+			int iColor = CommonColors.TEXTURE_TINT_COLORS.pick(color);
 
 			int iRed = ARGB.red(iColor);
 			int iGreen = ARGB.green(iColor);

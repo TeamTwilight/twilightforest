@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -211,7 +212,7 @@ public class QuestRam extends Animal implements EnforcedHomePoint {
 	}
 
 	private void animateAddColor(DyeColor color, int iterations) {
-		int colorVal = color.getTextureDiffuseColor();
+		int colorVal = CommonColors.TEXTURE_TINT_COLORS.pick(color);
 
 		if (!this.level().isClientSide()) {
 			for (ServerPlayer serverplayer : ((ServerLevel) this.level()).players()) {

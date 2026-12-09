@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
@@ -169,7 +170,7 @@ public class QuestRamModel extends EntityModel<QuestingRamRenderState> implement
 		super.renderToBuffer(stack, builder, light, overlay, color);
 
 		for (int i = 0; i < 16; i++) {
-			final int dyeRgb = DyeColor.byId(i).getTextureDiffuseColor();
+			final int dyeRgb = CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.byId(i));
 			segments[i].render(stack, builder, light, overlay, dyeRgb);
 		}
 	}
