@@ -3,7 +3,6 @@ package twilightforest.loot;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -49,7 +48,7 @@ public class MultiplayerBasedAdditionLootFunction extends LootItemConditionalFun
 				if (qualifiedPlayers > 1) {
 					int participatingPlayers = qualifiedPlayers - 1;
 					int extraItems = this.value.getInt(context) * participatingPlayers;
-					stack.setCount(Mth.clamp(stack.getCount() + extraItems, 0, stack.getMaxStackSize()));
+					stack.setCount(Math.clamp(stack.getCount() + extraItems, 0, stack.getMaxStackSize()));
 					TwilightForestMod.LOGGER.debug("{} extra players participated in a fight against {}, dropping {} extra {} for a total of {}.", participatingPlayers, entity.getType().getDescription().getString(), extraItems, stack.getItemName().getString(), stack.getCount());
 				}
 			}

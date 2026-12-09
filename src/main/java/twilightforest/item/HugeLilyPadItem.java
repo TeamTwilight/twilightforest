@@ -76,7 +76,7 @@ public class HugeLilyPadItem extends PlaceOnWaterBlockItem {
 					itemstack.consume(1, player);
 
 					player.awardStat(Stats.ITEM_USED.get(this));
-					level.playSound(player, blockpos, SoundEvents.LILY_PAD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+					level.playSound(player, blockpos, SoundEvents.LILY_PAD.placeSound().orElseThrow(), SoundSource.BLOCKS, 1.0F, 1.0F);
 					return InteractionResult.SUCCESS;
 				}
 			}

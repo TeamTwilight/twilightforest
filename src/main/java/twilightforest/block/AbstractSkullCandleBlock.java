@@ -123,7 +123,7 @@ public abstract class AbstractSkullCandleBlock extends BaseEntityBlock implement
 					sc.setCandleInfo(new SkullCandles(sc.getCandleInfo().color(), candles + 1));
 					sc.setChanged();
 
-					level.playSound(null, pos, SoundEvents.CANDLE_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+					level.playSound(null, pos, SoundEvents.CANDLE.placeSound().orElseThrow(), SoundSource.BLOCKS, 1.0F, 1.0F);
 					stack.consume(1, player);
 					level.getLightEngine().checkBlock(pos);
 					return InteractionResult.SUCCESS;
@@ -158,7 +158,7 @@ public abstract class AbstractSkullCandleBlock extends BaseEntityBlock implement
 						sc1.setComponents(components);
 				}
 			}
-			level.playSound(null, pos, SoundEvents.CANDLE_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+			level.playSound(null, pos, SoundEvents.CANDLE.breakSound().orElseThrow(), SoundSource.BLOCKS, 1.0F, 1.0F);
 			level.getLightEngine().checkBlock(pos);
 			ItemStack candle = new ItemStack(candleColorToCandle(CandleColors.colorFromInt(sc.getCandleInfo().color())));
 			if (player.hasInfiniteMaterials()) {

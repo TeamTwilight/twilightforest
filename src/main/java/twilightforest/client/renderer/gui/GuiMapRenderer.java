@@ -18,7 +18,7 @@ public class GuiMapRenderer extends PictureInPictureRenderer<GuiMapRenderState> 
 	protected void renderToTexture(GuiMapRenderState guiMapRenderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
 		Minecraft minecraft = Minecraft.getInstance();
 		poseStack.translate(-MapRenderer.WIDTH / 2.0F, -MapRenderer.HEIGHT / 2.0F, 0.0F);
-		minecraft.getMapRenderer().render(guiMapRenderState.mapRenderState(), poseStack, submitNodeCollector, false, LightCoordsUtil.FULL_BRIGHT);
+		minecraft.getMapRenderer().submit(guiMapRenderState.mapRenderState(), poseStack, submitNodeCollector, false, LightCoordsUtil.FULL_BRIGHT);
 	}
 
 	@Override

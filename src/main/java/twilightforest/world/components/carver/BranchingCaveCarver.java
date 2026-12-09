@@ -11,7 +11,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.CarverOutput;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import org.apache.commons.lang3.mutable.MutableBoolean;
@@ -42,11 +42,11 @@ public interface BranchingCaveCarver extends BlockAwareCarver {
 	}
 
 	@Override
-	default boolean carve(WorldGenerationContext context, RandomSource random, ChunkPos chunkPos, ChunkPos sourceChunkPos, CarverOutput output) {
+	default boolean carve(VerticalAnchor.Context context, RandomSource random, ChunkPos chunkPos, ChunkPos sourceChunkPos, CarverOutput output) {
 		if (skipSource(sourceChunkPos))
 			return false;
 
-		BlockCarver blockCarver = output instanceof BlockCarver direct ? direct : new BlockCarver.Marking(output, context.getMinGenY() + 6);
+		BlockCarver blockCarver = output instanceof BlockCarver direct ? direct : new BlockCarver.Marking(output, context.minY() + 6);
 
 		int i = SectionPos.sectionToBlockCoord(getRange() * 2 - 1);
 
@@ -96,7 +96,7 @@ public interface BranchingCaveCarver extends BlockAwareCarver {
 		carveEllipsoid(chunkPos, output, blockCarver, posX, posY, posZ, d0, d1, checker);
 	}
 
-	private void createTunnel(WorldGenerationContext context, ChunkPos chunkPos, CarverOutput output, BlockCarver blockCarver, long seed, double posX, double posY, double posZ, double horizMult, double vertMult, float thickness, float yaw, float pitch, int branchIndex, int branchCount, double horizToVertRatio, CarveSkipChecker checker) {
+	private void createTunnel(VerticalAnchor.Context context, ChunkPos chunkPos, CarverOutput output, BlockCarver blockCarver, long seed, double posX, double posY, double posZ, double horizMult, double vertMult, float thickness, float yaw, float pitch, int branchIndex, int branchCount, double horizToVertRatio, CarveSkipChecker checker) {
 		RandomSource random = RandomSource.create(seed);
 		int i = random.nextInt(branchCount / 2) + branchCount / 4;
 		boolean flag = random.nextInt(6) == 0;
@@ -111,7 +111,7 @@ public interface BranchingCaveCarver extends BlockAwareCarver {
 
 			float yShift = Mth.sin(pitch);
 			// If posY nears bedrock, "slow" its descent if marching downwards
-			posY += yShift > 0 || posY + yShift > context.getMinGenY() + 10 ? yShift : yShift * 0.25f;
+			posY += yShift > 0 || posY + yShift > context.minY() + 10 ? yShift : yShift * 0.25f;
 
 			posZ += Mth.sin(yaw) * f2;
 			pitch = pitch * (flag ? 0.92F : 0.7F);
@@ -133,7 +133,7 @@ public interface BranchingCaveCarver extends BlockAwareCarver {
 				}
 
 				// Additional size-boosting to make wider & taller spherical rooms
-				boolean shouldEnlargeSphere = posY > context.getMinGenY() + 12 && random.nextInt(48) == 0;
+				boolean shouldEnlargeSphere = posY > context.minY() + 12 && random.nextInt(48) == 0;
 				float sizeMultiplier = shouldEnlargeSphere
 					? random.nextFloat() * random.nextFloat() * 2f + 1
 					: 1;

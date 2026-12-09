@@ -24,7 +24,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -144,8 +144,8 @@ public class MoonwormQueenItem extends Item {
 					}
 				}
 
-				SoundType soundType = placedState.getSoundType(level, pos, player);
-				level.playSound(player, pos, this.getPlaceSound(placedState, level, pos, player), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+				BlockSoundSet soundType = placedState.getSounds(level, pos, player);
+				level.playSound(player, pos, this.getPlaceSound(placedState, level, pos, player), SoundSource.BLOCKS, (soundType.volume() + 1.0F) / 2.0F, soundType.pitch() * 0.8F);
 				level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, placedState));
 				if (level instanceof ServerLevel serverLevel)
 					TFItemStackUtils.hurtButDontBreak(itemStack, 1, serverLevel, player);
@@ -155,7 +155,7 @@ public class MoonwormQueenItem extends Item {
 	}
 
 	private SoundEvent getPlaceSound(BlockState state, Level world, BlockPos pos, Player entity) {
-		return state.getSoundType(world, pos, entity).getPlaceSound();
+		return state.getSounds(world, pos, entity).placeSound().orElseThrow().value();
 	}
 
 	private @Nullable BlockState getPlacementState(BlockPlaceContext context) {
