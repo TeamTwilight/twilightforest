@@ -14,7 +14,7 @@ import twilightforest.item.PotionFlaskItem;
 
 public record PotionFlaskDosage(boolean normalize) implements RangeSelectItemModelProperty {
 
-	public static final MapCodec<PotionFlaskDosage> TYPE = RecordCodecBuilder.mapCodec(instance -> instance.group(
+	public static final MapCodec<PotionFlaskDosage> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.BOOL.optionalFieldOf("normalize", true).forGetter(PotionFlaskDosage::normalize))
 		.apply(instance, PotionFlaskDosage::new)
 	);
@@ -27,6 +27,6 @@ public record PotionFlaskDosage(boolean normalize) implements RangeSelectItemMod
 
 	@Override
 	public MapCodec<PotionFlaskDosage> type() {
-		return TYPE;
+		return MAP_CODEC;
 	}
 }

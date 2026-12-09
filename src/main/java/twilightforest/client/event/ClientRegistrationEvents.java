@@ -66,15 +66,7 @@ import twilightforest.client.model.TFModelLayers;
 import twilightforest.client.model.armor.*;
 import twilightforest.client.model.block.BrazierModel;
 import twilightforest.client.model.block.ReactorDebrisModel;
-import twilightforest.client.model.block.aurorablock.UnbakedNoiseVaryingBlockStateModel;
-import twilightforest.client.model.block.connected.UnbakedConnectedTextureModel;
-import twilightforest.client.model.block.forcefield.UnbakedForceFieldBlockStateModel;
-import twilightforest.client.model.block.giantblock.UnbakedGiantBlockStateModel;
-import twilightforest.client.model.block.patch.UnbakedPlantPatchBlockStateModel;
 import twilightforest.client.model.entity.*;
-import twilightforest.client.model.item.AnimatedItemModel;
-import twilightforest.client.model.item.TravellersGearItemModel;
-import twilightforest.client.model.item.TrollsteinnItemModel;
 import twilightforest.client.particle.*;
 import twilightforest.client.properties.*;
 import twilightforest.client.renderer.TFRenderPipelines;
@@ -117,17 +109,9 @@ public class ClientRegistrationEvents {
 		bus.addListener(this::registerAtlases);
 		bus.addListener(this::registerEntityRenderers);
 		bus.addListener(this::registerLayerDefinitions);
-		bus.addListener(this::registerBlockStateModels);
-		bus.addListener(this::registerScreens);
-		bus.addListener(this::registerSpecialModelRenders);
 		bus.addListener(this::registerClientExtensions);
 		bus.addListener(this::registerMapDecorators);
 		bus.addListener(this::registerParticleFactories);
-		bus.addListener(this::registerConditionalProperties);
-		bus.addListener(this::registerRangeProperties);
-		bus.addListener(this::registerSelectProperties);
-		bus.addListener(this::registerItemModels);
-		bus.addListener(this::registerCustomEnvironmentRenderers);
 		bus.addListener(this::registerCustomRenderData);
 		bus.addListener(this::registerPictureInPictureRenderers);
 		bus.addListener(this::registerComponentTooltips);
@@ -148,53 +132,9 @@ public class ClientRegistrationEvents {
 		});
 	}
 
-	private void registerBlockStateModels(RegisterBlockStateModels event) {
-		event.registerModel(TwilightForestMod.prefix("connected_texture_block"), UnbakedConnectedTextureModel.MAP_CODEC);
-		event.registerModel(TwilightForestMod.prefix("force_field"), UnbakedForceFieldBlockStateModel.MAP_CODEC);
-		event.registerModel(TwilightForestMod.prefix("giant_block"), UnbakedGiantBlockStateModel.MAP_CODEC);
-		event.registerModel(TwilightForestMod.prefix("noise_varying"), UnbakedNoiseVaryingBlockStateModel.MAP_CODEC);
-		event.registerModel(TwilightForestMod.prefix("plant_patch"), UnbakedPlantPatchBlockStateModel.MAP_CODEC);
-	}
-
-	private void registerItemModels(RegisterItemModelsEvent event) {
-		event.register(TwilightForestMod.prefix("travellers_gear"), TravellersGearItemModel.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("trollsteinn"), TrollsteinnItemModel.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("animated_item_model"), AnimatedItemModel.Unbaked.MAP_CODEC);
-	}
-
-	private void registerConditionalProperties(RegisterConditionalItemModelPropertyEvent event) {
-		event.register(TwilightForestMod.prefix("moonworm_queen_pulse"), MoonwormQueenPulse.TYPE);
-		event.register(TwilightForestMod.prefix("ore_meter_flash"), OreMeterFlash.TYPE);
-	}
-
-	private void registerRangeProperties(RegisterRangeSelectItemModelPropertyEvent event) {
-		event.register(TwilightForestMod.prefix("potion_flask_dosage"), PotionFlaskDosage.TYPE);
-		event.register(TwilightForestMod.prefix("potion_flask_damage"), PotionFlaskDamage.TYPE);
-		event.register(TwilightForestMod.prefix("moon_dial_phase"), MoonDialPhaseProperty.MAP_CODEC);
-	}
-
-	private void registerSelectProperties(RegisterSelectItemModelPropertyEvent event) {
-		event.register(TwilightForestMod.prefix("experiment_115_variant"), Experiment115Type.TYPE);
-	}
-
 	private void bakeCustomModels(ModelEvent.ModifyBakingResult event) {
 		BlockStateModel airModel = event.getBakingResult().blockStateModels().get(Blocks.AIR.defaultBlockState());
 		event.getBakingResult().blockStateModels().put(TFBlocks.REACTOR_DEBRIS.get().defaultBlockState(), new ReactorDebrisModel(airModel));
-	}
-
-	private void registerSpecialModelRenders(RegisterSpecialModelRendererEvent event) {
-		event.register(TwilightForestMod.prefix("candelabra"), CandelabraSpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("cicada"), CicadaSpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("firefly"), FireflySpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("keepsake_casket"), KeepsakeCasketSpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("knightmetal_shield"), KnightmetalShieldSpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("mason_jar"), MasonJarSpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("moonworm"), MoonwormSpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("mystic_crown"), MysticCrownSpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("skull_candle"), SkullCandleSpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("skull_chest"), SkullChestSpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("trophy"), TrophySpecialRenderer.Unbaked.MAP_CODEC);
-		event.register(TwilightForestMod.prefix("brazier"), BrazierSpecialRenderer.Unbaked.MAP_CODEC);
 	}
 
 	private void registerStandalone(ModelEvent.RegisterStandalone event) {
@@ -216,10 +156,6 @@ public class ClientRegistrationEvents {
 	private void registerClientReloadListeners(AddClientReloadListenersEvent event) {
 		event.addListener(TwilightForestMod.prefix("texture_generator"), TextureGeneratorReloadListener.INSTANCE);
 		event.addListener(TwilightForestMod.prefix("armor_cache"), new TFArmorRenderer.ResourceReloadListener());
-	}
-
-	private void registerScreens(RegisterMenuScreensEvent event) {
-		event.register(TFMenuTypes.UNCRAFTING.get(), UncraftingScreen::new);
 	}
 
 	private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -709,11 +645,6 @@ public class ClientRegistrationEvents {
 	private void registerPictureInPictureRenderers(RegisterPictureInPictureRenderersEvent event) {
 		event.register(GuiBlockRenderState.class, GuiBlockRenderer::new);
 		event.register(GuiMapRenderState.class, GuiMapRenderer::new);
-	}
-
-	private void registerCustomEnvironmentRenderers(RegisterCustomEnvironmentEffectRendererEvent event) {
-		event.registerSkyboxRenderer(TwilightForestRenderInfo.SKY_RENDERER, new TwilightForestRenderInfo());
-		event.registerWeatherEffectRenderer(TwilightForestRenderInfo.WEATHER_RENDERER, new TwilightForestRenderInfo());
 	}
 
 	private void registerComponentTooltips(RegisterTooltipAppendersEvent event) {

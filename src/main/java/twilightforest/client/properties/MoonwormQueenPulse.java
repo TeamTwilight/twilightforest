@@ -11,7 +11,7 @@ import twilightforest.item.MoonwormQueenItem;
 
 public record MoonwormQueenPulse() implements ConditionalItemModelProperty {
 
-	public static final MapCodec<MoonwormQueenPulse> TYPE = MapCodec.unit(new MoonwormQueenPulse());
+	public static final MapCodec<MoonwormQueenPulse> MAP_CODEC = MapCodec.unit(new MoonwormQueenPulse());
 
 	@Override
 	public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed, ItemDisplayContext context) {
@@ -24,6 +24,6 @@ public record MoonwormQueenPulse() implements ConditionalItemModelProperty {
 
 	@Override
 	public MapCodec<? extends ConditionalItemModelProperty> type() {
-		return TYPE;
+		return MAP_CODEC;
 	}
 }

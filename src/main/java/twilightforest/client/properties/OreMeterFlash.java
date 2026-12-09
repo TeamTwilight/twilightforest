@@ -13,7 +13,7 @@ import twilightforest.item.OreMeterItem;
 
 public record OreMeterFlash() implements ConditionalItemModelProperty {
 
-	public static final MapCodec<OreMeterFlash> TYPE = MapCodec.unit(new OreMeterFlash());
+	public static final MapCodec<OreMeterFlash> MAP_CODEC = MapCodec.unit(new OreMeterFlash());
 
 	@Override
 	public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed, ItemDisplayContext context) {
@@ -31,6 +31,6 @@ public record OreMeterFlash() implements ConditionalItemModelProperty {
 
 	@Override
 	public MapCodec<? extends ConditionalItemModelProperty> type() {
-		return TYPE;
+		return MAP_CODEC;
 	}
 }
