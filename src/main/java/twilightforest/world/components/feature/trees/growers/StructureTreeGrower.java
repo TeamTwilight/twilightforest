@@ -19,8 +19,8 @@ import twilightforest.init.TFStructures;
 import twilightforest.world.components.structures.TreeGrowerStartable;
 
 public class StructureTreeGrower extends TreeGrower {
-	public StructureTreeGrower(String name) {
-		super(name, WeightedList.of(), WeightedList.of(), WeightedList.of(), null);
+	public StructureTreeGrower() {
+		super(WeightedList.of(), WeightedList.of(), WeightedList.of(), null);
 	}
 
 	//copied from PlaceCommand.placeStructure

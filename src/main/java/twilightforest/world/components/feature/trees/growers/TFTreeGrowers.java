@@ -8,7 +8,6 @@ import twilightforest.init.TFFeatures;
 public class TFTreeGrowers {
 
 	public static final TreeGrower TWILIGHT_OAK = new TreeGrower(
-		"twilight_oak",
 		WeightedList.of(
 			new Weighted<>(TFFeatures.TWILIGHT_OAK_TREE, 9),
 			new Weighted<>(TFFeatures.LARGE_TWILIGHT_OAK_TREE, 1)
@@ -22,7 +21,6 @@ public class TFTreeGrowers {
 	);
 
 	public static final TreeGrower CANOPY = new TreeGrower(
-		"canopy",
 		WeightedList.of(TFFeatures.CANOPY_TREE),
 		WeightedList.of(TFFeatures.MEGA_CANOPY_TREE),
 		WeightedList.of(),
@@ -30,7 +28,6 @@ public class TFTreeGrowers {
 	);
 
 	public static final TreeGrower MANGROVE = new TreeGrower(
-		"mangrove",
 		WeightedList.of(TFFeatures.MANGROVE_TREE),
 		WeightedList.of(),
 		WeightedList.of(),
@@ -38,7 +35,6 @@ public class TFTreeGrowers {
 	);
 
 	public static final TreeGrower DARK = new TreeGrower(
-		"dark",
 		WeightedList.of(TFFeatures.HOMEGROWN_DARKWOOD_TREE),
 		WeightedList.of(),
 		WeightedList.of(),
@@ -46,7 +42,6 @@ public class TFTreeGrowers {
 	);
 
 	public static final TreeGrower TIME = new TreeGrower(
-		"time",
 		WeightedList.of(TFFeatures.TIME_TREE),
 		WeightedList.of(),
 		WeightedList.of(),
@@ -54,7 +49,6 @@ public class TFTreeGrowers {
 	);
 
 	public static final TreeGrower TRANSFORMATION = new TreeGrower(
-		"transformation",
 		WeightedList.of(TFFeatures.TRANSFORMATION_TREE),
 		WeightedList.of(),
 		WeightedList.of(),
@@ -62,7 +56,6 @@ public class TFTreeGrowers {
 	);
 
 	public static final TreeGrower MINING = new TreeGrower(
-		"mining",
 		WeightedList.of(TFFeatures.MINING_TREE),
 		WeightedList.of(),
 		WeightedList.of(),
@@ -70,17 +63,15 @@ public class TFTreeGrowers {
 	);
 
 	public static final TreeGrower SORTING = new TreeGrower(
-		"sorting",
 		WeightedList.of(TFFeatures.SORTING_TREE),
 		WeightedList.of(),
 		WeightedList.of(),
 		TFFeatures.SORTING_TREE
 	);
 
-	public static final TreeGrower HOLLOW_OAK = new StructureTreeGrower("hollow_oak");
+	public static final TreeGrower HOLLOW_OAK = new StructureTreeGrower();
 
 	public static final TreeGrower RAINBOW_OAK = new TreeGrower(
-		"rainbow_oak",
 		WeightedList.of(
 			new Weighted<>(TFFeatures.RAINBOW_OAK_TREE, 9),
 			new Weighted<>(TFFeatures.LARGE_RAINBOW_OAK_TREE, 1)
