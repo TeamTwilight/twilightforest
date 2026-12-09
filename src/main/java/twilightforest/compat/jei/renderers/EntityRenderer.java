@@ -39,9 +39,8 @@ public class EntityRenderer implements IIngredientRenderer<FakeEntityType> {
 		EntityRenderingUtil.renderEntity(graphics, type.type(), this.size, (int) pose.m20(), (int) pose.m21());
 	}
 
-	@SuppressWarnings("removal") //the interface still declares this one abstract
 	@Override
-	public List<Component> getTooltip(FakeEntityType type, TooltipFlag flag) {
+	public List<Component> getTooltip(FakeEntityType ingredient, Item.TooltipContext tooltipContext, @Nullable Player player, TooltipFlag tooltipFlag) {
 		return List.of();
 	}
 

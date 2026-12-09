@@ -55,9 +55,8 @@ public class FakeItemEntityRenderer implements IIngredientRenderer<FakeItemEntit
 		}
 	}
 
-	@SuppressWarnings("removal") //the interface still declares this one abstract
 	@Override
-	public List<Component> getTooltip(FakeItemEntity item, TooltipFlag flag) {
+	public List<Component> getTooltip(FakeItemEntity ingredient, Item.TooltipContext tooltipContext, @Nullable Player player, TooltipFlag tooltipFlag) {
 		return List.of();
 	}
 
