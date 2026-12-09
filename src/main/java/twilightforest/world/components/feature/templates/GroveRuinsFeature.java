@@ -25,7 +25,7 @@ public class GroveRuinsFeature extends TemplateFeature {
 
 	@Override
 	protected @Nullable StructureTemplate getTemplate(StructureTemplateManager templateManager, RandomSource random) {
-		return templateManager.getOrCreate(random.nextBoolean() ? PILLAR : ARCH);
+		return templateManager.getOrEmpty(random.nextBoolean() ? PILLAR : ARCH);
 	}
 
 	@Override

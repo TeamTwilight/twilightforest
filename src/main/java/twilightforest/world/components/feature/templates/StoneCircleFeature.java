@@ -24,7 +24,7 @@ public class StoneCircleFeature extends TemplateFeature {
 
 	@Override
 	protected @Nullable StructureTemplate getTemplate(StructureTemplateManager templateManager, RandomSource random) {
-		return templateManager.getOrCreate(STONE_CIRCLE);
+		return templateManager.getOrEmpty(STONE_CIRCLE);
 	}
 
 	@Override
