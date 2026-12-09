@@ -147,7 +147,7 @@ public class TFPortalBlock extends HalfTransparentBlock implements LiquidBlockCo
 	@Override
 	public FluidState getFluidState(BlockState state) {
 		// The portal itself is kind of technically water, and this checks the checkbox in Sugar Cane logic to not destroy itself when portal is made.
-		return Fluids.WATER.getFlowing(1, false); // 1 is minimum value. Minecraft wiki at time of this writing has the values backwards.
+		return Fluids.WATER.getFlowing(1); // 1 is minimum value. Minecraft wiki at time of this writing has the values backwards.
 	}
 
 	public boolean tryToCreatePortal(ServerLevel level, BlockPos pos, ItemEntity catalyst, @Nullable Player player) {
