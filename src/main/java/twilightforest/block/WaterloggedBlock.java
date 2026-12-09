@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import org.jspecify.annotations.Nullable;
@@ -27,8 +26,8 @@ public interface WaterloggedBlock extends BucketPickup, LiquidBlockContainer {
 	BlockState setWaterlog(BlockState prior, boolean doWater);
 
 	@Override
-	default boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
-		return !this.isStateWaterlogged(state) && fluid == Fluids.WATER;
+	default boolean canPlaceLiquid(@Nullable LivingEntity livingEntity, BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
+		return !this.isStateWaterlogged(blockState) && fluidState == Fluids.WATER.defaultFluidState();
 	}
 
 	@Override

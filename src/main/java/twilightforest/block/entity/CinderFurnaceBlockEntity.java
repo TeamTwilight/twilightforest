@@ -7,7 +7,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -96,7 +95,7 @@ public class CinderFurnaceBlockEntity extends FurnaceBlockEntity {
 				entity.cookingTimer = 0;
 			}
 		} else if (entity.cookingTimer > 0) {
-			entity.cookingTimer = Mth.clamp(entity.cookingTimer - 2, 0, entity.cookingTotalTime);
+			entity.cookingTimer = Math.clamp(entity.cookingTimer - 2, 0, entity.cookingTotalTime);
 		}
 
 		if (wasLit != isLit) {

@@ -163,7 +163,7 @@ public abstract class TFBushBlock extends Block implements SnowLoggable {
 			return InteractionResult.FAIL;
 		stack.consume(1, player);
 		level.setBlock(pos, newState, Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE);
-		level.playSound(player, pos, SoundEvents.SNOW_PLACE, SoundSource.BLOCKS);
+		level.playSound(player, pos, SoundEvents.SNOW.placeSound().orElseThrow(), SoundSource.BLOCKS);
 		updateSnowBeneath(level, pos);
 		return InteractionResult.SUCCESS;
 	}

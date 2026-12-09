@@ -1,7 +1,7 @@
 package twilightforest.block.entity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
@@ -109,8 +109,8 @@ public class CandelabraBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
-		return this.saveCustomOnly(provider);
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+		return this.saveCustomOnly(registries);
 	}
 
 	@Override

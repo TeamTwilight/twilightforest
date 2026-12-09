@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -157,14 +158,14 @@ public class OminousCandleBlock extends BaseEntityBlock {
 
 				BlockState newState = level.getBlockState(pos);
 
-				SoundType soundtype = newState.getSoundType(level, pos, player);
+				BlockSoundSet soundtype = newState.getSounds(level, pos, player);
 				level.playSound(
 					player,
 					pos,
-					soundtype.getPlaceSound(),
+					soundtype.placeSound().orElseThrow(),
 					SoundSource.BLOCKS,
-					(soundtype.getVolume() + 1.0F) / 2.0F,
-					soundtype.getPitch() * 0.8F
+					(soundtype.volume() + 1.0F) / 2.0F,
+					soundtype.pitch() * 0.8F
 				);
 				level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, newState));
 				stack.consume(1, player);
