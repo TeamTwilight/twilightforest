@@ -1,6 +1,5 @@
 package twilightforest.client;
 
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -28,11 +27,11 @@ public class TwilightForestRenderInfo implements CustomSkyboxRenderer, CustomWea
 	private @Nullable TFSkyRenderer skyRenderer;
 
 	@Override
-	public boolean renderSky(LevelRenderState levelRenderState, SkyRenderState skyRenderState, Matrix4fc modelViewMatrix, GpuBufferSlice skyFog) {
+	public boolean renderSky(RenderPass renderPass, LevelRenderState levelRenderState, SkyRenderState skyRenderState, Matrix4fc modelViewMatrix) {
 		if (this.skyRenderer == null) {
 			this.skyRenderer = new TFSkyRenderer();
 		}
-		return skyRenderer.renderSky(levelRenderState, skyRenderState, modelViewMatrix, skyFog);
+		return skyRenderer.renderSky(renderPass, levelRenderState, skyRenderState, modelViewMatrix);
 	}
 
 	@Override

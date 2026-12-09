@@ -7,10 +7,10 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.util.Mth;
@@ -21,8 +21,6 @@ import org.joml.*;
 import twilightforest.TwilightForestMod;
 
 import java.lang.Math;
-import java.util.Optional;
-import java.util.OptionalDouble;
 
 public class TFSkyRenderer implements AutoCloseable {
 
@@ -40,30 +38,22 @@ public class TFSkyRenderer implements AutoCloseable {
 	}
 
 	// [VanillaCopy] of the overworld branch from SkyRenderer#render(...) with our own stars and custom height check for the void sky
-	public boolean renderSky(LevelRenderState levelRenderState, SkyRenderState skyRenderState, Matrix4fc modelViewMatrix, GpuBufferSlice skyFog) {
+	public boolean renderSky(RenderPass renderPass, LevelRenderState levelRenderState, SkyRenderState skyRenderState, Matrix4fc modelViewMatrix) {
+		renderPass.pushDebugGroup(() -> "Twilight Forest Sky");
 		LevelRenderer levelRenderer = Minecraft.getInstance().levelRenderer;
-		GameRenderer gameRenderer = Minecraft.getInstance().gameRenderer;
-
-		RenderSystem.setShaderFog(skyFog);
-
-		GpuTextureView colorTexture = gameRenderer.mainRenderTarget().getColorTextureView();
-		GpuTextureView depthTexture = gameRenderer.mainRenderTarget().getDepthTextureView();
-
-		try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Twilight Forest Sky", colorTexture, Optional.empty(), depthTexture, OptionalDouble.empty())) {
-			RenderSystem.bindDefaultUniforms(renderPass);
-			PoseStack poseStack = new PoseStack();
-			levelRenderer.skyRenderer.renderSkyDisc(renderPass, skyRenderState.skyColor);
-			// TF: Use our own method for stars, rotation is taken from SkyRenderer#renderSunMoonAndStars(...)
-			poseStack.pushPose();
-			poseStack.rotateDegrees(Axis.YP, -90.0F);
-			renderStars(renderPass, poseStack);
-			poseStack.popPose();
-			// TF: Use custom height checks for the void sky as vanilla hardcodes to 63
-			if (Boolean.TRUE.equals(levelRenderState.getRenderData(RENDER_DARK_DISC))) {
-				levelRenderer.skyRenderer.renderDarkDisc(renderPass);
-			}
+		PoseStack poseStack = new PoseStack();
+		RenderSystem.bindDefaultUniforms(renderPass);
+		levelRenderer.skyRenderer.renderSkyDisc(renderPass, skyRenderState.skyColor);
+		// TF: Use our own method for stars, rotation is taken from SkyRenderer#renderSunMoonAndStars(...)
+		poseStack.pushPose();
+		poseStack.rotateDegrees(Axis.YP, -90.0F);
+		renderStars(renderPass, poseStack);
+		poseStack.popPose();
+		// TF: Use custom height checks for the void sky as vanilla hardcodes to 63
+		if (Boolean.TRUE.equals(levelRenderState.getRenderData(RENDER_DARK_DISC))) {
+			levelRenderer.skyRenderer.renderSkyOccluder(renderPass, levelRenderState.cameraRenderState.fogData.color);
 		}
-
+		renderPass.popDebugGroup();
 		return true;
 	}
 
@@ -80,7 +70,7 @@ public class TFSkyRenderer implements AutoCloseable {
 		// TF: Stars are always full bright
 		GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(new Matrix4f(modelViewStack));
 		renderPass.pushDebugGroup(() -> "Twilight Forest Stars");
-		renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.STARS));
+		renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.STARS)), renderPass.activeSubpass()));
 		RenderSystem.bindDefaultUniforms(renderPass);
 		renderPass.setUniform("DynamicTransforms", dynamicTransforms);
 		renderPass.setVertexBuffer(0, starBuffer.slice());
