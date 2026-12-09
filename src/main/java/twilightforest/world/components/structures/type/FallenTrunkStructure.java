@@ -91,7 +91,7 @@ public class FallenTrunkStructure extends Structure implements CustomDensitySour
 	}
 
 	private boolean isValidNoiseBiome(GenerationContext context, int x, int worldY, int z) {
-		Holder<Biome> noiseBiome = context.biomeResolver().getNoiseBiome(x >> 2, worldY >> 2, z >> 2);
+		Holder<Biome> noiseBiome = context.noiseBiomeResolver().getNoiseBiome(x >> 2, worldY >> 2, z >> 2);
 		return this.getModifiedStructureSettings().biomes().contains(noiseBiome);
 	}
 

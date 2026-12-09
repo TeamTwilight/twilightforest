@@ -121,7 +121,7 @@ public final class LandmarkUtil {
 			if (level.hasChunk(packedX, packedZ)) {
 				StructureStart structureStart = level.getChunk(packedX, packedZ, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(structure);
 
-				if (structureStart != null && structureStart.isValid())
+				if (structureStart != null)
 					return Optional.of(structureStart);
 			}
 		}

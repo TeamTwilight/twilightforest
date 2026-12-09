@@ -127,7 +127,7 @@ public class HollowTreeStructure extends Structure implements DecorationClearanc
 
 		if (height < 16 || (!this.allowInWater && seaFloorY < worldY))
 			return Optional.empty();
-		if (!this.getModifiedStructureSettings().biomes().contains(context.biomeResolver().getNoiseBiome(x >> 2, worldY >> 2, z >> 2)))
+		if (!this.getModifiedStructureSettings().biomes().contains(context.noiseBiomeResolver().getNoiseBiome(x >> 2, worldY >> 2, z >> 2)))
 			return Optional.empty();
 
 		int radius = this.radius.sample(random);

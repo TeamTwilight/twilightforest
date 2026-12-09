@@ -80,12 +80,12 @@ public enum BlockLoggingEnum implements StringRepresentable {
 				level.setBlock(pos, state.setValue(MULTILOGGED, AIR), Block.UPDATE_ALL);
 			}
 
-			return new ItemStack(stateFluid.getBucket());
+			return new ItemStack(level.holderOrThrow(stateFluid.getBucket()));
 		}
 
 		@Override
-		default boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
-			return state.hasProperty(MULTILOGGED) && Ref.FLUIDS.containsKey(fluid) && !fluid.equals(state.getValue(MULTILOGGED).fluid) && state.getValue(MULTILOGGED) == AIR;
+		default boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, FluidState fluidState) {
+			return state.hasProperty(MULTILOGGED) && Ref.FLUIDS.containsKey(fluidState.getType()) && !fluidState.getType().equals(state.getValue(MULTILOGGED).fluid) && state.getValue(MULTILOGGED) == AIR;
 		}
 
 		@Override

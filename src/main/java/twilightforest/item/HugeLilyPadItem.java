@@ -12,7 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.PlaceOnFluidBlockItem;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -25,7 +25,7 @@ import twilightforest.block.HugeLilyPadBlock;
 import twilightforest.enums.HugeLilypadPiece;
 
 //TODO move place logic to block class, make it work like tallgrass or doors
-public class HugeLilyPadItem extends PlaceOnWaterBlockItem {
+public class HugeLilyPadItem extends PlaceOnFluidBlockItem {
 
 	public HugeLilyPadItem(Block block, Properties properties) {
 		super(block, properties);

@@ -73,7 +73,7 @@ public class AvoidLandmarkModifier implements PlacementModifier {
 
 	@Override
 	public void modify(PlacementContext placementContext, RandomSource randomSource, BlockPos blockPos, Consumer<BlockPos> consumer) {
-		ChunkAccess chunk = placementContext.getLevel().getChunk(blockPos);
+		ChunkAccess chunk = placementContext.level().getChunk(blockPos);
 		Set<Map.Entry<Structure, LongSet>> structuresOverlappingChunk = chunk.getAllReferences().entrySet();
 
 		for (Map.Entry<Structure, LongSet> startsForStructure : structuresOverlappingChunk)
@@ -93,7 +93,7 @@ public class AvoidLandmarkModifier implements PlacementModifier {
 			int startChunkX = (int) packedChunkCoord;
 			int startChunkZ = (int) (packedChunkCoord >> 32);
 
-			ChunkAccess startChunk = worldDecoratingHelper.getLevel().getChunk(startChunkX, startChunkZ);
+			ChunkAccess startChunk = worldDecoratingHelper.level().getChunk(startChunkX, startChunkZ);
 			//noinspection ConstantValue
 			if (startChunk == null) { // Underlying LevelReader's getChunk() is nullable
 				continue; // FIXME Is the chunk actually never null? Is it possible for the start's chunk to be unloaded? Leave break-point here to find out!
@@ -101,7 +101,7 @@ public class AvoidLandmarkModifier implements PlacementModifier {
 
 			StructureStart startForStructure = startChunk.getStartForStructure(structure);
 
-			if (startForStructure == null || !startForStructure.isValid())
+			if (startForStructure == null)
 				continue;
 
 			BlockPos diff = blockPos.subtract(startForStructure.getBoundingBox().getCenter());

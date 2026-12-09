@@ -218,7 +218,7 @@ public class FallingIce extends Entity {
 			this.level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, this.blockState), dx, dy, dz, 0, 0, 0);
 		}
 
-		this.playSound(Blocks.PACKED_ICE.defaultBlockState().getSoundType().getBreakSound(), 3.0F, 0.5F);
+		this.playSound(Blocks.PACKED_ICE.defaultBlockState().getSounds(this.level()).breakSound().orElseThrow(), 3.0F, 0.5F);
 		return false;
 	}
 
