@@ -4,10 +4,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.*;
 import net.minecraft.commands.arguments.ParticleArgument;
 import net.minecraft.commands.arguments.ResourceOrIdArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -31,9 +28,9 @@ public class SinisterSpawnerCommand {
 
 	public LiteralArgumentBuilder<CommandSourceStack> register(CommandBuildContext buildContext) {
 		return Commands.literal("sinister_spawner")
-			.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-			.then(Commands.literal("add_particle").then(Commands.argument("particle", ParticleArgument.particle(buildContext)).then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(this::addParticle))))
-			.then(Commands.literal("remove_particle").then(Commands.argument("particle", ParticleArgument.particle(buildContext)).then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(this::removeParticle))))
+			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+			.then(Commands.literal("add_particle").then(Commands.argument("particle", ParticleArgument.particle()).then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(this::addParticle))))
+			.then(Commands.literal("remove_particle").then(Commands.argument("particle", ParticleArgument.particle()).then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(this::removeParticle))))
 			.then(Commands.literal("set_loot").then(Commands.argument("loot", ResourceOrIdArgument.lootTable(buildContext)).suggests(SUGGEST_LOOT_TABLE).then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(this::setLootTable))))
 			.then(Commands.literal("clear_loot").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(this::clearLootTable)))
 			;

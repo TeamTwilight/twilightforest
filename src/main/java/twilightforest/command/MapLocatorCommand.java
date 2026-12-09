@@ -7,11 +7,12 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.util.Util;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -43,8 +44,8 @@ public class MapLocatorCommand {
 
 	public LiteralArgumentBuilder<CommandSourceStack> register() {
 		// TODO A magic map variation might be cool
-		return Commands.literal("map_locator").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(
-			Commands.argument("structure", ResourceOrTagKeyArgument.resourceOrTagKey(Registries.STRUCTURE)).executes(context -> run(context, Collections.singleton(context.getSource().getPlayerOrException()), false)).then(
+		return Commands.literal("map_locator").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).then(
+			Commands.argument("structure", ResourceOrTagArgument.resourceOrTag(Registries.STRUCTURE)).executes(context -> run(context, Collections.singleton(context.getSource().getPlayerOrException()), false)).then(
 				Commands.argument("player", EntityArgument.players()).executes(context -> run(context, EntityArgument.getPlayers(context, "player"), false)).then(
 					Commands.argument("skip_known_structures", BoolArgumentType.bool()).executes(context -> run(context, EntityArgument.getPlayers(context, "player"), BoolArgumentType.getBool(context, "skip_known_structures")))
 				)
@@ -53,7 +54,7 @@ public class MapLocatorCommand {
 	}
 
 	private int run(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> players, boolean skipKnownStructures) throws CommandSyntaxException {
-		var structure = ResourceOrTagKeyArgument.getResourceOrTagKey(context, "structure", Registries.STRUCTURE, ERROR_STRUCTURE_INVALID);
+		var structure = ResourceOrTagArgument.getResourceOrTag(context, "structure", Registries.STRUCTURE, ERROR_STRUCTURE_INVALID);
 		CommandSourceStack source = context.getSource();
 
 		Registry<Structure> registry = source.getLevel().registryAccess().lookupOrThrow(Registries.STRUCTURE);

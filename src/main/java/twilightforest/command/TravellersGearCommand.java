@@ -5,9 +5,10 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
+import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -34,18 +35,18 @@ public class TravellersGearCommand {
 	private final SimpleCommandExceptionType ERROR_ABILITY = new SimpleCommandExceptionType(Component.translatable("commands.tffeature.ability_modifier"));
 
 	public LiteralArgumentBuilder<CommandSourceStack> register() {
-		return Commands.literal("travellers_gear").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+		return Commands.literal("travellers_gear").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.then(Commands.literal("add_modifier")
-				.then(Commands.argument("modifier", ResourceKeyArgument.key(TFRegistries.Keys.TRAVELLERS_MODIFIERS))
-					.executes(context -> this.addModifier(context.getSource(), ResourceKeyArgument.resolveKey(context, "modifier", TFRegistries.Keys.TRAVELLERS_MODIFIERS, ERROR_INVALID_MODIFIER)))))
+				.then(Commands.argument("modifier", ResourceArgument.resource(TFRegistries.Keys.TRAVELLERS_MODIFIERS))
+					.executes(context -> this.addModifier(context.getSource(), ResourceArgument.getResource(context, "modifier", TFRegistries.Keys.TRAVELLERS_MODIFIERS, ERROR_INVALID_MODIFIER)))))
 				.then(Commands.literal("remove_modifier")
-					.then(Commands.argument("modifier", ResourceKeyArgument.key(TFRegistries.Keys.TRAVELLERS_MODIFIERS))
-						.executes(context -> this.removeModifier(context.getSource(), ResourceKeyArgument.resolveKey(context, "modifier", TFRegistries.Keys.TRAVELLERS_MODIFIERS, ERROR_INVALID_MODIFIER)))));
+					.then(Commands.argument("modifier", ResourceArgument.resource(TFRegistries.Keys.TRAVELLERS_MODIFIERS))
+						.executes(context -> this.removeModifier(context.getSource(), ResourceArgument.getResource(context, "modifier", TFRegistries.Keys.TRAVELLERS_MODIFIERS, ERROR_INVALID_MODIFIER)))));
 	}
 
 	private int addModifier(CommandSourceStack source, Holder.Reference<TravellersModifier> modifier) throws CommandSyntaxException {
 		Context ctx = validate(source, modifier);
-		if (TravellersModifiersManager.countInsertableModifiers(source.registryAccess(), ctx.stack()) >= ctx.item().getModifierSlots())
+		if (TravellersModifiersManager.countInsertableModifiers(source.getLevel().registryAccess(), ctx.stack()) >= ctx.item().getModifierSlots())
 			throw ERROR_TOO_MANY_MODIFIERS.create();
 		if (TravellersModifiersManager.hasTravellersModifier(ctx.stack(), modifier))
 			throw ERROR_HAS_MODIFIER.apply(ctx.modKey()).create();
