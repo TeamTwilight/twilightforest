@@ -1,13 +1,13 @@
 package twilightforest.command;
 
 import com.google.common.base.Stopwatch;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.util.Util;
 import net.minecraft.commands.CommandSourceStack;
@@ -43,7 +43,7 @@ public class MapLocatorCommand {
 		return Commands.literal("map_locator").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).then(
 			Commands.argument("structure", ResourceOrTagArgument.resourceOrTag(Registries.STRUCTURE)).executes(context -> run(context, Collections.singleton(context.getSource().getPlayerOrException()), false)).then(
 				Commands.argument("player", EntityArgument.players()).executes(context -> run(context, EntityArgument.getPlayers(context, "player"), false)).then(
-					Commands.argument("skip_known_structures", BoolArgumentType.bool()).executes(context -> run(context, EntityArgument.getPlayers(context, "player"), BoolArgumentType.getBool(context, "skip_known_structures")))
+					Commands.argument("skip_known_structures", BooleanArgument.bool()).executes(context -> run(context, EntityArgument.getPlayers(context, "player"), BooleanArgument.getBool(context, "skip_known_structures")))
 				)
 			)
 		);

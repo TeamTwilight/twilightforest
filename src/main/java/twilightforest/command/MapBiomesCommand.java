@@ -2,13 +2,13 @@ package twilightforest.command;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -70,12 +70,12 @@ public class MapBiomesCommand {
 
 	public LiteralArgumentBuilder<CommandSourceStack> register() {
 		return Commands.literal("biomepng").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).executes(context -> createMap(context.getSource(), 4096, 4096, true))
-			.then(Commands.argument("width", IntegerArgumentType.integer(0))
-				.executes(context -> createMap(context.getSource(), IntegerArgumentType.getInteger(context, "width"), IntegerArgumentType.getInteger(context, "width"), true))
-				.then(Commands.argument("height", IntegerArgumentType.integer(0))
-					.executes(context -> createMap(context.getSource(), IntegerArgumentType.getInteger(context, "width"), IntegerArgumentType.getInteger(context, "height"), true))
-					.then(Commands.argument("showBiomePercents", BoolArgumentType.bool())
-						.executes(context -> createMap(context.getSource(), IntegerArgumentType.getInteger(context, "width"), IntegerArgumentType.getInteger(context, "height"), BoolArgumentType.getBool(context, "showBiomePercents"))))));
+			.then(Commands.argument("width", IntegerArgument.integer(0))
+				.executes(context -> createMap(context.getSource(), IntegerArgument.getInteger(context, "width"), IntegerArgument.getInteger(context, "width"), true))
+				.then(Commands.argument("height", IntegerArgument.integer(0))
+					.executes(context -> createMap(context.getSource(), IntegerArgument.getInteger(context, "width"), IntegerArgument.getInteger(context, "height"), true))
+					.then(Commands.argument("showBiomePercents", BooleanArgument.bool())
+						.executes(context -> createMap(context.getSource(), IntegerArgument.getInteger(context, "width"), IntegerArgument.getInteger(context, "height"), BooleanArgument.getBool(context, "showBiomePercents"))))));
 
 	}
 
