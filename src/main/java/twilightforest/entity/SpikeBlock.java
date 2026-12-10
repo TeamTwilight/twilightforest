@@ -58,11 +58,6 @@ public class SpikeBlock extends BlockChainGoblin.MultipartGenericsAreDumb {
 	}
 
 	@Override
-	public boolean is(Entity entity) {
-		return this == entity || this.getParent() == entity;
-	}
-
-	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 	}
 
