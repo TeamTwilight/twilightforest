@@ -9,7 +9,6 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.InFluidPredicate;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.custom.TravellersModifiersManager;
@@ -80,9 +79,9 @@ public class EntityHooks {
 	 * Targets: {@link net.minecraft.world.entity.EntityFluidInteraction#isInFluidMatching(Entity, InFluidPredicate)}
 	 */
 	public static <E extends Entity> InFluidPredicate<E> unrestrainedSwimPredicate(InFluidPredicate<E> o, LivingEntity livingEntity) {
-		return (entity, fluidType, height) -> {
-			boolean oResult = o.test(entity, fluidType, height);
-			if (fluidType != NeoForgeMod.WATER_TYPE.value())
+		return (entity, fluid, height) -> {
+			boolean oResult = o.test(entity, fluid, height);
+			if (fluid.value() != Fluids.WATER)
 				return oResult;
 			return unrestrainedSprintingInWater(oResult, livingEntity);
 		};
