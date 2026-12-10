@@ -3,6 +3,7 @@ package twilightforest.loot;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -16,8 +17,9 @@ import twilightforest.config.TFConfig;
 import twilightforest.init.TFDataAttachments;
 
 import java.util.Optional;
+import java.util.Set;
 
-public class MultiplayerBasedAdditionLootFunction extends LootItemConditionalFunction {
+public class MultiplayerBasedAdditionLootFunction extends LootItemConditionalFunction.ContextUser {
 	public static final MapCodec<MultiplayerBasedAdditionLootFunction> MAP_CODEC = RecordCodecBuilder.mapCodec(
 		instance -> commonFields(instance)
 			.and(ContextIntProviders.DIRECT_CODEC.fieldOf("extra_count_per_player").forGetter(o -> o.value))
@@ -36,7 +38,7 @@ public class MultiplayerBasedAdditionLootFunction extends LootItemConditionalFun
 	}
 
 	@Override
-	public MapCodec<? extends LootItemConditionalFunction> codec() {
+	public MapCodec<? extends ContextUser> codec() {
 		return MAP_CODEC;
 	}
 
@@ -54,6 +56,11 @@ public class MultiplayerBasedAdditionLootFunction extends LootItemConditionalFun
 			}
 		}
 		return stack;
+	}
+
+	@Override
+	public Set<ContextKey<?>> getRequiredParams() {
+		return Set.of(LootContextParams.THIS_ENTITY);
 	}
 
 	public static class Builder extends LootItemConditionalFunction.Builder<MultiplayerBasedAdditionLootFunction.Builder> {

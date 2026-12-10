@@ -4,8 +4,10 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.fml.ModList;
+import org.jspecify.annotations.Nullable;
 
 // Loot condition for checking if a mod exists.
 public class ModExistsCondition implements LootItemCondition {
@@ -26,8 +28,17 @@ public class ModExistsCondition implements LootItemCondition {
 	}
 
 	@Override
+	public @Nullable Boolean constantValue(ConstantConditionEvaluationContext constantConditionEvaluationContext) {
+		return this.exists;
+	}
+
+	@Override
 	public boolean test(LootContext context) {
 		return this.exists;
+	}
+
+	@Override
+	public void validate(ValidationContext validationContext) {
 	}
 
 	public static LootItemCondition.Builder builder(String modid) {
