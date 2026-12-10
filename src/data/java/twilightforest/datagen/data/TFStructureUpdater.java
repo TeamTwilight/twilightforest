@@ -75,7 +75,7 @@ public class TFStructureUpdater implements DataProvider {
 			DataFixers.getDataFixer(), nbt, NbtUtils.getDataVersion(nbt)
 		);
 		StructureTemplate template = new StructureTemplate();
-		template.load(BuiltInRegistries.BLOCK, updatedNBT);
+		StructureTemplate.load(BuiltInRegistries.BLOCK, updatedNBT);
 		return template.save(new CompoundTag());
 	}
 
