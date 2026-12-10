@@ -40,14 +40,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent;
 import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
@@ -106,7 +104,6 @@ public class ClientRegistrationEvents {
 		bus.addListener(this::registerAtlases);
 		bus.addListener(this::registerLayerDefinitions);
 		bus.addListener(this::registerClientExtensions);
-		bus.addListener(this::registerMapDecorators);
 		bus.addListener(this::registerCustomRenderData);
 		bus.addListener(this::registerPictureInPictureRenderers);
 		bus.addListener(this::registerComponentTooltips);
@@ -399,20 +396,6 @@ public class ClientRegistrationEvents {
 			new TFSimpleArmorRenderer(YetiArmorModel::new, TFModelLayers.YETI_ARMOR_INNER, TFModelLayers.YETI_ARMOR_OUTER),
 			TFItems.YETI_HELMET.get(), TFItems.YETI_CHESTPLATE.get(), TFItems.YETI_LEGGINGS.get(), TFItems.YETI_BOOTS.get()
 		);
-	}
-
-	private void registerMapDecorators(RegisterMapDecorationRenderersEvent event) {
-		event.register(MapDecorationTypes.PLAYER.value(), new MagicMapPlayerIconRenderer());
-		event.register(TFMapDecorations.QUEST_GROVE.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.NAGA_COURTYARD.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.LICH_TOWER.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.LABYRINTH.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.HYDRA_LAIR.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.KNIGHT_STRONGHOLD.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.DARK_TOWER.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.YETI_LAIR.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.AURORA_PALACE.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.FINAL_CASTLE.get(), new ConqueredMapIconRenderer());
 	}
 
 	private void attachRenderLayers(EntityRenderersEvent.AddLayers event) {
