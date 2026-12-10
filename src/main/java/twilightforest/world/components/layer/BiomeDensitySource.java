@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
@@ -83,15 +84,15 @@ public class BiomeDensitySource {
 		return this.biomeList.values().stream().sorted().flatMap(TerrainColumn::getBiomes);
 	}
 
-	public void addDebugInfo(List<String> info, BlockPos cameraPos) {
-		ResourceKey<Biome> biomeKey = this.genBiomes.get().getBiome(cameraPos.getX() >> 2, cameraPos.getZ() >> 2);
+	public void addDebugInfo(BiConsumer<String, String> addFact, BlockPos feetPos) {
+		ResourceKey<Biome> biomeKey = this.genBiomes.get().getBiome(feetPos.getX() >> 2, feetPos.getZ() >> 2);
 		TerrainColumn biomeColumn = this.biomeList.get(biomeKey);
-		Holder<Biome> biomeAtY = biomeColumn.getBiome(cameraPos.getY() >> 2);
-		info.add("BiomeDensitySource at " + cameraPos + ":");
-		info.add("Twilight Biome Column:");
-		biomeColumn.getBiomesDebug(info::add);
-		info.add("Primary Biome: " + biomeKey.identifier());
-		info.add("Biome at elevation: " + biomeAtY.unwrapKey().map(ResourceKey::identifier).map(Identifier::toString).orElse("NOT REFERENCED"));
+		Holder<Biome> biomeAtY = biomeColumn.getBiome(feetPos.getY() >> 2);
+		addFact.accept("BiomeDensitySource at", feetPos.toString());
+		addFact.accept("Twilight Biome Column", "");
+		biomeColumn.getBiomesDebug(addFact);
+		addFact.accept("Primary Biome", biomeKey.identifier().toString());
+		addFact.accept("Biome at elevation", biomeAtY.unwrapKey().map(ResourceKey::identifier).map(Identifier::toString).orElse("NOT REFERENCED"));
 	}
 
 	public static final class DensityData {

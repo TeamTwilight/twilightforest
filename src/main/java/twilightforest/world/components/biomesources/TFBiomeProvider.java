@@ -11,7 +11,7 @@ import net.minecraft.world.level.biome.Climate;
 import twilightforest.TFRegistries;
 import twilightforest.world.components.layer.BiomeDensitySource;
 
-import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.stream.Stream;
 
 public class TFBiomeProvider extends BiomeSource {
@@ -58,9 +58,8 @@ public class TFBiomeProvider extends BiomeSource {
 	}
 
 	@Override
-	public void addDebugInfo(List<String> info, BlockPos cameraPos, Climate.Sampler sampler) {
-		super.addDebugInfo(info, cameraPos, sampler);
-
-		this.biomeTerrainDataHolder.value().addDebugInfo(info, cameraPos);
+	public void addDebugInfo(BiConsumer<String, String> addFact, BlockPos feetPos, Climate.Sampler sampler) {
+		super.addDebugInfo(addFact, feetPos, sampler);
+		this.biomeTerrainDataHolder.value().addDebugInfo(addFact, feetPos);
 	}
 }

@@ -18,8 +18,8 @@ import net.minecraft.world.level.levelgen.densityfunction.op.CacheFunction;
 import twilightforest.util.Codecs;
 
 import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.BinaryOperator;
-import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 public final class TerrainColumn implements Comparable<TerrainColumn> {
@@ -62,11 +62,13 @@ public final class TerrainColumn implements Comparable<TerrainColumn> {
 		return this.biomes.double2ObjectEntrySet().stream().map(Map.Entry::getValue);
 	}
 
-	public void getBiomesDebug(Consumer<String> accumulator) {
+	public void getBiomesDebug(BiConsumer<String, String> accumulator) {
 		this.biomes.double2ObjectEntrySet()
 			.stream()
-			.map(e -> e.getDoubleKey() + ": " + e.getValue().unwrapKey().map(ResourceKey::identifier).map(Identifier::toString).orElse("NOT REFERENCED"))
-			.forEach(accumulator);
+			.forEach(e -> accumulator.accept(
+				Double.toString(e.getDoubleKey()),
+				e.getValue().unwrapKey().map(ResourceKey::identifier).map(Identifier::toString).orElse("NOT REFERENCED"))
+			);
 	}
 
 	public boolean is(Holder<Biome> biome) {
