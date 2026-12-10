@@ -34,7 +34,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -159,7 +159,7 @@ public class BrazierBlock extends BaseEntityBlock {
 					ItemAccess access = ItemAccess.forPlayerInteraction(player, hand);
 					ResourceHandler<FluidResource> handler = access.oneByOne().getCapability(Capabilities.Fluid.ITEM);
 					try (Transaction tx = Transaction.openRoot()) {
-						if (handler != null && handler.extract(handler.getResource(0), FluidType.BUCKET_VOLUME, tx) == FluidType.BUCKET_VOLUME) {
+						if (handler != null && handler.extract(handler.getResource(0), FluidInstance.BUCKET_VOLUME, tx) == FluidInstance.BUCKET_VOLUME) {
 							level.setBlock(pos, state.setValue(LIGHT, BrazierLight.OFF), 11);
 							level.setBlock(pos.below(), level.getBlockState(pos.below()).setValue(LIGHT, BrazierLight.OFF), 11);
 							level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS);
