@@ -106,7 +106,7 @@ public class TFDensityFunctionGenerator {
             biomedLandscape,
             DensityFunctions.mul(
                 rawNoiseDensity,
-                DensityFunctions.interpolated(
+                DensityFunctions.linearUpscale(
                     DensityFunctions.max(
                         DensityFunctions.zero(),
                         ambientTerrainNoise
@@ -142,7 +142,7 @@ public class TFDensityFunctionGenerator {
         );
 
         DensityFunction finalDensity = DensityFunctions.add(
-                DensityFunctions.interpolated(skyIslandNoise, 4, 4).clamp(0, 2).sqrt(),
+                DensityFunctions.linearUpscale(skyIslandNoise, 4, 4).clamp(0, 2).sqrt(),
             biomeDensity
         );
 

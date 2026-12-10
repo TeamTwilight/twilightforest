@@ -49,7 +49,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 	protected final void charmRecipe(HolderGetter<Item> getter, String name, DeferredItem<? extends Item> result, DeferredItem<? extends Item> item) {
 		ShapelessRecipeBuilder.shapeless(getter, RecipeCategory.TOOLS, result)
 			.requires(item, 4)
-			.unlockedBy("has_item", has(item))
+			.unlockedBy("has_item", has(item.get()))
 			.save(this.output, this.createKey(name));
 	}
 

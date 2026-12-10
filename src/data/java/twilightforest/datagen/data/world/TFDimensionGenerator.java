@@ -100,7 +100,6 @@ public class TFDimensionGenerator {
 
         return new NoiseGeneratorSettings(
             tfNoise,
-            Blocks.STONE.defaultBlockState(),
             skylight ? Blocks.AIR.defaultBlockState() : Blocks.WATER.defaultBlockState(),
             new NoiseRouter(
                     DensityFunctions.zero(),
