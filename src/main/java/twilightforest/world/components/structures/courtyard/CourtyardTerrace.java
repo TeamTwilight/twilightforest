@@ -42,9 +42,8 @@ public class CourtyardTerrace extends TwilightTemplateStructurePiece implements 
 		return TerrainAdjustment.BEARD_BOX;
 	}
 
-	@SuppressWarnings("removal")
 	@Override
-	public int getGroundLevelDelta() {
+	public int getBeardifierGroundLevelDelta() {
 		return 3;
 	}
 }

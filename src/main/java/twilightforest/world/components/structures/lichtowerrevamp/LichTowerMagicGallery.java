@@ -65,9 +65,8 @@ public class LichTowerMagicGallery extends TwilightJigsawPiece implements PieceB
 		return TerrainAdjustment.NONE;
 	}
 
-	@SuppressWarnings("removal")
 	@Override
-	public int getGroundLevelDelta() {
+	public int getBeardifierGroundLevelDelta() {
 		return 0;
 	}
 

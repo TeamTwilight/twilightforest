@@ -29,7 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.beanification.connector.fml.RequiresDist;
@@ -124,8 +124,8 @@ public class ClientGameEvents {
 	/**
 	 * Stop the game from rendering the mount health for unfriendly creatures
 	 */
-	private void removeHostileMountHealth(RenderGuiLayerEvent.Pre event) {
-		if (VanillaGuiLayers.VEHICLE_HEALTH == event.getName()) {
+	private void removeHostileMountHealth(RenderHudLayerEvent.Pre event) {
+		if (VanillaHudLayers.VEHICLE_HEALTH == event.getName()) {
 			if (HostileMountEvents.isRidingUnfriendly(Objects.requireNonNull(Minecraft.getInstance().player))) {
 				event.setCanceled(true);
 			}
@@ -321,7 +321,7 @@ public class ClientGameEvents {
 		});
 	}
 
-	private void renderCustomBossbars(CustomizeGuiOverlayEvent.BossEventProgress event) {
+	private void renderCustomBossbars(CustomizeHudOverlayEvent.BossEventProgress event) {
 		if (event.getBossEvent() instanceof ClientTFBossBar bossEvent) {
 			event.setCanceled(true);
 			bossEvent.renderBossBar(event.getGuiGraphics(), event.getX(), event.getY());

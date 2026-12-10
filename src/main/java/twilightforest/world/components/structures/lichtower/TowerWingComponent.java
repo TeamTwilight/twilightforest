@@ -1884,7 +1884,7 @@ public class TowerWingComponent extends TFStructureComponentOld {
 	}
 
 	@Override
-	public int getGroundLevelDelta() {
+	public int getBeardifierGroundLevelDelta() {
 		return 1;
 	}
 }

@@ -169,16 +169,15 @@ public class LichYardBox extends StructurePiece implements PieceBeardifierModifi
 		return this.doDirtMotley ? TerrainAdjustment.BEARD_BOX : TerrainAdjustment.NONE;
 	}
 
-	@SuppressWarnings("removal")
 	@Override
-	public int getGroundLevelDelta() {
+	public int getBeardifierGroundLevelDelta() {
 		return 0;
 	}
 
 	public static void beginYard(LichTowerFoyer foyerPiece, Structure.GenerationContext context, StructurePiecesBuilder pieces) {
 		WorldgenRandom random = context.random();
 		StructureTemplateManager structureManager = context.structureTemplateManager();
-		int ySurface = foyerPiece.getBoundingBox().minY() + foyerPiece.getGroundLevelDelta();
+		int ySurface = foyerPiece.getBoundingBox().minY() + foyerPiece.getBeardifierGroundLevelDelta();
 
 		JigsawRecord path = foyerPiece.matchSpareJigsaws(r -> "twilightforest:lich_tower/path".equals(r.target())).getFirst();
 		if (path == null)
@@ -209,7 +208,7 @@ public class LichYardBox extends StructurePiece implements PieceBeardifierModifi
 	}
 
 	private static void generateYard(LichTowerFoyer foyerPiece, StructurePiecesBuilder pieces, BlockPos nearVestibule, BlockPos nearFence, WorldgenRandom random, Direction dirFromVestibule, Structure.GenerationContext context) {
-		int ySurface = foyerPiece.getBoundingBox().minY() + foyerPiece.getGroundLevelDelta();
+		int ySurface = foyerPiece.getBoundingBox().minY() + foyerPiece.getBeardifierGroundLevelDelta();
 		List<LichYardBox> paths = new ArrayList<>(); // Add all pieces to a list instead of immediately adding children, so that paths can generate before graves check for overlap
 
 		// First path, from the vestibule

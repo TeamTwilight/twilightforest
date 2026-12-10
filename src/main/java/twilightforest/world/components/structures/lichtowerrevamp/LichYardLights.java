@@ -71,9 +71,8 @@ public class LichYardLights extends StructurePiece implements PieceBeardifierMod
 		return TerrainAdjustment.NONE;
 	}
 
-	@SuppressWarnings("removal")
 	@Override
-	public int getGroundLevelDelta() {
+	public int getBeardifierGroundLevelDelta() {
 		return 0;
 	}
 }

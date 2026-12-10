@@ -590,9 +590,8 @@ public abstract class TFStructureComponentOld extends TFStructureComponent imple
 		return TerrainAdjustment.NONE;
 	}
 
-	@SuppressWarnings("removal")
 	@Override
-	public int getGroundLevelDelta() {
+	public int getBeardifierGroundLevelDelta() {
 		return 0;
 	}
 }

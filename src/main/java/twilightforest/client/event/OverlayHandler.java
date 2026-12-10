@@ -17,8 +17,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.connector.fml.RequiresDist;
 import twilightforest.TwilightForestMod;
@@ -49,8 +49,8 @@ public class OverlayHandler {
 	@RequiresDist(Dist.CLIENT)
 	private static QuestingRamCurrentContext questingRamCurrentContext;
 
-	protected static void registerOverlays(RegisterGuiLayersEvent event) {
-		event.registerAbove(VanillaGuiLayers.CROSSHAIR, TwilightForestMod.prefix("quest_ram_indicator"), graphics -> {
+	protected static void registerOverlays(RegisterHudLayersEvent event) {
+		event.registerAbove(VanillaHudLayers.CROSSHAIR, TwilightForestMod.prefix("quest_ram_indicator"), graphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			Gui gui = minecraft.gui;
@@ -58,7 +58,7 @@ public class OverlayHandler {
 				renderIndicator(minecraft, graphics, gui, player, graphics.guiWidth(), graphics.guiHeight());
 			}
 		});
-		event.registerAbove(VanillaGuiLayers.VEHICLE_HEALTH, TwilightForestMod.prefix("hostile_mount_hunger_bar"), graphics -> {
+		event.registerAbove(VanillaHudLayers.VEHICLE_HEALTH, TwilightForestMod.prefix("hostile_mount_hunger_bar"), graphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			Gui gui = minecraft.gui;
@@ -77,7 +77,7 @@ public class OverlayHandler {
 			}
 		});
 
-		event.registerAbove(VanillaGuiLayers.ARMOR_LEVEL, TwilightForestMod.prefix("fortification_shield_count"), graphics -> {
+		event.registerAbove(VanillaHudLayers.ARMOR_LEVEL, TwilightForestMod.prefix("fortification_shield_count"), graphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			Gui gui = minecraft.gui;

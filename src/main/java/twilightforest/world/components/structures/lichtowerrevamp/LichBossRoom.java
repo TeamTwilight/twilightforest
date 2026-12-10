@@ -142,9 +142,8 @@ public final class LichBossRoom extends TwilightJigsawPiece implements PieceBear
 		return TerrainAdjustment.NONE;
 	}
 
-	@SuppressWarnings("removal")
 	@Override
-	public int getGroundLevelDelta() {
+	public int getBeardifierGroundLevelDelta() {
 		return 0;
 	}
 }
