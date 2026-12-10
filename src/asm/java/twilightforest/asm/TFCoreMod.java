@@ -7,7 +7,7 @@ import twilightforest.asm.transformers.block.UnrestrainedFrictionTransformer;
 import twilightforest.asm.transformers.carver.CustomWorldCarverTransformer;
 import twilightforest.asm.transformers.chunk.ChunkBlanketingTransformer;
 import twilightforest.asm.transformers.cloud.PrecipitationAtTransformer;
-import twilightforest.asm.transformers.conquered.StructureStartLoadStaticTransformer;
+import twilightforest.asm.transformers.conquered.StructureStartLoadTransformer;
 import twilightforest.asm.transformers.entity.PathFinderUnrestrainedByLeashTransformer;
 import twilightforest.asm.transformers.entity.ResetStuckUnrestrainedTransformer;
 import twilightforest.asm.transformers.entity.UnrestrainedBlockSpeedAndJumpFactorTransformer;
@@ -44,7 +44,7 @@ public class TFCoreMod implements ClassProcessorProvider {
 		collector.add(new PrecipitationAtTransformer());
 
 		// conquered
-		collector.add(new StructureStartLoadStaticTransformer());
+		collector.add(new StructureStartLoadTransformer());
 
 		// entity
 		collector.add(new WaterWalkTransformer());

@@ -12,13 +12,13 @@ import twilightforest.asm.ASMUtil;
 import java.util.Set;
 
 /**
- * {@link twilightforest.asmhooks.WorldgenHooks#loadStaticStart}
+ * {@link twilightforest.asmhooks.WorldgenHooks#loadStart}
  */
-public class StructureStartLoadStaticTransformer extends SimpleMethodProcessor {
+public class StructureStartLoadTransformer extends SimpleMethodProcessor {
 
 	@Override
 	public ProcessorName name() {
-		return ASMUtil.named("structure_start_load_static");
+		return ASMUtil.named("structure_start_load");
 	}
 
 	@Override
@@ -32,12 +32,12 @@ public class StructureStartLoadStaticTransformer extends SimpleMethodProcessor {
 		).findFirst().ifPresent(target -> node.instructions.insert(
 			target,
 			ASMUtil.listOf(
-				new VarInsnNode(Opcodes.ALOAD, 10),
-				new VarInsnNode(Opcodes.ALOAD, 1),
+				new VarInsnNode(Opcodes.ALOAD, 8), // PiecesContainer local
+				new VarInsnNode(Opcodes.ALOAD, 1), // CompoundTag argument
 				new MethodInsnNode(
 					Opcodes.INVOKESTATIC,
 					"twilightforest/asmhooks/WorldgenHooks",
-					"loadStaticStart",
+					"loadStart",
 					"(Lnet/minecraft/world/level/levelgen/structure/StructureStart;Lnet/minecraft/world/level/levelgen/structure/pieces/PiecesContainer;Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/level/levelgen/structure/StructureStart;"
 				)
 			)
@@ -48,8 +48,8 @@ public class StructureStartLoadStaticTransformer extends SimpleMethodProcessor {
 	public Set<Target> targets() {
 		return Set.of(new Target(
 			"net.minecraft.world.level.levelgen.structure.StructureStart",
-			"loadStaticStart",
-			"(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePieceSerializationContext;Lnet/minecraft/nbt/CompoundTag;J)Lnet/minecraft/world/level/levelgen/structure/StructureStart;"
+			"load",
+			"(Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePieceSerializationContext;Lnet/minecraft/nbt/CompoundTag;JLnet/minecraft/world/level/levelgen/structure/Structure;)Lnet/minecraft/world/level/levelgen/structure/StructureStart;"
 		));
 	}
 

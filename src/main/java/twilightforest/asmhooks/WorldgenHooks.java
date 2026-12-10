@@ -20,6 +20,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import org.jspecify.annotations.Nullable;
+import twilightforest.asm.transformers.conquered.StructureStartLoadTransformer;
 import twilightforest.init.custom.ChunkBlanketProcessors;
 import twilightforest.world.components.carver.BlockAwareCarver;
 import twilightforest.world.components.carver.TFCarverBlockOutput;
@@ -68,13 +69,13 @@ public class WorldgenHooks {
 	}
 
 	/**
-	 * {@link twilightforest.asm.transformers.conquered.StructureStartLoadStaticTransformer}<p/>
+	 * {@link StructureStartLoadTransformer}<p/>
 	 *
 	 * Injection Point:<br/>
-	 * {@link net.minecraft.world.level.levelgen.structure.StructureStart#loadStaticStart(StructurePieceSerializationContext, CompoundTag, long)}<br/>
+	 * {@link net.minecraft.world.level.levelgen.structure.StructureStart#load(StructurePieceSerializationContext, CompoundTag, long, Structure)}<br/>
 	 * Targets: {@link net.minecraft.world.level.levelgen.structure.StructureStart#StructureStart(Structure, ChunkPos, int, PiecesContainer)}
 	 */
-	public static StructureStart loadStaticStart(StructureStart start, PiecesContainer piecesContainer, CompoundTag nbt) {
+	public static StructureStart loadStart(StructureStart start, PiecesContainer piecesContainer, CompoundTag nbt) {
 		if (start.getStructure() instanceof CustomStructureData s)
 			return s.forDeserialization(start.getStructure(), start.getChunkPos(), start.getReferences(), piecesContainer, nbt);
 		return start;
