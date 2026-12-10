@@ -1,12 +1,14 @@
 package twilightforest.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.textures.AddressMode;
+import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuSampler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.texture.ReloadableTexture;
-import net.minecraft.client.renderer.texture.TextureContents;
-import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -15,6 +17,7 @@ import twilightforest.client.model.TFModelLayers;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Path;
 import java.util.Optional;
 
 public class TextureGeneratorReloadListener implements ResourceManagerReloadListener {
@@ -31,7 +34,7 @@ public class TextureGeneratorReloadListener implements ResourceManagerReloadList
 		TextureManager textureManager = Minecraft.getInstance().getTextureManager();
 		for (ModelLayerLocation boat : TFModelLayers.getChestBoats()) {
 			Identifier location = getTextureLocation(boat);
-			textureManager.registerAndLoad(location, new ChestBoatTexture(location));
+			textureManager.registerProvider(location, new ChestBoatTextureProvider());
 		}
 		registered = true;
 	}
@@ -73,15 +76,11 @@ public class TextureGeneratorReloadListener implements ResourceManagerReloadList
 		return tfImage;
 	}
 
-	private class ChestBoatTexture extends ReloadableTexture {
-
-		public ChestBoatTexture(Identifier resourceId) {
-			super(resourceId);
-		}
+	private class ChestBoatTextureProvider implements TextureProvider<TextureContents, TextureResources> {
 
 		@Override
-		public TextureContents loadContents(ResourceManager resourceManager) throws IOException {
-			TextureContents tfContents = TextureContents.load(resourceManager, resourceId());
+		public TextureContents prepareState(ResourceManager resourceManager, Identifier identifier) throws IOException {
+			TextureContents tfContents = TextureContents.load(resourceManager, identifier);
 			Optional<Resource> vanillaResource = resourceManager.getResource(vanillaChestBoat);
 			if (vanillaResource.isEmpty())
 				return tfContents;
@@ -97,6 +96,31 @@ public class TextureGeneratorReloadListener implements ResourceManagerReloadList
 			try (vanillaImage) {
 				return new TextureContents(generate(tfContents.image(), vanillaImage), tfContents.metadata());
 			}
+		}
+
+		// Everything below is a [VanillaCopy] from TextureProvider2d
+
+		@Override
+		public TextureResources createTexture(TextureContents textureContents, Identifier identifier) {
+			AddressMode addressMode = textureContents.clamp() ? AddressMode.CLAMP_TO_EDGE : AddressMode.REPEAT;
+			FilterMode minMag = textureContents.blur() ? FilterMode.LINEAR : FilterMode.NEAREST;
+			GpuSampler sampler = RenderSystem.getSamplerCache().getSampler(addressMode, addressMode, minMag, minMag, false);
+			return TextureResources.from2dImage(identifier::toString, textureContents.image(), sampler);
+		}
+
+		@Override
+		public TextureContents missingState() {
+			return TextureContents.createMissing();
+		}
+
+		@Override
+		public void dumpContents(Identifier identifier, Path outputDirectory, TextureResources texture) {
+			texture.dumpContents(identifier, outputDirectory);
+		}
+
+		@Override
+		public void releaseTexture(TextureResources texture) {
+			texture.close();
 		}
 	}
 }
