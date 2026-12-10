@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.minecraft.world.level.storage.loot.LootTable;
+import org.jspecify.annotations.Nullable;
 import twilightforest.init.TFStructureTypes;
 import twilightforest.util.features.FeatureLogic;
 import twilightforest.world.components.structures.TreeGrowerStartable;
@@ -159,14 +160,14 @@ public class HollowTreeStructure extends Structure implements DecorationClearanc
 	}
 
 	@Override
-	public StructureStart generateFromSapling(RegistryAccess registryAccess, ChunkGenerator generator, BiomeSource biomeSource, RandomState randomState, StructureTemplateManager templateManager, long seed, BlockPos blockPos, LevelHeightAccessor heightAccessor) {
+	public @Nullable StructureStart generateFromSapling(RegistryAccess registryAccess, ChunkGenerator generator, BiomeSource biomeSource, RandomState randomState, StructureTemplateManager templateManager, long seed, BlockPos blockPos, LevelHeightAccessor heightAccessor) {
 		ChunkPos chunkPos = ChunkPos.containing(blockPos);
 		RandomSource random = RandomSource.create(seed + chunkPos.x() * 25117L + chunkPos.z() * 151121L);
 
 		int height = Math.min(this.height.sample(random) + blockPos.getY(), heightAccessor.getMaxY()) - blockPos.getY();
 
 		if (height < 16)
-			return StructureStart.INVALID_START;
+			return null;
 
 		int radius = this.radius.sample(random);
 
@@ -180,8 +181,7 @@ public class HollowTreeStructure extends Structure implements DecorationClearanc
 		});
 
 		StructurePiecesBuilder structurepiecesbuilder = stub.getPiecesBuilder();
-		StructureStart structurestart = new StructureStart(this, chunkPos, 0, structurepiecesbuilder.build());
-		return structurestart.isValid() ? structurestart : StructureStart.INVALID_START;
+		return new StructureStart(this, chunkPos, 0, structurepiecesbuilder.build());
 	}
 
 	@Override

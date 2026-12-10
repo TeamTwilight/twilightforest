@@ -9,11 +9,12 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import org.jspecify.annotations.Nullable;
 
 public interface TreeGrowerStartable {
 	boolean checkSaplingClearance(ServerLevel level, BlockPos pos);
 
-	StructureStart generateFromSapling(
+	@Nullable StructureStart generateFromSapling(
 		RegistryAccess registryAccess,
 		ChunkGenerator generator,
 		BiomeSource biomeSource,

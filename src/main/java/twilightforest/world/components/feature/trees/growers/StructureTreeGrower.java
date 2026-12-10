@@ -33,7 +33,7 @@ public class StructureTreeGrower extends TreeGrower {
 
 		StructureStart structurestart = treeGrowerStartable.generateFromSapling(level.registryAccess(), generator, generator.getBiomeSource(), level.getChunkSource().randomState(), level.getStructureTemplateManager(), level.getSeed(), pos, level);
 
-		if (!structurestart.isValid())
+		if (structurestart == null)
 			return false;
 
 		BoundingBox boundingbox = structurestart.getBoundingBox();

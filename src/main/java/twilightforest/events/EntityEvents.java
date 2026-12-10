@@ -397,10 +397,6 @@ public class EntityEvents {
 
 		for (StructureStart start : structureStarts) {
 			if (start.getStructure() instanceof ControlledSpawns landmark) {
-
-				if (!start.isValid())
-					continue;
-
 				if (classification != MobCategory.MONSTER) {
 					landmark.getSpawnableList(classification)
 						.unwrap()

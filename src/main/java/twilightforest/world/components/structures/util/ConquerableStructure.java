@@ -15,6 +15,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
+import org.jspecify.annotations.Nullable;
 import twilightforest.world.components.structures.start.TFStructureStart;
 
 import java.util.Optional;
@@ -32,16 +33,14 @@ public abstract class ConquerableStructure extends LandmarkStructure implements 
 
 	// [VANILLA COPY] Structure.generate
 	//  StructureStart construction swapped for TFStructureStart construction
-	public StructureStart generateCustom(RegistryAccess registryAccess, ChunkGenerator chunkGen, BiomeSource biomeSource, Climate.Sampler climateSampler, RandomState randomState, StructureTemplateManager templateManager, long pseed, ChunkPos chunkPos, int references, LevelHeightAccessor heightAccessor, Predicate<Holder<Biome>> isValidBiome) {
+	public @Nullable StructureStart generateCustom(RegistryAccess registryAccess, ChunkGenerator chunkGen, BiomeSource biomeSource, Climate.Sampler climateSampler, RandomState randomState, StructureTemplateManager templateManager, long pseed, ChunkPos chunkPos, int references, LevelHeightAccessor heightAccessor, Predicate<Holder<Biome>> isValidBiome) {
 		GenerationContext structure$generationcontext = new GenerationContext(registryAccess, chunkGen, biomeSource, climateSampler, randomState, templateManager, pseed, chunkPos, heightAccessor, isValidBiome);
 		Optional<GenerationStub> optional = this.findValidGenerationPoint(structure$generationcontext);
 		if (optional.isPresent()) {
-			StructureStart structurestart = this.createStart(chunkPos, references, optional.get());
-			if (structurestart.isValid())
-				return structurestart;
+			return this.createStart(chunkPos, references, optional.get());
 		}
 
-		return StructureStart.INVALID_START;
+		return null;
 	}
 
 	protected StructureStart createStart(ChunkPos chunkPos, int reference, GenerationStub generationStub) {
