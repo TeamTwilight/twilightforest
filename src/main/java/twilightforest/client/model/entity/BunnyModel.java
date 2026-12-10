@@ -6,18 +6,31 @@
 
 package twilightforest.client.model.entity;
 
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.QuadrupedModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import twilightforest.client.state.entity.DwarfRabbitRenderState;
 
-import java.util.Set;
+import java.util.Map;
 
 public class BunnyModel extends QuadrupedModel<DwarfRabbitRenderState> {
-
-	public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(true, 8.5F, 0.0F, Set.of("head"));
+	public static final MeshTransformer BABY_TRANSFORMER = meshDefinition -> {
+		MeshDefinition babyMesh = new MeshDefinition();
+		for (Map.Entry<String, PartDefinition> entry : meshDefinition.getRoot().getChildren()) {
+			String name = entry.getKey();
+			PartDefinition part = entry.getValue();
+			babyMesh.getRoot().addOrReplaceChild(
+				name,
+				part.transformed(
+					name.equals("head")
+						? p -> p.translated(0.0F, 8.5F, 0.0F).scaled(0.75F)
+						: p -> p.translated(0.0F, 24.0F, 0.0F).scaled(0.5F)
+				)
+			);
+		}
+		return babyMesh;
+	};
 
 	public BunnyModel(ModelPart root) {
 		super(root);

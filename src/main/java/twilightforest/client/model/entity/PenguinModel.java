@@ -6,7 +6,6 @@
 
 package twilightforest.client.model.entity;
 
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -14,10 +13,18 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 import twilightforest.client.state.entity.BirdRenderState;
 
-import java.util.Set;
+import java.util.Map;
 
 public class PenguinModel extends EntityModel<BirdRenderState> {
-	public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(Set.of());
+	public static final MeshTransformer BABY_TRANSFORMER = meshDefinition -> {
+		MeshDefinition babyMesh = new MeshDefinition();
+		for (Map.Entry<String, PartDefinition> entry : meshDefinition.getRoot().getChildren()) {
+			String name = entry.getKey();
+			PartDefinition part = entry.getValue();
+			babyMesh.getRoot().addOrReplaceChild(name, part.transformed(p -> p.translated(0.0F, 24.0F, 0.0F).scaled(0.5F)));
+		}
+		return babyMesh;
+	};
 
 	public final ModelPart head;
 	public final ModelPart rightWing;

@@ -5,7 +5,25 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
+import java.util.Map;
+
 public class BoarModel extends PigModel {
+	public static final MeshTransformer BABY_TRANSFORMER = meshDefinition -> {
+		MeshDefinition babyMesh = new MeshDefinition();
+		for (Map.Entry<String, PartDefinition> entry : meshDefinition.getRoot().getChildren()) {
+			String name = entry.getKey();
+			PartDefinition part = entry.getValue();
+			babyMesh.getRoot().addOrReplaceChild(
+				name,
+				part.transformed(
+					name.equals("head")
+						? p -> p.translated(0.0F, 4.0F, 4.0F)
+						: p -> p.translated(0.0F, 24.0F, 0.0F).scaled(0.5F)
+				)
+			);
+		}
+		return babyMesh;
+	};
 
 	public BoarModel(ModelPart root) {
 		super(root);

@@ -2,9 +2,9 @@ package twilightforest.client.event;
 
 import com.google.common.reflect.TypeToken;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.ArmorStandModelTransformer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.animal.pig.PigModel;
 import net.minecraft.client.model.animal.sheep.SheepFurModel;
 import net.minecraft.client.model.animal.wolf.AdultWolfModel;
 import net.minecraft.client.model.geom.LayerDefinitions;
@@ -185,7 +185,7 @@ public class ClientRegistrationEvents {
 		event.registerLayerDefinition(TFModelLayers.BIGHORN_SHEEP_BABY_WOOL, () -> SheepFurModel.createFurLayer().apply(BighornModel.BABY_TRANSFORMER));
 		event.registerLayerDefinition(TFModelLayers.BLOCKCHAIN_GOBLIN, BlockChainGoblinModel::create);
 		event.registerLayerDefinition(TFModelLayers.BOAR, BoarModel::create);
-		event.registerLayerDefinition(TFModelLayers.BOAR_BABY, () -> BoarModel.create().apply(PigModel.BABY_TRANSFORMER));
+		event.registerLayerDefinition(TFModelLayers.BOAR_BABY, () -> BoarModel.create().apply(BoarModel.BABY_TRANSFORMER));
 		event.registerLayerDefinition(TFModelLayers.BUNNY, BunnyModel::create);
 		event.registerLayerDefinition(TFModelLayers.BUNNY_BABY, () -> BunnyModel.create().apply(BunnyModel.BABY_TRANSFORMER));
 		event.registerLayerDefinition(TFModelLayers.CARMINITE_BROODLING, SpiderModel::createSpiderBodyLayer);
@@ -240,7 +240,7 @@ public class ClientRegistrationEvents {
 		event.registerLayerDefinition(TFModelLayers.RISING_ZOMBIE, () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64));
 		event.registerLayerDefinition(TFModelLayers.ROVING_CUBE, CubeOfAnnihilationModel::create);
 		event.registerLayerDefinition(TFModelLayers.SKELETON_DRUID, SkeletonDruidModel::create);
-		event.registerLayerDefinition(TFModelLayers.SKELETON_DRUID_BABY, () -> SkeletonDruidModel.create().apply(HumanoidModel.BABY_TRANSFORMER));
+		event.registerLayerDefinition(TFModelLayers.SKELETON_DRUID_BABY, () -> SkeletonDruidModel.create().apply(ArmorStandModelTransformer.ARMOR_STAND_SMALL_ARMOR));
 		event.registerLayerDefinition(TFModelLayers.SLIME_BEETLE, SlimeBeetleModel::create);
 		event.registerLayerDefinition(TFModelLayers.SLIME_BEETLE_TAIL, SlimeBeetleModel::create);
 		event.registerLayerDefinition(TFModelLayers.SNOW_QUEEN, SnowQueenModel::create);
