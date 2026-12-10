@@ -2,6 +2,7 @@ package twilightforest.world.components.placements;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
@@ -20,6 +21,11 @@ public class ChunkCenterModifier implements PlacementModifier {
 	@Override
 	public void modify(PlacementContext placementContext, RandomSource randomSource, BlockPos blockPos, Consumer<BlockPos> consumer) {
 		consumer.accept(new BlockPos((blockPos.getX() & 0xfffffff0) + 8, blockPos.getY(), (blockPos.getZ() & 0xfffffff0) + 8));
+	}
+
+	@Override
+	public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> inclusiveRange) {
+		return inclusiveRange;
 	}
 
 	@Override
