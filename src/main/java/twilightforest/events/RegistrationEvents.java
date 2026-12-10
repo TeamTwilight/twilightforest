@@ -485,7 +485,7 @@ public class RegistrationEvents {
 	}
 
 	private void registerCommands(RegisterCommandsEvent event) {
-		this.tfCommand.register(event.getDispatcher(), event.getBuildContext());
+		this.tfCommand.register(event.getDispatcher());
 	}
 
 	private void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {

@@ -44,7 +44,7 @@ public class ChunkBlanketingModifier implements PlacementModifier {
 
 	@Override
 	public void modify(PlacementContext placementContext, RandomSource randomSource, BlockPos blockPos, Consumer<BlockPos> consumer) {
-		WorldGenLevel level = placementContext.getLevel();
+		WorldGenLevel level = placementContext.level();
 		ChunkAccess chunk = level.getChunk(blockPos);
 
 		int chunkOriginX = chunk.getPos().getMinBlockX();

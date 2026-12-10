@@ -19,6 +19,7 @@ import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.entity.*;
@@ -112,7 +113,7 @@ public class ClientRegistrationEvents {
 
 		bus.addListener(ColorHandler::registerBlockColors);
 
-		bus.addListener(RegisterRenderPipelinesEvent.class, event -> event.registerPipeline(TFRenderPipelines.AURORA));
+		bus.addListener(RegisterRenderPipelinesEvent.class, event -> event.registerStaticPipeline(TFRenderPipelines.AURORA, RenderPassLayouts.COLOR_DEPTH));
 
 		bus.addListener(OverlayHandler::registerOverlays);
 

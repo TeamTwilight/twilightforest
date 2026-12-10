@@ -6,7 +6,6 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -60,7 +59,7 @@ public class TFCommand {
 	@Autowired
 	private TFTeleportCommand tfTeleportCommand;
 
-	public void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
+	public void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> structureBranch = Commands.literal("structure_util")
 			.then(displayPiecesCommand.register())
 			.then(clearDisplayCommand.register())
@@ -78,7 +77,7 @@ public class TFCommand {
 			.then(infoCommand.register())
 			.then(mapBiomesCommand.register())
 			.then(shieldCommand.register())
-			.then(spawnerCommand.register(buildContext))
+			.then(spawnerCommand.register())
 			.then(travellersGearCommand.register())
 			.then(structureBranch);
 		LiteralCommandNode<CommandSourceStack> node = dispatcher.register(builder);
