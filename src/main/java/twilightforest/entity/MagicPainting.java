@@ -178,11 +178,6 @@ public class MagicPainting extends HangingEntity {
 	}
 
 	@Override
-	public void lerpPositionAndRotationStep(int stepsToTarget, double x, double y, double z, double targetYRot, double targetXRot) {
-		this.setPos(x, y, z);
-	}
-
-	@Override
 	public Vec3 trackingPosition() {
 		return Vec3.atLowerCornerOf(this.pos);
 	}
