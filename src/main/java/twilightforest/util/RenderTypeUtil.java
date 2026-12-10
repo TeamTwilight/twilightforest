@@ -1,6 +1,7 @@
 package twilightforest.util;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -21,8 +22,7 @@ public class RenderTypeUtil {
 		return Util.memoize(
 			texture -> RenderType.create(
 				"weather",
-				RenderSetup.builder(RenderPipelines.WEATHER)
-					.setOitPipelines(RenderPipelines.OIT_WEATHER)
+				RenderSetup.builder(oitStage -> RenderPipelines.particle(new RenderPipelines.ParticleParameters(ParticleRenderPipelineVariant.WEATHER, oitStage)))
 					.withTexture("Sampler0", texture)
 					.useLightmap()
 					.setOutline(RenderSetup.OutlineProperty.NONE)
