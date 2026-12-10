@@ -99,7 +99,6 @@ public class LangGenerator extends TFLangProvider {
 		this.addCommand("teleport.dimension_missing", "The Twilight Forest dimension is unavailable.");
 		this.addCommand("teleport.success", "Teleported to The Twilight Forest at %s %s %s");
 
-		this.addCommand("invalid_modifier", "%s is not a valid Traveller's Gear Modifier");
 		this.addCommand("not_travellers_gear", "You are not holding a piece of Traveller's Gear");
 		this.addCommand("too_many_modifiers", "This piece of Traveller's Gear already has the maximum amount of modifiers");
 		this.addCommand("no_modifier", "%s is not applied to this piece of Traveller's Gear");

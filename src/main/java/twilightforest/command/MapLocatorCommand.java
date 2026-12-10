@@ -34,10 +34,6 @@ import java.util.Collections;
 @tamaized.beanification.Component
 public class MapLocatorCommand {
 
-	// [vanillacopy] LocateCommand.java
-	private final DynamicCommandExceptionType ERROR_STRUCTURE_INVALID = new DynamicCommandExceptionType(
-		info -> Component.translatableEscape("commands.locate.structure.invalid", info)
-	);
 	private final DynamicCommandExceptionType ERROR_STRUCTURE_NOT_FOUND = new DynamicCommandExceptionType(
 		info -> Component.translatableEscape("commands.locate.structure.not_found", info)
 	);
@@ -54,11 +50,11 @@ public class MapLocatorCommand {
 	}
 
 	private int run(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> players, boolean skipKnownStructures) throws CommandSyntaxException {
-		var structure = ResourceOrTagArgument.getResourceOrTag(context, "structure", Registries.STRUCTURE, ERROR_STRUCTURE_INVALID);
+		var structure = ResourceOrTagArgument.getResourceOrTag(context, "structure", Registries.STRUCTURE);
 		CommandSourceStack source = context.getSource();
 
 		Registry<Structure> registry = source.getLevel().registryAccess().lookupOrThrow(Registries.STRUCTURE);
-		HolderSet<Structure> holderset = LocateCommand.getHolders(structure, registry).orElseThrow(() -> ERROR_STRUCTURE_INVALID.create(structure.asPrintable()));
+		HolderSet<Structure> holderset = LocateCommand.getHolders(structure, registry);
 		BlockPos blockpos = BlockPos.containing(source.getPosition());
 		ServerLevel serverlevel = source.getLevel();
 		Stopwatch stopwatch = Stopwatch.createStarted(Util.TICKER);
