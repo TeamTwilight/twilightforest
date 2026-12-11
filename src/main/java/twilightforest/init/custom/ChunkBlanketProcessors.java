@@ -55,7 +55,7 @@ public final class ChunkBlanketProcessors {
 			.filter(modifier -> modifier.biomesForApplication().stream().anyMatch(biomesInChunk::contains))
 			.iterator();
 
-		Function<BlockPos, Holder<Biome>> biomeGetter = worldGenRegion::getBiome;
+		Function<BlockPos, Holder<Biome>> biomeGetter = pos -> worldGenRegion.getUncachedBiome(pos.getX(), pos.getY(), pos.getZ());
 
 		while (modifierIterator.hasNext()) {
 			modifierIterator.next().processChunk(worldGenRegion, worldGenRegion.getRandom().fork(), biomeGetter, chunkAccess);

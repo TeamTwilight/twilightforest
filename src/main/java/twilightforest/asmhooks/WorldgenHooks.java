@@ -57,10 +57,10 @@ public class WorldgenHooks {
 	}
 
 	/**
-	 * {@link twilightforest.asm.transformers.chunk.ChunkStatusTaskTransformer}<p/>
+	 * {@link twilightforest.asm.transformers.chunk.ChunkBlanketingTransformer}<p/>
 	 *
 	 * Injection Point:<br/>
-	 * {@link net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator#buildTerrain(ChunkAccess, Blender, RandomState, StructureManager, BiomeManager, WorldGenRegion, Set)}
+	 * {@link net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator#buildTerrain(ChunkAccess, Blender, RandomState, StructureManager, WorldGenRegion, Set, NoiseSettings)}
 	 */
 	public static void chunkBlanketing(ChunkAccess access, @Nullable WorldGenRegion region) {
 		if (region == null)
