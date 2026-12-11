@@ -21,7 +21,7 @@ enumExtensions="META-INF/enumextensions.json"
 [[dependencies.twilightforest]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.4.0.16-beta,)"
+versionRange = "[26.4.0.19-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
