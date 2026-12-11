@@ -26,7 +26,7 @@ import org.joml.Vector3f;
 import org.joml.Vector4f;
 import twilightforest.TFRegistries;
 import twilightforest.TwilightForestMod;
-import twilightforest.client.TwilightForestRenderInfo;
+import twilightforest.client.init.TFCustomEnvironmentEffectRenderers;
 import twilightforest.init.TFDimension;
 import twilightforest.init.TFSounds;
 import twilightforest.init.custom.BiomeLayerStack;
@@ -79,8 +79,8 @@ public class TFDimensionGenerator {
 						.set(EnvironmentAttributes.CLOUD_HEIGHT, 128.0F)
 						.set(EnvironmentAttributes.CLOUD_COLOR, new Vector4f(0.5F, 0.5F, 0.55F, 1.0F))
 						.set(EnvironmentAttributes.CLOUD_FOG_END_DISTANCE, 768.0F)
-                        .set(NeoForgeEnvironmentAttributes.CUSTOM_SKYBOX, TwilightForestRenderInfo.SKY_RENDERER)
-                        .set(NeoForgeEnvironmentAttributes.CUSTOM_WEATHER_EFFECTS, TwilightForestRenderInfo.WEATHER_RENDERER)
+                        .set(NeoForgeEnvironmentAttributes.CUSTOM_SKYBOX, TFCustomEnvironmentEffectRenderers.TWILIGHT_FOREST_SKYBOX.getId())
+                        .set(NeoForgeEnvironmentAttributes.CUSTOM_WEATHER_EFFECTS, TFCustomEnvironmentEffectRenderers.TWILIGHT_FOREST_WEATHER.getId())
                         .build(),
             timelines.getOrThrow(TFTimelineTags.IN_TWILIGHT), //timelines
             Optional.of(clocks.getOrThrow(TFWorldClockGenerator.TWILIGHT_FOREST)) //clock
