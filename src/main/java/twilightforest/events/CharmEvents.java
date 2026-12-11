@@ -97,11 +97,8 @@ public class CharmEvents {
 	}
 
 	private void returnItemsOnRespawn(PlayerEvent.PlayerRespawnEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer serverPlayer))
-			return;
-		if (!event.isEndConquered()) {
-			returnStoredItems(serverPlayer);
-		}
+		if (!event.isEndConquered())
+			returnStoredItems(event.getEntity());
 	}
 
 	private static boolean handleCharmOfLife(Player player) {

@@ -323,10 +323,7 @@ public class ProgressionEvents {
 	 * TFWeatherRenderer.progressionEnforced defaults to true on the client, so it's up to the server (via this listener) to notify true status when the player logs in
 	 */
 	private void syncProgressionGameRuleStatus(PlayerEvent.PlayerLoggedInEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer serverPlayer))
-			return;
-
         boolean progressionEnforced = ServerLifecycleHooks.getCurrentServer().getGameRules().get(TFGameRules.ENFORCED_PROGRESSION_RULE.value());
-		PacketDistributor.sendToPlayer(serverPlayer, new EnforceProgressionStatusPacket(progressionEnforced));
+		PacketDistributor.sendToPlayer(event.getEntity(), new EnforceProgressionStatusPacket(progressionEnforced));
 	}
 }

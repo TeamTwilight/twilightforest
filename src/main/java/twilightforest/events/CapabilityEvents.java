@@ -72,23 +72,19 @@ public class CapabilityEvents {
 	}
 
 	private void spawnInTFIfNecessary(PlayerEvent.PlayerRespawnEvent event) {
-		if (!(event.getEntity() instanceof ServerPlayer serverPlayer))
-			return;
-
-		if (serverPlayer.getRespawnConfig() == null) {
+		ServerPlayer serverPlayer = event.getEntity();
+		if (serverPlayer.getRespawnConfig() == null)
 			newSpawnInTwilightForest(serverPlayer);
-		}
 	}
 
 	/**
 	 * When player logs in, report conflict status, set progression status
 	 */
 	public void playerLogsIn(PlayerEvent.PlayerLoggedInEvent event) {
-		if (event.getEntity().level().isClientSide() || !(event.getEntity() instanceof ServerPlayer player))
-			return;
-		dataFixLegacyBanish(player);
-		if (!player.hasData(TFDataAttachments.BANISHED_TO_TWILIGHT_FOREST))
-			newSpawnInTwilightForest(player);
+		ServerPlayer serverPlayer = event.getEntity();
+		dataFixLegacyBanish(serverPlayer);
+		if (!serverPlayer.hasData(TFDataAttachments.BANISHED_TO_TWILIGHT_FOREST))
+			newSpawnInTwilightForest(serverPlayer);
 	}
 
 	private static void newSpawnInTwilightForest(ServerPlayer player) {
