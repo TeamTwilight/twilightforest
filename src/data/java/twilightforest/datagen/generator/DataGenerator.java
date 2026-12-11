@@ -4,7 +4,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.resources.ResourceKey;
@@ -105,16 +104,12 @@ public class DataGenerator {
 		);
 
 	public void generate(GatherDataEvent.Client event) {
-		net.minecraft.data.DataGenerator generator = event.getGenerator();
-		PackOutput output = event.getGenerator().getPackOutput();
-
 		// World registries
-		DatapackBuiltinEntriesProvider worldProvider = generator.addProvider(
-			true,
+		event.addProvider((output, registries) ->
 			DatapackBuiltinEntriesProvider.forWorldLayer(
 				output,
 				"TF World Registries",
-				event.getWorldLookupProvider(),
+				registries,
 				WORLD_BUILDER,
 				Set.of(
 					"minecraft",
@@ -124,43 +119,41 @@ public class DataGenerator {
 		);
 
 		// Reloadable registries
-		generator.addProvider(
-			true,
+		event.addProvider((output, registries) ->
 			DatapackBuiltinEntriesProvider.forReloadableLayer(
 				output,
 				"TF Reloadable Registries",
-				worldProvider.getRegistryProvider(),
-				event.getReloadableLookupProvider(),
+				registries,
+				event.registries(),
 				RELOADABLE_BUILDER,
 				Set.of(TwilightForestMod.ID)
 			)
 		);
 
 		// Tags
-		generator.addProvider(true, new BannerPatternTagGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new BiomeTagGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new BlockEntityTypeTagGenerator(output, worldProvider.getRegistryProvider()));
-		BlockTagGenerator blockTags = new BlockTagGenerator(output, worldProvider.getRegistryProvider());
-		generator.addProvider(true, blockTags);
-		generator.addProvider(true, new DamageTypeTagGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new DimensionTypeTagGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new EntityTypeTagGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new ItemTagGenerator(output, worldProvider.getRegistryProvider(), blockTags.contentsGetter()));
-		generator.addProvider(true, new PaintingVariantTagGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new StructureTagGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new TimelineTagGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new WoodPaletteTagGenerator(output, worldProvider.getRegistryProvider()));
+		event.addProvider(BannerPatternTagGenerator::new);
+		event.addProvider(BiomeTagGenerator::new);
+		event.addProvider(BlockEntityTypeTagGenerator::new);
+		event.addProvider(BlockTagGenerator::new);
+		event.addProvider(DamageTypeTagGenerator::new);
+		event.addProvider(DimensionTypeTagGenerator::new);
+		event.addProvider(EntityTypeTagGenerator::new);
+		event.addProvider(ItemTagGenerator::new);
+		event.addProvider(PaintingVariantTagGenerator::new);
+		event.addProvider(StructureTagGenerator::new);
+		event.addProvider(TimelineTagGenerator::new);
+		event.addProvider(WoodPaletteTagGenerator::new);
 
 		// Everything else
-		generator.addProvider(true, new DataMapGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new LootModifierGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new QuestGenerator(output));
-		generator.addProvider(true, new RecipePriorityGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new StalactiteGenerator(output));
-		generator.addProvider(true, new CampStructureDefinitionGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new FinalCastleStructureDefinitionGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new LichTowerStructureDefinitionGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new NagaCourtyardStructureDefinitionGenerator(output, worldProvider.getRegistryProvider()));
-		generator.addProvider(true, new TFStructureUpdater("structures", output, event.getResourceManager(PackType.SERVER_DATA)));
+		event.addProvider(DataMapGenerator::new);
+		event.addProvider(LootModifierGenerator::new);
+		event.addProvider(QuestGenerator::new);
+		event.addProvider(RecipePriorityGenerator::new);
+		event.addProvider(StalactiteGenerator::new);
+		event.addProvider(CampStructureDefinitionGenerator::new);
+		event.addProvider(FinalCastleStructureDefinitionGenerator::new);
+		event.addProvider(LichTowerStructureDefinitionGenerator::new);
+		event.addProvider(NagaCourtyardStructureDefinitionGenerator::new);
+		event.addProvider(output -> new TFStructureUpdater("structures", output, event.getResourceManager(PackType.SERVER_DATA)));
 	}
 }

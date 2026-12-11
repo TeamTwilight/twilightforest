@@ -23,7 +23,6 @@ import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.level.storage.loot.providers.number.ints.BinomialDistributionGenerator;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFEntities;
 import twilightforest.init.TFItems;
@@ -649,7 +648,7 @@ public class TFEntityLoot extends EntityLootSubProvider {
 	}
 
 	@Override
-	protected Stream<EntityType<?>> getKnownEntityTypes() {
-		return TFEntities.ENTITY_TYPES.getEntries().stream().map(DeferredHolder::value);
+	protected Stream<Holder.Reference<EntityType<?>>> getKnownEntityTypes() {
+		return TFEntities.ENTITY_TYPES.getEntries().stream().map(holder -> holder);
 	}
 }
