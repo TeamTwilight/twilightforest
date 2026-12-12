@@ -100,7 +100,7 @@ public class DataGenerator {
 			}
 		).add(
 			Registries.CONTEXT_INT_PROVIDER,
-			TFContextIntProviders::bootstrap
+			TFContextIntProviderGenerator::bootstrap
 		);
 
 	public void generate(GatherDataEvent.Client event) {

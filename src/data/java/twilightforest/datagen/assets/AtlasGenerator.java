@@ -23,7 +23,7 @@ import java.util.concurrent.CompletableFuture;
 public class AtlasGenerator extends SpriteSourceProvider {
 
 	public AtlasGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-		super(output, provider, TwilightForestMod.ID);
+		super(output, provider);
 	}
 
 	@Override

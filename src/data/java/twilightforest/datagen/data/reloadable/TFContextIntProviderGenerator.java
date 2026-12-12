@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
-public class TFContextIntProviders {
+public class TFContextIntProviderGenerator {
 
 	public static void bootstrap(BootstrapContext<ContextIntProvider> context) {
 		HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);

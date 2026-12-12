@@ -46,7 +46,7 @@ public abstract class TFLangProvider extends LanguageProvider {
 	private final Map<String, String> data = new TreeMap<>();
 
 	public TFLangProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-		super(output, TwilightForestMod.ID, "en_us");
+		super(output, "en_us");
 		this.output = output;
 		this.registries = registries;
 	}

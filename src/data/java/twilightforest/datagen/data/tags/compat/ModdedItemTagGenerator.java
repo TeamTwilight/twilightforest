@@ -5,7 +5,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.world.item.Item;
-import twilightforest.TwilightForestMod;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFItems;
 import twilightforest.tags.TFItemTags;
@@ -15,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 public class ModdedItemTagGenerator extends TagsProvider<Item> {
 
 	public ModdedItemTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
-		super(output, Registries.ITEM, future, TwilightForestMod.ID);
+		super(output, Registries.ITEM, future);
 	}
 
 	@Override

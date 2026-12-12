@@ -5,7 +5,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.world.level.block.Block;
-import twilightforest.TwilightForestMod;
 import twilightforest.init.TFBlocks;
 import twilightforest.tags.TFBlockTags;
 
@@ -15,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 public class ModdedBlockTagGenerator extends TagsProvider<Block> {
 
 	public ModdedBlockTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
-		super(output, Registries.BLOCK, future, TwilightForestMod.ID);
+		super(output, Registries.BLOCK, future);
 	}
 
 	@Override

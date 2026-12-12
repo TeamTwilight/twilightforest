@@ -13,7 +13,7 @@ import twilightforest.datagen.assets.LangGenerator;
 public abstract class TFSoundProvider extends SoundDefinitionsProvider {
 
 	protected TFSoundProvider(PackOutput output) {
-		super(output, TwilightForestMod.ID);
+		super(output);
 	}
 
 	public void generateNewSoundWithSubtitle(DeferredHolder<SoundEvent, SoundEvent> event, String baseSoundDirectory, int numberOfSounds, String subtitle, float volume, float pitch) {

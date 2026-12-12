@@ -4,7 +4,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.tags.BiomeTags;
-import twilightforest.TwilightForestMod;
 import twilightforest.init.TFBiomes;
 import twilightforest.tags.TFBiomeTags;
 
@@ -14,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 public class BiomeTagGenerator extends BiomeTagsProvider {
 
 	public BiomeTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-		super(output, provider, TwilightForestMod.ID);
+		super(output, provider);
 	}
 
 	@Override
