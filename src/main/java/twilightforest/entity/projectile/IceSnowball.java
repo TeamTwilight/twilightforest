@@ -1,5 +1,6 @@
 package twilightforest.entity.projectile;
 
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -18,6 +19,8 @@ public class IceSnowball extends TFThrowable implements ItemSupplier {
 
 	private static final int DAMAGE = 2;
 
+	private final ItemParticleOption particle = new ItemParticleOption(ParticleTypes.ITEM, Items.SNOWBALL);
+
 	public IceSnowball(EntityType<? extends IceSnowball> type, Level world) {
 		super(type, world);
 	}
@@ -29,7 +32,7 @@ public class IceSnowball extends TFThrowable implements ItemSupplier {
 	@Override
 	public void tick() {
 		super.tick();
-		this.makeTrail(ParticleTypes.ITEM_SNOWBALL, 2);
+		makeTrail(particle, 2);
 	}
 
 	@Override
@@ -48,7 +51,7 @@ public class IceSnowball extends TFThrowable implements ItemSupplier {
 	public void handleEntityEvent(byte id) {
 		if (id == EntityEvent.DEATH) {
 			for (int j = 0; j < 8; ++j) {
-				this.level().addParticle(ParticleTypes.ITEM_SNOWBALL, this.getX(), this.getY(), this.getZ(), 0.0D, 0.0D, 0.0D);
+				level().addParticle(particle, getX(), getY(), getZ(), 0.0D, 0.0D, 0.0D);
 			}
 		} else {
 			super.handleEntityEvent(id);
