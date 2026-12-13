@@ -19,8 +19,6 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import org.jspecify.annotations.Nullable;
-import twilightforest.asm.transformers.chunk.ChunkBlanketingAndCarverReplayTransformer;
-import twilightforest.asm.transformers.conquered.StructureStartLoadTransformer;
 import twilightforest.init.custom.ChunkBlanketProcessors;
 import twilightforest.world.components.carver.DeferredCarvingMask;
 import twilightforest.world.components.chunkgenerators.CustomTerrainBeardifier;
@@ -72,7 +70,7 @@ public class WorldgenHooks {
 	}
 
 	/**
-	 * <p>{@link StructureStartLoadTransformer}</p>
+	 * <p>{@link twilightforest.asm.transformers.conquered.StructureStartLoadTransformer}</p>
 	 *
 	 * <p>
 	 * Injection Point:<br/>
@@ -102,7 +100,7 @@ public class WorldgenHooks {
 	}
 
 	/**
-	 * <p>{@link ChunkBlanketingAndCarverReplayTransformer}</p>
+	 * <p>{@link twilightforest.asm.transformers.chunk.ChunkBlanketingAndCarverReplayTransformer}</p>
 	 *
 	 * <p>
 	 * Injection Point:<br/>
