@@ -1,32 +1,26 @@
 package twilightforest.world.components.carver;
 
-import com.google.common.base.Suppliers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.WorldGenRegion;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.CarverOutput;
 import net.minecraft.world.level.chunk.CarvingMask.Filter;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseChunk;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 import net.minecraft.world.level.levelgen.RandomState;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
-import net.minecraft.world.level.levelgen.blending.Blender;
-import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
+import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
+import net.minecraft.world.level.levelgen.material.rule.RuleEvaluator;
+import net.neoforged.neoforge.common.Tags;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
-import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
@@ -37,41 +31,35 @@ public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
 
 	private final ChunkAccess chunk;
 
-	private final WorldGenerationContext context;
-
 	@Nullable
 	private final Filter filter;
 
 	private final NoiseChunk noiseChunk;
 
-	private final RandomState randomState;
+	private final MaterialRuleContext ruleContext;
+
+	private final Supplier<RuleEvaluator> ruleEvaluator;
 
 	@Nullable
 	private final WorldGenRegion level;
 
-	private final MaterialRule materialRule;
-
 	private final PositionalRandomFactory oreRandom;
 
-	private final Supplier<Function<BlockPos, Holder<Biome>>> biomeGetter;
-
-	public TFCarverBlockOutput(BlockAwareCarver carver, CarverOutput mask, ChunkGenerator generator, ChunkAccess chunk, Blender blender, NoiseChunk noiseChunk, RandomState randomState, BiomeManager biomeManager, @Nullable WorldGenRegion level, MaterialRule materialRule) {
+	public TFCarverBlockOutput(BlockAwareCarver carver, CarverOutput mask, ChunkAccess chunk, @Nullable Filter filter, NoiseChunk noiseChunk, RandomState randomState, MaterialRuleContext ruleContext, Supplier<RuleEvaluator> ruleEvaluator, @Nullable WorldGenRegion level) {
 		this.carver = carver;
 		this.mask = mask;
 		this.chunk = chunk;
+		this.filter = filter;
 		this.noiseChunk = noiseChunk;
-		this.randomState = randomState;
+		this.ruleContext = ruleContext;
+		this.ruleEvaluator = ruleEvaluator;
 		this.level = level;
-		this.materialRule = materialRule;
-		context = new WorldGenerationContext(generator, chunk.getHeightAccessorForGeneration());
-		filter = blender.getCarvingFilter();
 		oreRandom = randomState.getOrCreateRandomFactory(Identifier.withDefaultNamespace("ore"));
-		biomeGetter = Suppliers.memoize(() -> biomeManager.withDifferentSource(generator.getBiomeSource().createUncachedResolver(randomState))::getBiome);
 	}
 
 	@Override
 	public void carve(int x, int y, int z) {
-		mask.carve(x, y, z);
+		carve(x, y, z, new MutableBoolean(false));
 	}
 
 	@Override
@@ -86,7 +74,7 @@ public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
 
 	@Override
 	public void carve(int x, int y, int z, MutableBoolean isSurface) {
-		if (filter != null && filter.test(x, y, z))
+		if (filter != null && !filter.test(x, y, z))
 			return;
 
 		BlockPos pos = new BlockPos(chunk.getPos().getBlockX(x), y, chunk.getPos().getBlockZ(z));
@@ -105,7 +93,7 @@ public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
 		BlockPos chunkOrigin = chunk.getPos().getWorldPosition();
 		for (Direction facing : Direction.values()) {
 			BlockPos relative = pos.relative(facing);
-			if (isInsideChunk(relative, chunkOrigin) && chunk.getFluidState(relative).is(FluidTags.WATER)) {
+			if (isInsideChunk(relative, chunkOrigin) && chunk.getFluidState(relative).is(Tags.Fluids.WATER)) {
 				return; // If replacing this block will expose any neighboring water, then skip the current position param
 			}
 		}
@@ -121,17 +109,7 @@ public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
 		if (isSurface.isTrue()) {
 			BlockPos posDown = pos.relative(Direction.DOWN);
 			if (chunk.getBlockState(posDown).is(Blocks.DIRT)) {
-				@SuppressWarnings("deprecation") Optional<BlockState> topMaterial = randomState.surfaceSystem().topMaterial(
-					materialRule,
-					randomState,
-					context,
-					biomeGetter.get(),
-					chunk,
-					noiseChunk.cachingSamplers(),
-					posDown,
-					false
-				);
-				topMaterial.ifPresent(state -> {
+				topMaterial(x, z, posDown).ifPresent(state -> {
 					chunk.setBlockState(posDown, state);
 					if (!state.getFluidState().isEmpty()) {
 						chunk.markPosForPostProcessing(posDown);
@@ -142,6 +120,14 @@ public class TFCarverBlockOutput implements CarverOutput, BlockCarver {
 
 		if (blockPlaced && level != null)
 			carver.walls().ifPresent(walls -> postCarveBlock(level, walls, pos, randomFromPos, chunkOrigin));
+	}
+
+	private Optional<BlockState> topMaterial(int x, int z, BlockPos pos) {
+		RuleEvaluator evaluator = ruleEvaluator.get();
+		NoiseColumn column = noiseChunk.prepareColumn(x, z);
+		ruleContext.updateXZ(pos.getX(), pos.getZ(), column.surfaceGradientX(), column.surfaceGradientZ());
+		ruleContext.updateY(1, 1, Integer.MIN_VALUE, pos.getY());
+		return Optional.ofNullable(evaluator.tryApply(pos.getX(), pos.getY(), pos.getZ()));
 	}
 
 	private boolean isInsideChunk(BlockPos relative, BlockPos chunkOrigin) {

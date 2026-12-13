@@ -3,7 +3,6 @@ package twilightforest.world.components.carver;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.SectionPos;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.FloatProvider;
@@ -14,6 +13,7 @@ import net.minecraft.world.level.chunk.CarverOutput;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
+import net.neoforged.neoforge.common.Tags;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 
 public interface BranchingCaveCarver extends BlockAwareCarver {
@@ -38,13 +38,18 @@ public interface BranchingCaveCarver extends BlockAwareCarver {
 
 	@Override
 	default boolean canReplaceBlock(BlockState state) {
-		return !state.is(BlockTags.ICE) && !state.getFluidState().is(FluidTags.WATER) && state.is(replaceable());
+		return !state.is(BlockTags.ICE) && !state.getFluidState().is(Tags.Fluids.WATER) && state.is(replaceable());
 	}
 
 	@Override
 	default boolean carve(VerticalAnchor.Context context, RandomSource random, ChunkPos chunkPos, ChunkPos sourceChunkPos, CarverOutput output) {
 		if (skipSource(sourceChunkPos))
 			return false;
+
+		if (output instanceof DeferredCarvingMask deferredCarvingMask) {
+			deferredCarvingMask.defer(this, random.nextLong(), sourceChunkPos);
+			return true;
+		}
 
 		BlockCarver blockCarver = output instanceof BlockCarver direct ? direct : new BlockCarver.Marking(output, context.minY() + 6);
 

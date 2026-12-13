@@ -13,8 +13,9 @@ import java.util.Set;
 
 /**
  * {@link twilightforest.asmhooks.WorldgenHooks#chunkBlanketing}
+ * {@link twilightforest.asmhooks.WorldgenHooks#replayDeferredCarvers}
  */
-public class ChunkBlanketingTransformer extends SimpleMethodProcessor {
+public class ChunkBlanketingAndCarverReplayTransformer extends SimpleMethodProcessor {
 
 	@Override
 	public ProcessorName name() {
@@ -39,6 +40,20 @@ public class ChunkBlanketingTransformer extends SimpleMethodProcessor {
 					"twilightforest/asmhooks/WorldgenHooks",
 					"chunkBlanketing",
 					"(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/server/level/WorldGenRegion;)V"
+				),
+				new VarInsnNode(Opcodes.ALOAD, 14),
+				new VarInsnNode(Opcodes.ALOAD, 0),
+				new VarInsnNode(Opcodes.ALOAD, 1),
+				new VarInsnNode(Opcodes.ALOAD, 2),
+				new VarInsnNode(Opcodes.ALOAD, 3),
+				new VarInsnNode(Opcodes.ALOAD, 5),
+				new VarInsnNode(Opcodes.ALOAD, 6),
+				new VarInsnNode(Opcodes.ALOAD, 11),
+				new MethodInsnNode(
+					Opcodes.INVOKESTATIC,
+					"twilightforest/asmhooks/WorldgenHooks",
+					"replayDeferredCarvers",
+					"(Lnet/minecraft/world/level/chunk/CarvingMask;Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/server/level/WorldGenRegion;Ljava/util/Set;Lnet/minecraft/world/level/levelgen/NoiseChunk;)V"
 				)
 			)
 		));
