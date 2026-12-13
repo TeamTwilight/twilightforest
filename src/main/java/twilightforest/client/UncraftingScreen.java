@@ -5,10 +5,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.component.DataComponents;
@@ -19,19 +18,29 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import org.jspecify.annotations.Nullable;
 import twilightforest.TwilightForestMod;
 import twilightforest.config.TFConfig;
 import twilightforest.tags.TFItemTags;
 import twilightforest.inventory.UncraftingMenu;
 import twilightforest.network.UncraftingGuiPacket;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class UncraftingScreen extends AbstractRecipeBookScreen<UncraftingMenu> {
 	private static final Identifier TEXTURE = TwilightForestMod.getGuiTexture("guigoblintinkering.png");
 
+	private final CraftingRecipeBookComponent recipeBook;
+
 	public UncraftingScreen(UncraftingMenu container, Inventory player, Component name) {
-		super(container, new CraftingRecipeBookComponent(container), player, name);
+		this(container, new CraftingRecipeBookComponent(container), player, name);
+	}
+
+	private UncraftingScreen(UncraftingMenu container, CraftingRecipeBookComponent recipeBook, Inventory player, Component name) {
+		super(container, recipeBook, player, name);
+		this.recipeBook = recipeBook;
 	}
 
 	@Override
@@ -175,37 +184,35 @@ public class UncraftingScreen extends AbstractRecipeBookScreen<UncraftingMenu> {
 	}
 
 	@Override
-	protected void extractTooltip(GuiGraphicsExtractor graphics, int pX, int pY) {
-		UncraftingMenu container = this.menu;
-
-		for (int i = 0; i < 9; i++) {
-			if (container.getCarried().isEmpty() && container.slots.get(2 + i).hasItem() && this.hoveredSlot == container.slots.get(11 + i) && !container.slots.get(11 + i).hasItem()) {
-				graphics.tooltip(
-					this.font,
-					List.of(ClientTooltipComponent.create(container.slots.get(2 + i).getItem().getStyledHoverName().getVisualOrderText())),
-					pX,
-					pY,
-					DefaultTooltipPositioner.INSTANCE,
-					container.slots.get(2 + i).getItem().get(DataComponents.TOOLTIP_STYLE),
-					false
-				);
+	protected void updateSlotWidgets() {
+		SlotWidget.TooltipProvider tooltips = new SlotWidget.TooltipProvider.WithDefaultFilledSlot(minecraft) {
+			@Override
+			public Tooltip forFilledSlot(Slot slot, ItemStack contents) {
+				//check if we're hovering over a banned uncraftable item
+				if (slot.index == 0 && contents.is(TFItemTags.BANNED_UNCRAFTABLES)) {
+					return Tooltip.create(Component.translatable("container.twilightforest.uncrafting_table.disabled_item").withStyle(ChatFormatting.RED));
+				}
+				return super.forFilledSlot(slot, contents);
 			}
-		}
 
-		//check if we're hovering over a banned uncraftable item
-		if (container.slots.getFirst().hasItem() && container.slots.getFirst().getItem().is(TFItemTags.BANNED_UNCRAFTABLES) && container.slots.getFirst().equals(this.hoveredSlot)) {
-			graphics.tooltip(
-				this.font,
-				List.of(ClientTooltipComponent.create(Component.translatable("container.twilightforest.uncrafting_table.disabled_item").withStyle(ChatFormatting.RED).getVisualOrderText())),
-				pX,
-				pY,
-				DefaultTooltipPositioner.INSTANCE,
-				null,
-				false
-			);
-		} else {
-			super.extractTooltip(graphics, pX, pY);
+			@Override
+			@Nullable
+			public Tooltip forEmptySlot(Slot slot) {
+				if (slot.index >= 11 && slot.index < 20 && menu.getCarried().isEmpty()) {
+					ItemStack uncrafted = menu.getSlot(slot.index - 9).getItem();
+					if (!uncrafted.isEmpty()) {
+						return Tooltip.create(uncrafted.getStyledHoverName(), Optional.empty(), uncrafted.get(DataComponents.TOOLTIP_STYLE));
+					}
+				}
+				return recipeBook.getGhostSlotTooltip(slot);
+			}
+		};
+
+		List<SlotWidget> widgets = new ArrayList<>();
+		for (Slot slot : menu.slots) {
+			widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, tooltips));
 		}
+		setSlotWidgets(widgets);
 	}
 
 	private static class CycleButton extends Button {
