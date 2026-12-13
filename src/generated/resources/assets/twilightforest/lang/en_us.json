@@ -741,7 +741,6 @@
   "commands.tffeature.generator_radius.radius": "Radius from center chunk: %s",
   "commands.tffeature.has_modifier": "This piece of Traveller's Gear already has %s",
   "commands.tffeature.info.wip": "This command is still WIP, some things may still be broken.",
-  "commands.tffeature.invalid_modifier": "%s is not a valid Traveller's Gear Modifier",
   "commands.tffeature.nearest": "The nearest feature is: %s",
   "commands.tffeature.no_modifier": "%s is not applied to this piece of Traveller's Gear",
   "commands.tffeature.none_nearby": "Couldn't find a feature nearby!",

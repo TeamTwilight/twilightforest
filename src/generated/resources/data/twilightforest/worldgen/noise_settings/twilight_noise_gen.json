@@ -18,7 +18,6 @@
     "lava": 0.0,
     "surface_level": 0.0
   },
-  "default_block": "minecraft:stone",
   "default_fluid": "minecraft:water",
   "disable_mob_generation": false,
   "legacy_random_source": false,
@@ -405,6 +404,10 @@
             }
           }
         ]
+      },
+      {
+        "type": "minecraft:block",
+        "result_state": "minecraft:stone"
       }
     ]
   },

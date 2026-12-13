@@ -7,9 +7,7 @@
       "input": {
         "type": "minecraft:clamp",
         "input": {
-          "type": "minecraft:interpolated",
-          "cell_size_xz": 4,
-          "cell_size_y": 4,
+          "type": "minecraft:upscale",
           "input": {
             "type": "minecraft:add",
             "left": -0.5,
@@ -74,6 +72,18 @@
               },
               "right": 5.0
             }
+          },
+          "x": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
+          },
+          "y": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
+          },
+          "z": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
           }
         },
         "max": 2.0,

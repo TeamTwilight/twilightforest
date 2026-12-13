@@ -1,5 +1,4 @@
 {
-  "default_block": "minecraft:stone",
   "default_fluid": "minecraft:air",
   "disable_mob_generation": false,
   "legacy_random_source": false,
@@ -386,6 +385,10 @@
             }
           }
         ]
+      },
+      {
+        "type": "minecraft:block",
+        "result_state": "minecraft:stone"
       }
     ]
   },

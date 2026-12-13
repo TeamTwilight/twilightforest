@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_top",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
+    "bottom": "twilightforest:block/stronghold_shield",
     "side": "twilightforest:block/stronghold_shield",
     "top": "twilightforest:block/stronghold_shield_inside"
   }

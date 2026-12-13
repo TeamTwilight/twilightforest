@@ -1,0 +1,7 @@
+{
+  "break_sound": "twilightforest:block.twilightforest.jar.break",
+  "fall_sound": "twilightforest:block.twilightforest.jar.fall",
+  "hit_sound": "twilightforest:block.twilightforest.jar.hit",
+  "place_sound": "twilightforest:block.twilightforest.jar.place",
+  "step_sound": "twilightforest:block.twilightforest.jar.step"
+}

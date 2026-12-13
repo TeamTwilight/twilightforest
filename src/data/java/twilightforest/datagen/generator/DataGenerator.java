@@ -12,6 +12,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import tamaized.beanification.Component;
 import twilightforest.TFRegistries;
+import twilightforest.TwilightForestMod;
 import twilightforest.datagen.data.*;
 import twilightforest.datagen.data.custom.*;
 import twilightforest.datagen.data.custom.stalactites.StalactiteGenerator;
@@ -34,7 +35,7 @@ import java.util.Set;
 public class DataGenerator {
 
 	public void gather(GatherDataRegistryEntriesEvent event) {
-		event
+		event.gatherFor(TwilightForestMod.ID, "minecraft")
 			.add(Registries.FEATURE, TFFeatureGenerator::bootstrap)
 			.add(Registries.PLACED_FEATURE, TFPlacedFeatureGenerator::bootstrap)
 			.add(TFRegistries.Keys.STRUCTURE_SPELEOTHEM_SETTINGS, StructureSpeleothemConfigGenerator::bootstrap)
