@@ -28,6 +28,7 @@ public class TFMaterialRules {
 	private static final MaterialRule WEATHERED_DEADROCK = makeStateRule(TFBlocks.WEATHERED_DEADROCK.get());
 	private static final MaterialRule CRACKED_DEADROCK = makeStateRule(TFBlocks.CRACKED_DEADROCK.get());
 	private static final MaterialRule DEADROCK = makeStateRule(TFBlocks.DEADROCK.get());
+	private static final MaterialRule STONE = makeStateRule(Blocks.STONE);
 
 	private static MaterialRule makeStateRule(Block block) {
 		return MaterialRules.state(block.defaultBlockState());
@@ -42,7 +43,8 @@ public class TFMaterialRules {
 			deadrockSurface(biomes, conditions),
 			snowyForestSurface(biomes, conditions),
 			glacierSurface(biomes, conditions),
-			overworldLikeFloor(biomes, conditions)
+			overworldLikeFloor(biomes, conditions),
+			STONE
 		));
 	}
 
