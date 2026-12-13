@@ -155,13 +155,26 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.wrapBlockItem(TFBlocks.MOSSY_UNDERBRICK.get(), this::createTrivialCube);
 		this.wrapBlockItem(TFBlocks.UNDERBRICK_FLOOR.get(), this::createTrivialCube);
 		this.trophyPedestal();
-		this.wrapBlockItem(TFBlocks.STRONGHOLD_SHIELD.get(), block -> this.blockStateOutput.accept(createSimpleBlock(block, plainVariant(ModelTemplates.CUBE_TOP.create(block, new TextureMapping().put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block)).put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_inside")), this.modelOutput))).with(PropertyDispatch.modify(BlockStateProperties.FACING)
-			.select(Direction.UP, NOP)
-			.select(Direction.DOWN, X_ROT_180)
-			.select(Direction.NORTH, X_ROT_90)
-			.select(Direction.SOUTH, X_ROT_90.then(Y_ROT_180))
-			.select(Direction.WEST, X_ROT_90.then(Y_ROT_270))
-			.select(Direction.EAST, X_ROT_90.then(Y_ROT_90)))));
+		wrapBlockItem(
+			TFBlocks.STRONGHOLD_SHIELD.get(),
+			block -> blockStateOutput.accept(createSimpleBlock(
+				block,
+				plainVariant(ModelTemplates.CUBE_BOTTOM_TOP.create(
+					block,
+					new TextureMapping()
+						.put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block))
+						.put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_inside"))
+						.copySlot(TextureSlot.SIDE, TextureSlot.BOTTOM),
+					modelOutput
+				))
+			).with(PropertyDispatch.modify(BlockStateProperties.FACING)
+				.select(Direction.UP, NOP)
+				.select(Direction.DOWN, X_ROT_180)
+				.select(Direction.NORTH, X_ROT_90)
+				.select(Direction.SOUTH, X_ROT_90.then(Y_ROT_180))
+				.select(Direction.WEST, X_ROT_90.then(Y_ROT_270))
+				.select(Direction.EAST, X_ROT_90.then(Y_ROT_90))))
+		);
 
 		this.wrapBlockItem(TFBlocks.TOWERWOOD.get(), this::createTrivialCube);
 		this.wrapBlockItem(TFBlocks.CRACKED_TOWERWOOD.get(), this::createTrivialCube);
