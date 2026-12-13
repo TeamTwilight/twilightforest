@@ -154,7 +154,7 @@ public class ClientGameEvents {
 					event.getRenderPass(),
 					buffer.buildOrThrow(),
 					alpha,
-					Mth.abs((int) mc.level.getBiomeManager().biomeZoomSeed),
+					0, // Server no longer sends the client a hashed seed. Keeping the impl though in case we want to address this at some point.
 					(float) pos.x(),
 					(float) pos.y(),
 					(float) pos.z()
