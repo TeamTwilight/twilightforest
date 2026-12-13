@@ -1,6 +1,99 @@
 {
-  "type": "minecraft:empty",
+  "type": "minecraft:entity",
   "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 20,
+            "options": "#minecraft:on_random_loot"
+          },
+          "name": "twilightforest:knightmetal_sword"
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 20,
+            "options": "#minecraft:on_random_loot"
+          },
+          "name": "twilightforest:knightmetal_pickaxe"
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 20,
+            "options": "#minecraft:on_random_loot"
+          },
+          "name": "twilightforest:knightmetal_axe"
+        }
+      ],
+      "name": "knight_phantom_weapon",
+      "rolls": {
+        "type": "twilightforest:multiplayer_rolls",
+        "default_rolls": 4.0,
+        "per_player_rolls": 1.5
+      }
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 20,
+            "options": "#minecraft:on_random_loot"
+          },
+          "name": "twilightforest:phantom_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 20,
+            "options": "#minecraft:on_random_loot"
+          },
+          "name": "twilightforest:phantom_chestplate"
+        }
+      ],
+      "name": "knight_phantom_armor",
+      "rolls": {
+        "type": "twilightforest:multiplayer_rolls",
+        "default_rolls": 2.0,
+        "per_player_rolls": 1.0
+      }
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 30,
+            "options": "#minecraft:on_random_loot"
+          },
+          "name": "twilightforest:phantom_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 30,
+            "options": "#minecraft:on_random_loot"
+          },
+          "name": "twilightforest:phantom_chestplate"
+        }
+      ],
+      "name": "knight_phantom_rare_armor",
+      "rolls": {
+        "type": "twilightforest:multiplayer_rolls",
+        "default_rolls": 1.0,
+        "per_player_rolls": 0.5
+      }
+    },
     {
       "entries": [
         {
@@ -8,6 +101,7 @@
           "name": "twilightforest:knight_phantom_trophy"
         }
       ],
+      "name": "knight_phantom_trophy",
       "rolls": 1
     }
   ],

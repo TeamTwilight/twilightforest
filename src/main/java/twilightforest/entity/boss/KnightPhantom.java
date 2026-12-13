@@ -52,6 +52,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 import twilightforest.TwilightForestMod;
+import twilightforest.components.entity.MultiplayerInclusivityAttachment;
+import twilightforest.config.TFConfig;
 import twilightforest.entity.ai.control.NoClipMoveControl;
 import twilightforest.entity.ai.goal.PhantomAttackStartGoal;
 import twilightforest.entity.ai.goal.PhantomThrowWeaponGoal;
@@ -216,19 +218,28 @@ public class KnightPhantom extends BaseTFBoss {
 
 			if (!knights.isEmpty()) {
 				knights.forEach(KnightPhantom::updateMyNumber);
+				KnightPhantom nextKnight = knights.getFirst();
 
-				ObjectArrayList<ItemStack> items = table.getRandomItems(params);
-				if (!this.getItemStacks().isEmpty())
-					items.addAll(this.getItemStacks());
-				List<Integer> list = this.getAvailableSlots(this.random);
-				table.shuffleAndSplitItems(items, list.size(), this.random);
+				if (hasData(TFDataAttachments.MULTIPLAYER_FIGHT)) {
+					MultiplayerInclusivityAttachment attachment = nextKnight.getData(TFDataAttachments.MULTIPLAYER_FIGHT);
+					for (ServerPlayer player : getData(TFDataAttachments.MULTIPLAYER_FIGHT).getQualifiedPlayers()) {
+						attachment.maybeAddQualifiedPlayer(player);
+					}
+				}
 
-				giveKnightLoot(knights.getFirst(), items, serverLevel, list, this.position());
+				if (TFConfig.bossDropChests) {
+					ObjectArrayList<ItemStack> items = table.getRandomItems(params);
+					items.addAll(getItemStacks());
+					items.addAll(nextKnight.getItemStacks());
+					nextKnight.getItemStacks().clear();
+					List<Integer> list = getAvailableSlots(random);
+					table.shuffleAndSplitItems(items, list.size(), random);
+
+					giveKnightLoot(nextKnight, items, serverLevel, list, position());
+				}
 			} else {
 				this.getBossBar().setProgress(0.0F);
 				BlockPos treasurePos = this.getRestrictionPoint() != null ? serverLevel.getBlockState(this.getRestrictionPoint().pos().below()).canBeReplaced() ? this.getRestrictionPoint().pos().below() : this.getRestrictionPoint().pos() : this.blockPosition();
-
-				ObjectArrayList<ItemStack> items = table.getRandomItems(params);
 
 				LootParams.Builder builder = new LootParams.Builder(serverLevel)
 					.withParameter(LootContextParams.THIS_ENTITY, this)
@@ -251,11 +262,21 @@ public class KnightPhantom extends BaseTFBoss {
 					builder = builder.withParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, cause.getDirectEntity());
 				}
 
-				items.addAll(serverLevel.getServer().reloadableRegistries().getLootTable(TFLootTables.KNIGHT_PHANTOM_DEFEATED).getRandomItems(builder.create(LootContextParamSets.ENTITY)));
-				List<Integer> list = this.getAvailableSlots(this.random);
-				table.shuffleAndSplitItems(items, list.size(), this.random);
+				ObjectArrayList<ItemStack> defeatedItems = serverLevel.getServer().reloadableRegistries().getLootTable(TFLootTables.KNIGHT_PHANTOM_DEFEATED).getRandomItems(builder.create(LootContextParamSets.ENTITY));
+				if (TFConfig.bossDropChests) {
+					ObjectArrayList<ItemStack> items = table.getRandomItems(params);
+					items.addAll(defeatedItems);
+					items.addAll(getItemStacks());
+					getItemStacks().clear();
+					List<Integer> list = getAvailableSlots(random);
+					table.shuffleAndSplitItems(items, list.size(), random);
 
-				giveKnightLoot(this, items, serverLevel, list, this.position());
+					giveKnightLoot(this, items, serverLevel, list, position());
+				} else {
+					for (ItemStack stack : defeatedItems) {
+						spawnAtLocation(serverLevel, stack);
+					}
+				}
 
 				//trigger criteria for killing every phantom in a group
 				if (cause.getEntity() instanceof ServerPlayer player) {

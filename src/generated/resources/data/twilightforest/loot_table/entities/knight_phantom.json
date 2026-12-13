@@ -36,11 +36,7 @@
         "type": "minecraft:binomial",
         "n": {
           "type": "twilightforest:looting_rolls",
-          "base_value": {
-            "type": "twilightforest:multiplayer_rolls",
-            "default_rolls": 4.0,
-            "per_player_rolls": 1.5
-          },
+          "base_value": 0,
           "enchantment": "minecraft:looting"
         },
         "p": 0.17
@@ -72,11 +68,7 @@
         "type": "minecraft:binomial",
         "n": {
           "type": "twilightforest:looting_rolls",
-          "base_value": {
-            "type": "twilightforest:multiplayer_rolls",
-            "default_rolls": 2.0,
-            "per_player_rolls": 1.0
-          },
+          "base_value": 0,
           "enchantment": "minecraft:looting"
         },
         "p": 0.17
@@ -108,11 +100,7 @@
         "type": "minecraft:binomial",
         "n": {
           "type": "twilightforest:looting_rolls",
-          "base_value": {
-            "type": "twilightforest:multiplayer_rolls",
-            "default_rolls": 1.0,
-            "per_player_rolls": 0.5
-          },
+          "base_value": 0,
           "enchantment": "minecraft:looting"
         },
         "p": 0.17
