@@ -9,17 +9,15 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
 import tamaized.beanification.Autowired;
-import tamaized.beanification.Configurable;
 import twilightforest.action.PeacockFeatherFanAction;
 
-@Configurable
 public class FeatherFanDispenseBehavior implements DispenseBehavior {
 
 	public static final FeatherFanDispenseBehavior INSTANCE = new FeatherFanDispenseBehavior();
 	public static final MapCodec<FeatherFanDispenseBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
 
 	@Autowired
-	private PeacockFeatherFanAction peacockFeatherFanAction;
+	private static PeacockFeatherFanAction peacockFeatherFanAction;
 
 	private FeatherFanDispenseBehavior() {
 	}
