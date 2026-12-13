@@ -6,7 +6,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
@@ -73,7 +72,7 @@ public sealed interface CaveWalls permits CaveWalls.RoofAndSides, CaveWalls.Scat
 
 				BlockState neighboringBlock = chunk.getBlockState(pos);
 
-				return neighboringBlock.is(BlockTags.BASE_STONE_OVERWORLD) || neighboringBlock.getFluidState().is(FluidTags.WATER);
+				return neighboringBlock.is(BlockTags.BASE_STONE_OVERWORLD);
 			}
 
 			return false;
