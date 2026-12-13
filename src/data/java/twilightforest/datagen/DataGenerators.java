@@ -23,6 +23,7 @@ public class DataGenerators {
 			this.dataGenerator.generate(event);
 			this.assetsGenerator.generate(event);
 		});
+		bus.addListener(this.dataGenerator::gather);
 	}
 
 }
