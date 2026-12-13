@@ -78,11 +78,11 @@ public record TerrainDensityRouter(Holder<BiomeDensitySource> biomeDensitySource
 		public void sampleVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume) {
 			int index = 0;
 
-			for (int z = 0; z < volume.sizeZ(); z++) {
-				int blockZ = volume.blockZ(z);
+			for (int x = 0; x < volume.sizeX(); x++) {
+				int blockX = volume.blockX(x);
 
-				for (int x = 0; x < volume.sizeX(); x++) {
-					int blockX = volume.blockX(x);
+				for (int z = 0; z < volume.sizeZ(); z++) {
+					int blockZ = volume.blockZ(z);
 					float terrainDepth = this.terrain.sampleTerrain(context, blockX, volume.minBlockY(), blockZ).depth;
 
 					for (int y = 0; y < volume.sizeY(); y++) {
