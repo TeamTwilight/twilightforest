@@ -1,8 +1,10 @@
 package twilightforest.world.components.structures.util;
 
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.profiling.jfr.JvmProfiler;
+import net.minecraft.util.profiling.jfr.callback.ProfiledDuration;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -13,6 +15,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import org.jspecify.annotations.Nullable;
@@ -26,24 +29,34 @@ public abstract class ConquerableStructure extends LandmarkStructure implements 
 		super(decorationConfig, centerInChunk, structureIcon, structureSettings);
 	}
 
-	@Override
-	public StructureStart generate(Holder<Structure> selected, ResourceKey<Level> dimension, RegistryAccess registryAccess, ChunkGenerator chunkGen, BiomeSource biomeSource, Climate.Sampler climateSampler, RandomState randomState, StructureTemplateManager templateManager, long seed, ChunkPos chunkPos, int references, LevelHeightAccessor heightAccessor, Predicate<Holder<Biome>> isValidBiome) {
-		return this.generateCustom(registryAccess, chunkGen, biomeSource, climateSampler, randomState, templateManager, seed, chunkPos, references, heightAccessor, isValidBiome);
-	}
-
 	// [VANILLA COPY] Structure.generate
 	//  StructureStart construction swapped for TFStructureStart construction
-	public @Nullable StructureStart generateCustom(RegistryAccess registryAccess, ChunkGenerator chunkGen, BiomeSource biomeSource, Climate.Sampler climateSampler, RandomState randomState, StructureTemplateManager templateManager, long pseed, ChunkPos chunkPos, int references, LevelHeightAccessor heightAccessor, Predicate<Holder<Biome>> isValidBiome) {
-		GenerationContext structure$generationcontext = new GenerationContext(registryAccess, chunkGen, biomeSource, climateSampler, randomState, templateManager, pseed, chunkPos, heightAccessor, isValidBiome);
-		Optional<GenerationStub> optional = this.findValidGenerationPoint(structure$generationcontext);
-		if (optional.isPresent()) {
-			return this.createStart(chunkPos, references, optional.get());
+	@Override
+	@Nullable
+	public StructureStart generate(Holder<Structure> selected, ResourceKey<Level> dimension, HolderGetter.Provider registryAccess, ChunkGenerator chunkGen, BiomeSource biomeSource, Climate.Sampler climateSampler, RandomState randomState, StructureTemplateManager templateManager, long seed, ChunkPos chunkPos, LevelHeightAccessor heightAccessor, Predicate<Holder<Biome>> isValidBiome) {
+		ProfiledDuration profiled = JvmProfiler.INSTANCE.onStructureGenerate(chunkPos, dimension, selected);
+		GenerationContext context = new GenerationContext(registryAccess, chunkGen, biomeSource, climateSampler, randomState, templateManager, seed, chunkPos, heightAccessor, isValidBiome);
+		Optional<GenerationStub> generation = findValidGenerationPoint(context);
+		if (generation.isPresent()) {
+			PiecesContainer pieces = generation.get().getPiecesBuilder().build();
+			if (pieces != null) {
+				StructureStart start = createStart(chunkPos, generation.get(), pieces);
+				if (profiled != null) {
+					profiled.finish(true);
+				}
+
+				return start;
+			}
+		}
+
+		if (profiled != null) {
+			profiled.finish(false);
 		}
 
 		return null;
 	}
 
-	protected StructureStart createStart(ChunkPos chunkPos, int reference, GenerationStub generationStub) {
-		return new TFStructureStart(this, chunkPos, reference, generationStub.getPiecesBuilder().build());
+	protected StructureStart createStart(ChunkPos chunkPos, GenerationStub generationStub, PiecesContainer pieces) {
+		return new TFStructureStart(this, chunkPos, 0, pieces);
 	}
 }

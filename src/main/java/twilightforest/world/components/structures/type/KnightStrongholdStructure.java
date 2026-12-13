@@ -38,8 +38,8 @@ public class KnightStrongholdStructure extends ControlledSpawningStructure {
 	}
 
 	@Override
-	protected StructureStart createStart(ChunkPos chunkPos, int reference, GenerationStub generationStub) {
-		KnightStructureStart start = new KnightStructureStart(this, chunkPos, reference, generationStub.getPiecesBuilder().build());
+	protected StructureStart createStart(ChunkPos chunkPos, GenerationStub generationStub, PiecesContainer pieces) {
+		KnightStructureStart start = new KnightStructureStart(this, chunkPos, 0, pieces);
 		start.setStartY(generationStub.position().getY() - 1);
 		return start;
 	}
