@@ -55,11 +55,19 @@ public class TFRenderPipelines {
 		.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
 		.build();
 
-	public static final RenderPipeline SHADOW_CLONE = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
+	public static final RenderPipeline SHADOW_CLONE = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
 		.withLocation("pipeline/entity_translucent_cull")
+		.withVertexShader("core/entity")
+		.withFragmentShader("core/entity")
 		.withShaderDefine("ALPHA_CUTOUT", 0.1F)
-		.withCull(false)
 		.withColorTargetState(new ColorTargetState(SHADOW))
+		.withCull(false)
+		.withVertexBinding(0, DefaultVertexFormat.ENTITY)
+		.withPrimitiveTopology(PrimitiveTopology.QUADS)
+		.withDepthStencilState(DepthStencilState.DEFAULT)
+		.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+		.withBindGroupLayout(BindGroupLayouts.LIGHTING)
 		.withBindGroupLayout(BindGroupLayouts.SAMPLER1)
+		.withBindGroupLayout(BindGroupLayouts.SAMPLER2)
 		.build();
 }
