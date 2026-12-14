@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.*;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.oit.OitPipelineSet;
 import twilightforest.TwilightForestMod;
 
 import java.util.Optional;
@@ -54,11 +55,23 @@ public class TFRenderPipelines {
 		.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
 		.build();
 
+	public static final OitPipelineSet OIT_PROTECTION_BOX = OitPipelineSet.builder(
+		TwilightForestMod.prefix("protection_box"),
+		RenderPipeline.builder(RenderPipelines.ENERGY_SWIRL_SNIPPET)
+	).build();
+
 	public static final RenderPipeline SHADOW_CLONE = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
 		.withLocation("pipeline/entity_translucent_cull")
 		.withShaderDefine("ALPHA_CUTOUT", 0.1F)
 		.withCull(false)
 		.withColorTargetState(new ColorTargetState(SHADOW))
 		.withBindGroupLayout(BindGroupLayouts.SAMPLER1)
+		.build();
+
+	public static final OitPipelineSet OIT_SHADOW_CLONE = OitPipelineSet.builder(
+			TwilightForestMod.prefix("shadow_clone"),
+			RenderPipeline.builder(RenderPipelines.OIT_ENTITY_SNIPPET).withCull(false)
+		)
+		.withAccumulateModifier(accumulate -> accumulate.withBindGroupLayout(BindGroupLayouts.SAMPLER1).withBindGroupLayout(BindGroupLayouts.SAMPLER2))
 		.build();
 }
