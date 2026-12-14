@@ -24,20 +24,20 @@ public class InjectCustomTerrainBeardifierDuringCreateNoiseChunkTransformer exte
 		ASMUtil.findMethodInstructions(
 			node,
 			Opcodes.INVOKESTATIC,
-			"net/minecraft/world/level/levelgen/Beardifier",
-			"forStructuresInChunk",
-			"(Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/ChunkPos;)Lnet/minecraft/world/level/levelgen/Beardifier;"
+			"net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator",
+			"chunkSamplerFields",
+			"(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume;)Lnet/minecraft/util/context/ContextMap;"
 		).forEach(target -> node.instructions.insert(
 			target,
 			ASMUtil.listOf(
-				new VarInsnNode(Opcodes.ALOAD, 2), // StructureManager from params
-				new VarInsnNode(Opcodes.ALOAD, 1), // Chunk from params
-				new VarInsnNode(Opcodes.ALOAD, 4), // RandomState from params
+				new VarInsnNode(Opcodes.ALOAD, 4),
+				new VarInsnNode(Opcodes.ALOAD, 1),
+				new VarInsnNode(Opcodes.ALOAD, 3),
 				new MethodInsnNode(
 					Opcodes.INVOKESTATIC,
 					"twilightforest/asmhooks/WorldgenHooks",
 					"gatherCustomTerrain",
-					"(Lnet/minecraft/world/level/levelgen/Beardifier;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/RandomState;)Lnet/minecraft/world/level/levelgen/Beardifier;"
+					"(Lnet/minecraft/util/context/ContextMap;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/RandomState;)Lnet/minecraft/util/context/ContextMap;"
 				)
 			)
 		));
@@ -47,8 +47,8 @@ public class InjectCustomTerrainBeardifierDuringCreateNoiseChunkTransformer exte
 	public Set<Target> targets() {
 		return Set.of(new Target(
 			"net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
-			"createNoiseChunk",
-			"(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;)Lnet/minecraft/world/level/levelgen/NoiseChunk;"
+			"buildTerrain",
+			"(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/server/level/WorldGenRegion;Ljava/util/Set;Lnet/minecraft/world/level/levelgen/NoiseSettings;)Lnet/minecraft/world/level/chunk/ChunkAccess;"
 		));
 	}
 

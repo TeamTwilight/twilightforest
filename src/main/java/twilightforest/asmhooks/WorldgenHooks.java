@@ -1,9 +1,12 @@
 package twilightforest.asmhooks;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.util.context.ContextKey;
+import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.StructureManager;
@@ -14,6 +17,7 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;
+import net.minecraft.world.level.levelgen.densityfunction.DensityVolume;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
@@ -26,6 +30,7 @@ import twilightforest.world.components.structures.CustomDensitySource;
 import twilightforest.world.components.structures.util.CustomStructureData;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 @SuppressWarnings({"JavadocReference", "unused"})
@@ -36,15 +41,17 @@ public class WorldgenHooks {
 	 *
 	 * <p>
 	 * Injection point:<br/>
-	 * {@link net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator#createNoiseChunk(ChunkAccess, StructureManager, Blender, RandomState, NoiseSettings)}
+	 * {@link net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator#buildTerrain(ChunkAccess, Blender, RandomState, StructureManager, WorldGenRegion, Set, NoiseSettings)}
 	 * </p>
+	 *
+	 * <p>Targets: {@link net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator#chunkSamplerFields(ChunkAccess, Blender, StructureManager, DensityVolume)}</p>
 	 */
-	public static Beardifier gatherCustomTerrain(Beardifier vanilla, StructureManager structureManager, ChunkAccess chunkAccess, RandomState randomState) {
+	public static ContextMap gatherCustomTerrain(ContextMap samplerFields, StructureManager structureManager, ChunkAccess chunkAccess, RandomState randomState) {
 		ChunkPos chunkPos = chunkAccess.getPos();
 		List<StructureStart> structureStarts = structureManager.startsForStructure(chunkPos.x(), chunkPos.z(), s -> s instanceof CustomDensitySource);
 
 		if (structureStarts.isEmpty())
-			return vanilla;
+			return samplerFields;
 
 		ObjectArrayList<DensitySampler> customStructureTerraforms = new ObjectArrayList<>(structureStarts.size());
 
@@ -52,7 +59,12 @@ public class WorldgenHooks {
 			if (structureStart.getStructure() instanceof CustomDensitySource customDensitySource)
 				customStructureTerraforms.add(customDensitySource.getStructureTerraformer(chunkPos, structureStart, randomState));
 
-		return customStructureTerraforms.isEmpty() ? vanilla : new CustomTerrainBeardifier(vanilla, customStructureTerraforms);
+		if (customStructureTerraforms.isEmpty())
+			return samplerFields;
+
+		Map<ContextKey<?>, Object> fields = new Reference2ObjectOpenHashMap<>(samplerFields.params);
+		fields.put(Beardifier.CONTEXT_KEY, new CustomTerrainBeardifier(samplerFields.getOrDefault(Beardifier.CONTEXT_KEY, Beardifier.EMPTY), customStructureTerraforms));
+		return new ContextMap(fields);
 	}
 
 	/**
