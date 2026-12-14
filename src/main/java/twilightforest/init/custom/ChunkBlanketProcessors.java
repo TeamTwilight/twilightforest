@@ -10,6 +10,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import twilightforest.TFRegistries;
@@ -19,6 +20,7 @@ import twilightforest.world.components.chunkblanketing.ChunkBlanketProcessor;
 import twilightforest.world.components.chunkblanketing.ChunkBlanketType;
 import twilightforest.world.components.chunkblanketing.GlacierBlanketProcessor;
 
+import java.util.EnumSet;
 import java.util.Iterator;
 import java.util.Set;
 import java.util.function.Function;
@@ -56,6 +58,9 @@ public final class ChunkBlanketProcessors {
 			.iterator();
 
 		Function<BlockPos, Holder<Biome>> biomeGetter = pos -> worldGenRegion.getUncachedBiome(pos.getX(), pos.getY(), pos.getZ());
+
+		if (modifierIterator.hasNext())
+			Heightmap.primeHeightmaps(chunkAccess, EnumSet.of(Heightmap.Types.WORLD_SURFACE_WG));
 
 		while (modifierIterator.hasNext()) {
 			modifierIterator.next().processChunk(worldGenRegion, worldGenRegion.getRandom().fork(), biomeGetter, chunkAccess);
