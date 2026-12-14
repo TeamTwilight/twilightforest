@@ -20,7 +20,6 @@ import twilightforest.asm.transformers.map.ResolveNearestNonRandomSpreadMapStruc
 import twilightforest.asm.transformers.map.UpdateMapsInGogglesTransformer;
 import twilightforest.asm.transformers.multipart.SendDirtyEntityDataTransformer;
 import twilightforest.asm.transformers.player.ReduceMovementFoodExhaustionTransformer;
-import twilightforest.asm.transformers.shroom.ModifySoilDecisionForMushroomBlockSurvivabilityTransformer;
 import twilightforest.asm.transformers.snow.KeepGrassSnowyForSnowloggableBlocksTransformer;
 
 public class TFCoreMod implements ClassProcessorProvider {
@@ -69,9 +68,6 @@ public class TFCoreMod implements ClassProcessorProvider {
 
 		// player
 		collector.add(new ReduceMovementFoodExhaustionTransformer());
-
-		// shroom
-		collector.add(new ModifySoilDecisionForMushroomBlockSurvivabilityTransformer());
 
 		//snow
 		collector.add(new KeepGrassSnowyForSnowloggableBlocksTransformer());
