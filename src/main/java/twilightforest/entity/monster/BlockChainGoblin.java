@@ -21,12 +21,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 import twilightforest.entity.SpikeBlock;
 import twilightforest.entity.TFPart;
 import twilightforest.entity.ai.goal.AvoidAnyEntityGoal;
 import twilightforest.entity.ai.goal.ThrowSpikeBlockGoal;
 import twilightforest.init.TFDamageTypes;
 import twilightforest.init.TFSounds;
+import twilightforest.network.UpdateTFMultipartPacket;
 import twilightforest.util.entities.EntityUtil;
 
 import java.util.List;
@@ -45,6 +47,8 @@ public class BlockChainGoblin extends Monster {
 	private float chainAngle;
 
 	private float chainMoveLength;
+
+	private int syncPasses;
 
 	public final SpikeBlock block = new SpikeBlock(this);
 
@@ -303,5 +307,12 @@ public class BlockChainGoblin extends Monster {
 	@Override
 	public MultipartGenericsAreDumb[] getParts() {
 		return partsArray;
+	}
+
+	@Override
+	public void updateDataBeforeSync() {
+		super.updateDataBeforeSync();
+		if (syncPasses++ % getType().updateInterval() == 0 || needsSync || getEntityData().isDirty())
+			PacketDistributor.sendToPlayersTrackingEntity(this, new UpdateTFMultipartPacket(this));
 	}
 }

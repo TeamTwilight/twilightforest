@@ -18,7 +18,6 @@ import twilightforest.asm.transformers.foliage.FoliageColorResolverTransformer;
 import twilightforest.asm.transformers.lead.LeashFenceKnotSurvivesTransformer;
 import twilightforest.asm.transformers.map.ResolveNearestNonRandomSpreadMapStructureTransformer;
 import twilightforest.asm.transformers.map.UpdateMapsInGogglesTransformer;
-import twilightforest.asm.transformers.multipart.SendDirtyEntityDataTransformer;
 import twilightforest.asm.transformers.player.ReduceMovementFoodExhaustionTransformer;
 import twilightforest.asm.transformers.snow.KeepGrassSnowyForSnowloggableBlocksTransformer;
 
@@ -62,9 +61,6 @@ public class TFCoreMod implements ClassProcessorProvider {
 		// map
 		collector.add(new ResolveNearestNonRandomSpreadMapStructureTransformer());
 		collector.add(new UpdateMapsInGogglesTransformer());
-
-		// multipart
-		collector.add(new SendDirtyEntityDataTransformer());
 
 		// player
 		collector.add(new ReduceMovementFoodExhaustionTransformer());

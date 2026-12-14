@@ -34,6 +34,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 import twilightforest.entity.TFPart;
 import twilightforest.init.*;
@@ -72,6 +73,7 @@ public class Hydra extends BaseTFBoss {
 	private float randomYawVelocity = 0f;
 	private int ticksSinceDamaged = 0;
 	public boolean renderFakeHeads = true;
+	private int syncPasses;
 
 	public Hydra(EntityType<? extends Hydra> type, Level level) {
 		super(type, level);
@@ -679,6 +681,13 @@ public class Hydra extends BaseTFBoss {
 	public void sendPairingData(ServerPlayer serverPlayer, Consumer<CustomPacketPayload> bundleBuilder) {
 		super.sendPairingData(serverPlayer, bundleBuilder);
 		bundleBuilder.accept(new UpdateTFMultipartPacket(this, TFPart::writePairingData));
+	}
+
+	@Override
+	public void updateDataBeforeSync() {
+		super.updateDataBeforeSync();
+		if (syncPasses++ % getType().updateInterval() == 0 || needsSync || getEntityData().isDirty())
+			PacketDistributor.sendToPlayersTrackingEntity(this, new UpdateTFMultipartPacket(this));
 	}
 
 	private void repositionParts() {

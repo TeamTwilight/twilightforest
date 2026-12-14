@@ -56,6 +56,7 @@ import twilightforest.init.TFBlocks;
 import twilightforest.init.TFSounds;
 import twilightforest.init.TFStructures;
 import twilightforest.network.MovePlayerPacket;
+import twilightforest.network.UpdateTFMultipartPacket;
 import twilightforest.util.entities.EntityUtil;
 
 import java.util.Objects;
@@ -78,6 +79,7 @@ public class Naga extends BaseTFBoss {
 	private int ticksSinceDamaged = 0;
 	private int damageDuringCurrentStun = 0;
 	public float stunlessRedOverlayProgress = 0.0F;
+	private int syncPasses;
 
 	private static final UUID MOVEMENT_SPEED_UUID = UUID.fromString("1fe84ad2-3b63-4922-ade7-546aae84a9e1");
 	private static final EntityDataAccessor<Boolean> DATA_DAZE = SynchedEntityData.defineId(Naga.class, EntityDataSerializers.BOOLEAN);
@@ -521,6 +523,13 @@ public class Naga extends BaseTFBoss {
 	@Override
 	public @Nullable PartEntity<?>[] getParts() {
 		return this.bodySegments;
+	}
+
+	@Override
+	public void updateDataBeforeSync() {
+		super.updateDataBeforeSync();
+		if (syncPasses++ % getType().updateInterval() == 0 || needsSync || getEntityData().isDirty())
+			PacketDistributor.sendToPlayersTrackingEntity(this, new UpdateTFMultipartPacket(this));
 	}
 
 	@Override

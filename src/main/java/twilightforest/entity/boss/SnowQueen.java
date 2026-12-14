@@ -34,6 +34,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 import twilightforest.entity.IBreathAttacker;
 import twilightforest.entity.TFPart;
@@ -42,6 +43,7 @@ import twilightforest.entity.ai.goal.HoverSummonGoal;
 import twilightforest.entity.ai.goal.HoverThenDropGoal;
 import twilightforest.entity.monster.IceCrystal;
 import twilightforest.init.*;
+import twilightforest.network.UpdateTFMultipartPacket;
 import twilightforest.tags.TFBlockTags;
 import twilightforest.util.entities.EntityUtil;
 import twilightforest.util.WorldUtil;
@@ -65,6 +67,7 @@ public class SnowQueen extends BaseTFBoss implements IBreathAttacker {
 	private int successfulDrops;
 	private int maxDrops;
 	private int damageWhileBeaming;
+	private int syncPasses;
 
 	@SuppressWarnings("this-escape")
 	public SnowQueen(EntityType<? extends SnowQueen> type, Level level) {
@@ -416,6 +419,13 @@ public class SnowQueen extends BaseTFBoss implements IBreathAttacker {
 	@Override
 	public @Nullable PartEntity<?>[] getParts() {
 		return this.iceArray;
+	}
+
+	@Override
+	public void updateDataBeforeSync() {
+		super.updateDataBeforeSync();
+		if (syncPasses++ % getType().updateInterval() == 0 || needsSync || getEntityData().isDirty())
+			PacketDistributor.sendToPlayersTrackingEntity(this, new UpdateTFMultipartPacket(this));
 	}
 
 	@Override
