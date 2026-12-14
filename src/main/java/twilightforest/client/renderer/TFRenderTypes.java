@@ -11,28 +11,38 @@ import twilightforest.client.renderer.entity.LichRenderer;
 
 public class TFRenderTypes {
 
-	public static final RenderType RED_THREAD = RenderType.create("twilightforest:red_thread", RenderSetup.nonOitBuilder(TFRenderPipelines.RED_THREAD)
-		.withTexture("Sampler0", RedThreadRenderer.TEXTURE)
-		.affectsCrumbling()
-		.useLightmap()
-		.useOverlay()
-		.setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
-		.createRenderSetup());
+	public static final RenderType RED_THREAD = RenderType.create(
+		TwilightForestMod.prefix("red_thread").toString(),
+		RenderSetup.nonOitBuilder(TFRenderPipelines.RED_THREAD)
+			.withTexture("Sampler0", RedThreadRenderer.TEXTURE)
+			.affectsCrumbling()
+			.useLightmap()
+			.useOverlay()
+			.setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
+			.withForcedSolidModelPhase()
+			.createRenderSetup()
+	);
 
-	public static final RenderType PROTECTION_BOX = RenderType.create("twilightforest:protection_box", RenderSetup.nonOitBuilder(TFRenderPipelines.PROTECTION_BOX)
-		.withTexture("Sampler0", TwilightForestMod.getModelTexture("protectionbox.png"))
-		.setTextureTransform(new ProtectionBoxTextureTransform())
-		.sortOnUpload()
-		.createRenderSetup());
+	public static final RenderType PROTECTION_BOX = RenderType.create(
+		TwilightForestMod.prefix("protection_box").toString(),
+		RenderSetup.builder(TFRenderPipelines::protectionBox)
+			.withTexture("Sampler0", TwilightForestMod.getModelTexture("protectionbox.png"))
+			.setTextureTransform(new ProtectionBoxTextureTransform())
+			.sortOnUpload()
+			.createRenderSetup()
+	);
 
-	public static final RenderType SHADOW_CLONE = RenderType.create("twilightforest:shadow_clone", RenderSetup.nonOitBuilder(TFRenderPipelines.SHADOW_CLONE)
-		.withTexture("Sampler0", LichRenderer.TEXTURE)
-		.useLightmap()
-		.useOverlay()
-		.affectsCrumbling()
-		.sortOnUpload()
-		.setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
-		.createRenderSetup());
+	public static final RenderType SHADOW_CLONE = RenderType.create(
+		TwilightForestMod.prefix("shadow_clone").toString(),
+		RenderSetup.builder(TFRenderPipelines::shadowClone)
+			.withTexture("Sampler0", LichRenderer.TEXTURE)
+			.useLightmap()
+			.useOverlay()
+			.affectsCrumbling()
+			.sortOnUpload()
+			.setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
+			.createRenderSetup()
+	);
 
 	public static final class ProtectionBoxTextureTransform extends TextureTransform {
 		public ProtectionBoxTextureTransform() {

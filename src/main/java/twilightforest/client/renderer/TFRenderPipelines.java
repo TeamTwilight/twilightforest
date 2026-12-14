@@ -4,7 +4,10 @@ import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.*;
 import net.minecraft.client.renderer.BindGroupLayouts;
+import net.minecraft.client.renderer.oit.OitStage;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.Nullable;
 import twilightforest.TwilightForestMod;
 
 import java.util.Optional;
@@ -38,36 +41,58 @@ public class TFRenderPipelines {
 		.withBindGroupLayout(BindGroupLayouts.SAMPLER0_SAMPLER2)
 		.build();
 
-	public static final RenderPipeline PROTECTION_BOX = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-		.withLocation("pipeline/energy_swirl")
-		.withVertexShader("core/entity")
-		.withFragmentShader("core/entity")
-		.withShaderDefine("ALPHA_CUTOUT", 0.1F)
-		.withShaderDefine("EMISSIVE")
-		.withShaderDefine("NO_OVERLAY")
-		.withShaderDefine("NO_CARDINAL_LIGHTING")
-		.withShaderDefine("APPLY_TEXTURE_MATRIX")
-		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-		.withCull(false)
-		.withVertexBinding(0, DefaultVertexFormat.ENTITY)
-		.withPrimitiveTopology(PrimitiveTopology.QUADS)
-		.withDepthStencilState(DepthStencilState.DEFAULT)
-		.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-		.build();
+	public static RenderPipeline protectionBox(@Nullable OitStage stage) {
+		Identifier id = TwilightForestMod.prefix("protection_box");
+		return RenderPipelines.dynamicPipeline(
+			stage,
+			id,
+			oitStage -> RenderPipelines.finishDynamicPipeline(
+				RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+					.withVertexShader("core/entity")
+					.withFragmentShader("core/entity")
+					.withShaderDefine("ALPHA_CUTOUT", RenderPipelines.ALPHA_CUTOUT_THRESHOLD_DEFAULT)
+					.withShaderDefine("NO_CARDINAL_LIGHTING")
+					.withShaderDefine("APPLY_TEXTURE_MATRIX")
+					.withCull(false)
+					.withVertexBinding(0, DefaultVertexFormat.ENTITY)
+					.withPrimitiveTopology(PrimitiveTopology.QUADS)
+					.withBindGroupLayout(BindGroupLayouts.SAMPLER0),
+				id,
+				true,
+				oitStage,
+				nonOit -> nonOit.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT)).withDepthStencilState(DepthStencilState.DEFAULT),
+				null,
+				null,
+				colorOutput -> colorOutput.withShaderDefine("NO_OVERLAY").withShaderDefine("EMISSIVE"),
+				null
+			)
+		);
+	}
 
-	public static final RenderPipeline SHADOW_CLONE = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-		.withLocation("pipeline/entity_translucent_cull")
-		.withVertexShader("core/entity")
-		.withFragmentShader("core/entity")
-		.withShaderDefine("ALPHA_CUTOUT", 0.1F)
-		.withColorTargetState(new ColorTargetState(SHADOW))
-		.withCull(false)
-		.withVertexBinding(0, DefaultVertexFormat.ENTITY)
-		.withPrimitiveTopology(PrimitiveTopology.QUADS)
-		.withDepthStencilState(DepthStencilState.DEFAULT)
-		.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-		.withBindGroupLayout(BindGroupLayouts.LIGHTING)
-		.withBindGroupLayout(BindGroupLayouts.SAMPLER1)
-		.withBindGroupLayout(BindGroupLayouts.SAMPLER2)
-		.build();
+	public static RenderPipeline shadowClone(@Nullable OitStage stage) {
+		Identifier id = TwilightForestMod.prefix("shadow_clone");
+		return RenderPipelines.dynamicPipeline(
+			stage,
+			id,
+			oitStage -> RenderPipelines.finishDynamicPipeline(
+				RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+					.withVertexShader("core/entity")
+					.withFragmentShader("core/entity")
+					.withShaderDefine("ALPHA_CUTOUT", RenderPipelines.ALPHA_CUTOUT_THRESHOLD_DEFAULT)
+					.withCull(false)
+					.withVertexBinding(0, DefaultVertexFormat.ENTITY)
+					.withPrimitiveTopology(PrimitiveTopology.QUADS)
+					.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+					.withBindGroupLayout(BindGroupLayouts.LIGHTING),
+				id,
+				true,
+				oitStage,
+				nonOit -> nonOit.withColorTargetState(new ColorTargetState(SHADOW)).withDepthStencilState(DepthStencilState.DEFAULT),
+				null,
+				null,
+				colorOutput -> colorOutput.withBindGroupLayout(BindGroupLayouts.SAMPLER1).withBindGroupLayout(BindGroupLayouts.SAMPLER2),
+				null
+			)
+		);
+	}
 }
