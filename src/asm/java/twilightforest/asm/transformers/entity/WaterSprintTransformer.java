@@ -13,7 +13,6 @@ import java.util.Set;
 
 /**
  * {@link twilightforest.asmhooks.EntityHooks#unrestrainedSprintingInWater}
- * {@link twilightforest.asmhooks.EntityHooks#unrestrainedSwimPredicate}
  */
 public class WaterSprintTransformer extends SimpleMethodProcessor {
 
@@ -22,10 +21,10 @@ public class WaterSprintTransformer extends SimpleMethodProcessor {
 		return ASMUtil.named("water_sprint");
 	}
 
-	private static void injectIsInWater(MethodNode node) {
+	private static void injectIsInSwimmableLiquid(MethodNode node) {
 		ASMUtil.findMethodInstructions(node, Opcodes.INVOKEVIRTUAL,
 			"net/minecraft/client/player/LocalPlayer",
-			"isInWater",
+			"isInSwimmableLiquid",
 			"()Z"
 		).forEach(m -> node.instructions.insert(m, ASMUtil.listOf(
 			new VarInsnNode(Opcodes.ALOAD, 0),
@@ -39,27 +38,10 @@ public class WaterSprintTransformer extends SimpleMethodProcessor {
 		)));
 	}
 
-	private static void injectIsInFluidMatching(MethodNode node) {
-		ASMUtil.findMethodInstructions(node, Opcodes.INVOKEVIRTUAL,
-			"net/minecraft/world/entity/EntityFluidInteraction",
-			"isInFluidMatching",
-			"(Lnet/minecraft/world/entity/Entity;Lnet/neoforged/neoforge/fluids/InFluidPredicate;)Z"
-		).forEach(call -> node.instructions.insertBefore(call, ASMUtil.listOf(
-			new VarInsnNode(Opcodes.ALOAD, 0),
-			new MethodInsnNode(
-				Opcodes.INVOKESTATIC,
-				"twilightforest/asmhooks/EntityHooks",
-				"unrestrainedSwimPredicate",
-				"(Lnet/neoforged/neoforge/fluids/InFluidPredicate;Lnet/minecraft/world/entity/LivingEntity;)Lnet/neoforged/neoforge/fluids/InFluidPredicate;",
-				false
-			)
-		)));
-	}
-
-	private static void injectIsInShallowWater(MethodNode node) {
+	private static void injectIsInShallowLiquid(MethodNode node) {
 		ASMUtil.findMethodInstructions(node, Opcodes.INVOKEVIRTUAL,
 			"net/minecraft/client/player/LocalPlayer",
-			"isInShallowWater",
+			"isInShallowLiquid",
 			"()Z"
 		).forEach(m -> node.instructions.insert(m, ASMUtil.listOf(
 			new VarInsnNode(Opcodes.ALOAD, 0),
@@ -75,9 +57,8 @@ public class WaterSprintTransformer extends SimpleMethodProcessor {
 
 	@Override
 	public void transform(MethodNode node, SimpleTransformationContext context) {
-		injectIsInWater(node);
-		injectIsInFluidMatching(node);
-		injectIsInShallowWater(node);
+		injectIsInSwimmableLiquid(node);
+		injectIsInShallowLiquid(node);
 	}
 
 	@Override

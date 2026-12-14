@@ -9,7 +9,6 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.fluids.InFluidPredicate;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.item.travellers_gear.TravellersGearLogic;
@@ -60,31 +59,14 @@ public class EntityHooks {
 	 * </p>
 	 * <p>
 	 *     Targets:</br>
-	 *     {@link Entity#isInWater()}</br>
-	 *     {@link net.minecraft.world.entity.EntityFluidInteraction#isInFluidMatching(Entity, InFluidPredicate)}</br>
-	 *     {@link Entity#isInShallowWater()}
+	 *     {@link Entity#isInSwimmableLiquid()}</br>
+	 *     {@link Entity#isInShallowLiquid()}
 	 * </p>
 	 */
 	public static boolean unrestrainedSprintingInWater(boolean isInWater, LivingEntity livingEntity) {
 		if (!TravellersModifiersManager.isModifierActive(livingEntity, TravellersModifiersManager.UNRESTRAINED_MODIFIER))
 			return isInWater;
 		return !livingEntity.canStandOnFluid(livingEntity.level().getFluidState(livingEntity.blockPosition())) && isInWater;
-	}
-
-	/**
-	 * {@link twilightforest.asm.transformers.entity.WaterSprintTransformer}<p/>
-	 * <p>
-	 * Injection Point:<br/>
-	 * {@link net.minecraft.client.player.LocalPlayer#shouldStopSwimSprinting()}
-	 * Targets: {@link net.minecraft.world.entity.EntityFluidInteraction#isInFluidMatching(Entity, InFluidPredicate)}
-	 */
-	public static <E extends Entity> InFluidPredicate<E> unrestrainedSwimPredicate(InFluidPredicate<E> o, LivingEntity livingEntity) {
-		return (entity, fluid, height) -> {
-			boolean oResult = o.test(entity, fluid, height);
-			if (fluid.value() != Fluids.WATER)
-				return oResult;
-			return unrestrainedSprintingInWater(oResult, livingEntity);
-		};
 	}
 
 	/**
