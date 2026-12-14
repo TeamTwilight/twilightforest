@@ -741,7 +741,6 @@
   "commands.tffeature.generator_radius.radius": "Radius vom Ursprungs-Chunk: %s",
   "commands.tffeature.has_modifier": "Dieses Teil der Reisekleidung hat %s bereits",
   "commands.tffeature.info.wip": "Dieser Befehl ist noch in Arbeit, manche Dinge könnten nicht funktionieren.",
-  "commands.tffeature.invalid_modifier": "%s is keine Reisekleidung-Modifikation",
   "commands.tffeature.nearest": "Das nächstgelegene Merkmal ist %s",
   "commands.tffeature.no_modifier": "%s ist nicht zu dieser Reisekleidung hinzugefügt",
   "commands.tffeature.none_nearby": "Konnte kein Feature in der Nähe finden!",
