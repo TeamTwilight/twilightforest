@@ -10,7 +10,7 @@ import twilightforest.asm.transformers.cloud.PrecipitationAtTransformer;
 import twilightforest.asm.transformers.conquered.StructureStartLoadTransformer;
 import twilightforest.asm.transformers.entity.PathFinderUnrestrainedByLeashTransformer;
 import twilightforest.asm.transformers.entity.ResetStuckUnrestrainedTransformer;
-import twilightforest.asm.transformers.entity.UnrestrainedBlockSpeedAndJumpFactorTransformer;
+import twilightforest.asm.transformers.entity.UnrestrainedJumpFactorTransformer;
 import twilightforest.asm.transformers.entity.WaterCollisionTransformer;
 import twilightforest.asm.transformers.entity.WaterSprintTransformer;
 import twilightforest.asm.transformers.entity.WaterWalkTransformer;
@@ -49,7 +49,7 @@ public class TFCoreMod implements ClassProcessorProvider {
 		collector.add(new WaterCollisionTransformer());
 		collector.add(new WaterSprintTransformer());
 		collector.add(new PathFinderUnrestrainedByLeashTransformer());
-		collector.add(new UnrestrainedBlockSpeedAndJumpFactorTransformer());
+		collector.add(new UnrestrainedJumpFactorTransformer());
 		collector.add(new ResetStuckUnrestrainedTransformer());
 
 		// foliage

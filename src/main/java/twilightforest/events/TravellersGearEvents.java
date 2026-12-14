@@ -7,6 +7,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -29,6 +31,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
@@ -47,6 +50,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
+import twilightforest.TwilightForestMod;
 import twilightforest.components.entity.SlimySolesAttachment;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
@@ -69,6 +73,12 @@ public class TravellersGearEvents {
 		TFDataAttachments.TRAVELLERS_GOGGLES_RED_THREAD_VISION
 	);
 
+	private final AttributeModifier unrestrainedMovementEfficiency = new AttributeModifier(
+		TwilightForestMod.prefix("travellers_gear.boots_unrestrained"),
+		1.0,
+		AttributeModifier.Operation.ADD_VALUE
+	);
+
 	@EventBusPostConstruct(EventBusPostConstruct.Bus.GAME)
 	private void setup(IEventBus bus) {
 		bus.addListener(this::magnetizeArrows);
@@ -80,6 +90,7 @@ public class TravellersGearEvents {
 		bus.addListener(this::updateOtherModifiers);
 		bus.addListener(this::cancelSlimySolesJump);
 		bus.addListener(this::activateAndDeactivateTravellersModifiers);
+		bus.addListener(EventPriority.LOWEST, this::addUnrestrainedMovementEfficiency);
 		bus.addListener(this::cancelCombiningTravellersGear);
 		bus.addListener(this::cancelPhantomSpawns);
 		bus.addListener(this::fireCraftingModifierTrigger);
@@ -274,6 +285,19 @@ public class TravellersGearEvents {
 				armor.set(DataComponents.ATTRIBUTE_MODIFIERS, event.build());
 			}
 		}
+	}
+
+	private void addUnrestrainedMovementEfficiency(ItemAttributeModifierEvent event) {
+		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		if (server == null)
+			return;
+
+		TravellersModifier unrestrained = TravellersModifiersManager.lookupHolderOrThrow(
+			server.registryAccess(),
+			TravellersModifiersManager.UNRESTRAINED_MODIFIER
+		).value();
+		if (unrestrained.isActive(event.getItemStack(), TravellersModifiersManager.UNRESTRAINED_MODIFIER, false))
+			event.addModifier(Attributes.MOVEMENT_EFFICIENCY, unrestrainedMovementEfficiency, unrestrained.group());
 	}
 
 	private void stopDamagingTravellersGear(ArmorHurtEvent event) {

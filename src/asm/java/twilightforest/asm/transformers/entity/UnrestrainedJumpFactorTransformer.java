@@ -14,11 +14,11 @@ import java.util.Set;
 /**
  * {@link twilightforest.asmhooks.EntityHooks#resetFactorWithUnrestrained}
  */
-public class UnrestrainedBlockSpeedAndJumpFactorTransformer extends SimpleMethodProcessor {
+public class UnrestrainedJumpFactorTransformer extends SimpleMethodProcessor {
 
 	@Override
 	public ProcessorName name() {
-		return ASMUtil.named("unrestrained_block_speed_and_jump_factor");
+		return ASMUtil.named("unrestrained_jump_factor");
 	}
 
 	@Override
@@ -45,10 +45,6 @@ public class UnrestrainedBlockSpeedAndJumpFactorTransformer extends SimpleMethod
 		return Set.of(new Target(
 			"net.minecraft.world.entity.Entity",
 			"getBlockJumpFactor",
-			"()F"
-		), new Target(
-			"net.minecraft.world.entity.Entity",
-			"getBlockSpeedFactor",
 			"()F"
 		));
 	}

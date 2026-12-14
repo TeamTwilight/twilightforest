@@ -81,11 +81,10 @@ public class EntityHooks {
 	}
 
 	/**
-	 * {@link twilightforest.asm.transformers.entity.UnrestrainedBlockSpeedAndJumpFactorTransformer} <p/>
+	 * {@link twilightforest.asm.transformers.entity.UnrestrainedJumpFactorTransformer} <p/>
 	 *
-	 * Injection Points:<br/>
+	 * Injection Point:<br/>
 	 * {@link net.minecraft.world.entity.Entity#getBlockJumpFactor()}<br/>
-	 * {@link net.minecraft.world.entity.Entity#getBlockSpeedFactor()}<br/>
 	 * Targets: FRETURN
 	 */
 	public static float resetFactorWithUnrestrained(float o, Entity entity) {
