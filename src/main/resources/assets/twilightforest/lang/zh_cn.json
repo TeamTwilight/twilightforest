@@ -741,7 +741,6 @@
   "commands.tffeature.generator_radius.radius": "中心区块半径：%s",
   "commands.tffeature.has_modifier": "这件旅行者装备已经拥有%s",
   "commands.tffeature.info.wip": "此命令仍在开发中，部分功能可能异常",
-  "commands.tffeature.invalid_modifier": "%s不是有效的旅行者装备修饰符",
   "commands.tffeature.nearest": "距离当前位置最近的地标：%s",
   "commands.tffeature.no_modifier": "%s未应用到这件旅行者装备上",
   "commands.tffeature.none_nearby": "附近无法找到地标！",

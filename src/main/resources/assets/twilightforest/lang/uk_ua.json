@@ -741,7 +741,6 @@
   "commands.tffeature.generator_radius.radius": "Радіус від центральної частини: %s",
   "commands.tffeature.has_modifier": "Цей елемент спорядження мандрівника вже має %s",
   "commands.tffeature.info.wip": "Ця команда все ще в розробці, деякі речі можуть бути несправними.",
-  "commands.tffeature.invalid_modifier": "%s не є дійсним модифікатором спорядження мандрівника",
   "commands.tffeature.nearest": "Найближчий об'єкт: %s",
   "commands.tffeature.no_modifier": "%s не застосовано до цього спорядження мандрівника",
   "commands.tffeature.none_nearby": "Не вдалося знайти об'єкт поблизу!",

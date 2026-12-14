@@ -699,7 +699,6 @@
   "commands.tffeature.generator_radius.radius": "Raio do chunk central: %s",
   "commands.tffeature.has_modifier": "Esta peça de Equipamento do Viajante já tem %s",
   "commands.tffeature.info.wip": "Este comando ainda está inacabado, algumas coisas podem estar quebradas.",
-  "commands.tffeature.invalid_modifier": "%s não é um modificador válido para Equipamentos do Viajante",
   "commands.tffeature.nearest": "O recurso mais próximo é: %s",
   "commands.tffeature.no_modifier": "%s não está aplicado a esta peça de Equipamento do Viajante",
   "commands.tffeature.none_nearby": "Não foi possível encontrar recursos por perto!",
