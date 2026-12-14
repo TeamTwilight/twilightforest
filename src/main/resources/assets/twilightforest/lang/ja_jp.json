@@ -741,7 +741,6 @@
   "commands.tffeature.generator_radius.radius": "中心チャンクからの半径：%s",
   "commands.tffeature.has_modifier": "この旅行者の防具には、既に「%s」が適用されています",
   "commands.tffeature.info.wip": "このコマンドは開発中であり、一部が壊れている可能性があります",
-  "commands.tffeature.invalid_modifier": "%sは旅行者の防具の有効な改造ではありません",
   "commands.tffeature.nearest": "一番近いダンジョンは%sです",
   "commands.tffeature.no_modifier": "「%s」は、この旅行者の防具に適用できません",
   "commands.tffeature.none_nearby": "近くにダンジョンは見つかりませんでした！",
