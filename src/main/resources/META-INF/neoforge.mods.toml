@@ -21,14 +21,14 @@ enumExtensions="META-INF/enumextensions.json"
 [[dependencies.twilightforest]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.4.0.34-beta,)"
+versionRange = "[26.4.1.4-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.twilightforest]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.4]"
+versionRange = "[26.4,]"
 ordering = "NONE"
 side = "BOTH"
 
