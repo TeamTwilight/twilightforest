@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "wooden_banister",
+  "key": {
+    "-": "minecraft:poplar_slab",
+    "|": "#c:rods/wooden"
+  },
+  "pattern": [
+    "---",
+    "| |"
+  ],
+  "result": {
+    "count": 3,
+    "id": "twilightforest:poplar_banister"
+  }
+}

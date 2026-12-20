@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "drying_rack",
+  "key": {
+    "-": "minecraft:poplar_slab"
+  },
+  "pattern": [
+    "---"
+  ],
+  "result": {
+    "id": "twilightforest:poplar_drying_rack"
+  }
+}

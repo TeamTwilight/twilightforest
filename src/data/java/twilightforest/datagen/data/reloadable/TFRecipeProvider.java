@@ -1159,6 +1159,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		banisterBlock(items, "bamboo", TFBlocks.BAMBOO_BANISTER, Blocks.BAMBOO_SLAB);
 		banisterBlock(items, "cherry", TFBlocks.CHERRY_BANISTER, Blocks.CHERRY_SLAB);
 		banisterBlock(items, "pale_oak", TFBlocks.PALE_OAK_BANISTER, Blocks.PALE_OAK_SLAB);
+		banisterBlock(items, "poplar", TFBlocks.POPLAR_BANISTER, Blocks.POPLAR_SLAB);
 
 		dryingRackBlock(items, "canopy", TFBlocks.CANOPY_DRYING_RACK, TFBlocks.CANOPY_SLAB);
 		dryingRackBlock(items, "dark", TFBlocks.DARK_DRYING_RACK, TFBlocks.DARK_SLAB);
@@ -1181,6 +1182,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		dryingRackBlock(items, "bamboo", TFBlocks.BAMBOO_DRYING_RACK, Blocks.BAMBOO_SLAB);
 		dryingRackBlock(items, "cherry", TFBlocks.CHERRY_DRYING_RACK, Blocks.CHERRY_SLAB);
 		dryingRackBlock(items, "pale_oak", TFBlocks.PALE_OAK_DRYING_RACK, Blocks.PALE_OAK_SLAB);
+		dryingRackBlock(items, "poplar", TFBlocks.POPLAR_DRYING_RACK, Blocks.POPLAR_SLAB);
 
 		chestBlock(items, "twilight_oak", TFBlocks.TWILIGHT_OAK_CHEST, TFBlocks.TWILIGHT_OAK_TRAPPED_CHEST, TFBlocks.TWILIGHT_OAK_PLANKS);
 		chestBlock(items, "canopy", TFBlocks.CANOPY_CHEST, TFBlocks.CANOPY_TRAPPED_CHEST, TFBlocks.CANOPY_PLANKS);
@@ -1575,6 +1577,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		stonecutting(items, output, Blocks.MANGROVE_LOG, TFItems.HOLLOW_VANGROVE_LOG);
 		stonecutting(items, output, Blocks.CHERRY_LOG, TFItems.HOLLOW_CHERRY_LOG);
 		stonecutting(items, output, Blocks.PALE_OAK_LOG, TFItems.HOLLOW_PALE_OAK_LOG);
+		stonecutting(items, output, Blocks.POPLAR_LOG, TFItems.HOLLOW_POPLAR_LOG);
 		stonecutting(items, output, Blocks.STONE, TFBlocks.TWISTED_STONE);
 		stonecutting(items, output, Blocks.STONE, TFBlocks.BOLD_STONE_PILLAR);
 		stonecutting(items, output, Blocks.STONE, TFBlocks.TWISTED_STONE_PILLAR);

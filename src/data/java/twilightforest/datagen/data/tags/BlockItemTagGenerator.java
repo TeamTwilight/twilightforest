@@ -311,6 +311,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.BAMBOO_BANISTER.key(),
 			TFBlocks.CHERRY_BANISTER.key(),
 			TFBlocks.PALE_OAK_BANISTER.key(),
+			TFBlocks.POPLAR_BANISTER.key(),
 
 			TFBlocks.TWILIGHT_OAK_BANISTER.key(),
 			TFBlocks.CANOPY_BANISTER.key(),
@@ -330,16 +331,27 @@ public abstract class BlockItemTagGenerator {
 		this.tag(TFBlockTags.STORAGE_BLOCKS_STEELEAF, TFItemTags.STORAGE_BLOCKS_STEELEAF).add(TFBlocks.STEELEAF_BLOCK.key());
 
 		this.tag(TFBlockTags.DRYING_RACKS, TFItemTags.DRYING_RACKS).add(
-			TFBlocks.OAK_DRYING_RACK.key(), TFBlocks.SPRUCE_DRYING_RACK.key(),
-			TFBlocks.BIRCH_DRYING_RACK.key(), TFBlocks.JUNGLE_DRYING_RACK.key(),
-			TFBlocks.ACACIA_DRYING_RACK.key(), TFBlocks.DARK_OAK_DRYING_RACK.key(),
-			TFBlocks.CRIMSON_DRYING_RACK.key(), TFBlocks.WARPED_DRYING_RACK.key(),
-			TFBlocks.VANGROVE_DRYING_RACK.key(), TFBlocks.BAMBOO_DRYING_RACK.key(),
-			TFBlocks.CHERRY_DRYING_RACK.key(), TFBlocks.PALE_OAK_DRYING_RACK.key(),
-			TFBlocks.TWILIGHT_OAK_DRYING_RACK.key(), TFBlocks.CANOPY_DRYING_RACK.key(),
-			TFBlocks.MANGROVE_DRYING_RACK.key(), TFBlocks.DARK_DRYING_RACK.key(),
-			TFBlocks.TIME_DRYING_RACK.key(), TFBlocks.TRANSFORMATION_DRYING_RACK.key(),
-			TFBlocks.MINING_DRYING_RACK.key(), TFBlocks.SORTING_DRYING_RACK.key()
+			TFBlocks.OAK_DRYING_RACK.key(),
+			TFBlocks.SPRUCE_DRYING_RACK.key(),
+			TFBlocks.BIRCH_DRYING_RACK.key(),
+			TFBlocks.JUNGLE_DRYING_RACK.key(),
+			TFBlocks.ACACIA_DRYING_RACK.key(),
+			TFBlocks.DARK_OAK_DRYING_RACK.key(),
+			TFBlocks.CRIMSON_DRYING_RACK.key(),
+			TFBlocks.WARPED_DRYING_RACK.key(),
+			TFBlocks.VANGROVE_DRYING_RACK.key(),
+			TFBlocks.BAMBOO_DRYING_RACK.key(),
+			TFBlocks.CHERRY_DRYING_RACK.key(),
+			TFBlocks.PALE_OAK_DRYING_RACK.key(),
+			TFBlocks.POPLAR_DRYING_RACK.key(),
+			TFBlocks.TWILIGHT_OAK_DRYING_RACK.key(),
+			TFBlocks.CANOPY_DRYING_RACK.key(),
+			TFBlocks.MANGROVE_DRYING_RACK.key(),
+			TFBlocks.DARK_DRYING_RACK.key(),
+			TFBlocks.TIME_DRYING_RACK.key(),
+			TFBlocks.TRANSFORMATION_DRYING_RACK.key(),
+			TFBlocks.MINING_DRYING_RACK.key(),
+			TFBlocks.SORTING_DRYING_RACK.key()
 		);
 
 		this.tag(TFBlockTags.TOWERWOOD, TFItemTags.TOWERWOOD).add(

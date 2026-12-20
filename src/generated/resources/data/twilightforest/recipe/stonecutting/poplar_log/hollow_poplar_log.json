@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:poplar_log",
+  "result": {
+    "id": "twilightforest:hollow_poplar_log"
+  }
+}

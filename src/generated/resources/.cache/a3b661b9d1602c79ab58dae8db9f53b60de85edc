@@ -1,4 +1,4 @@
-// 26.3	2026-12-14T10:16:04.408596	Twilight Forest Item Tags
+// 26.3	2026-12-20T15:05:31.685542	Twilight Forest Item Tags
 3c5895c72cfffe09615ec2b28267a726fcbf52e8 data/alexscaves/tags/item/ferns.json
 4c5df8d60b8f068b482a22fd807ddea22e1bfe00 data/alexscaves/tags/item/ferromagnetic_items.json
 42afac82c004061587d5b1ae20c2e66c0d399c8c data/alexscaves/tags/item/raw_meats.json
@@ -109,7 +109,7 @@ f3de4b0d6d2929c8fab124e75ff6269ca7642aa7 data/minecraft/tags/item/wooden_stairs.
 8425f336c2742874f4e2c74f5faeea967993632d data/minecraft/tags/item/wool_carpets.json
 80d39c2bda904c02ce91f31f02cd1079c0c1d4ee data/randomium/tags/item/blacklist.json
 b365ad6615ef9b05f43067637b8c869c06150e9e data/twilightforest/tags/item/arctic_fur.json
-39103fb12e59c923d656b47c4e8460d351754505 data/twilightforest/tags/item/banisters.json
+ab788ec43e057ef9d3d8c23e6e1b031fc21ebff9 data/twilightforest/tags/item/banisters.json
 03701e27c1ba9819ac4dc5865a2bd2ab3be6a7be data/twilightforest/tags/item/banned_uncraftables.json
 db3a933719c405a3ec1c7ba068704346c2eb30a0 data/twilightforest/tags/item/banned_uncrafting_ingredients.json
 4f38a04e314d2d9244774aef16dc773b5870f883 data/twilightforest/tags/item/boar_tempt_items.json
@@ -117,7 +117,7 @@ db3a933719c405a3ec1c7ba068704346c2eb30a0 data/twilightforest/tags/item/banned_un
 63d6b8afab51c74ed26723c1e8a1588cbba120cb data/twilightforest/tags/item/clouds.json
 97652f431059f64ffc5747f498cdcf278ddd0555 data/twilightforest/tags/item/dark_logs.json
 55814b13c1a82e62a4bac6bce447706e858e6272 data/twilightforest/tags/item/deer_tempt_items.json
-59f7fa05049d0a8e1769ce2257b0ca0e4a67bb48 data/twilightforest/tags/item/drying_racks.json
+115ae86977b39cf2cc416cbb4956ae37d91ac757 data/twilightforest/tags/item/drying_racks.json
 13479a4922cba9026005d5176b48bae8b434b56d data/twilightforest/tags/item/dwarf_rabbit_tempt_items.json
 e54842858bdc94c1259364fae88cd6e3f84fb54e data/twilightforest/tags/item/emperors_cloth_applicable.json
 e69d5be074938c1ff9a1853ff8da6782500ff92f data/twilightforest/tags/item/enchantable/block_and_chain.json
