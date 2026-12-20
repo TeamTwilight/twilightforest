@@ -623,5 +623,8 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generateHollowLog(Blocks.PALE_OAK_LOG, Blocks.STRIPPED_PALE_OAK_LOG, TFBlocks.HOLLOW_PALE_OAK_LOG_HORIZONTAL.get(), TFBlocks.HOLLOW_PALE_OAK_LOG_VERTICAL.get(), TFBlocks.HOLLOW_PALE_OAK_LOG_CLIMBABLE.get());
 		this.generateBanister(TFBlocks.PALE_OAK_BANISTER.get(), TextureMapping.cube(Blocks.PALE_OAK_PLANKS));
 		this.generateDryingRack(TFBlocks.PALE_OAK_DRYING_RACK.get(), TextureMapping.cube(Blocks.PALE_OAK_PLANKS));
+		this.generateHollowLog(Blocks.POPLAR_LOG, Blocks.STRIPPED_POPLAR_LOG, TFBlocks.HOLLOW_POPLAR_LOG_HORIZONTAL.get(), TFBlocks.HOLLOW_POPLAR_LOG_VERTICAL.get(), TFBlocks.HOLLOW_POPLAR_LOG_CLIMBABLE.get());
+		this.generateBanister(TFBlocks.POPLAR_BANISTER.get(), TextureMapping.cube(Blocks.POPLAR_PLANKS));
+		this.generateDryingRack(TFBlocks.POPLAR_DRYING_RACK.get(), TextureMapping.cube(Blocks.POPLAR_PLANKS));
 	}
 }
