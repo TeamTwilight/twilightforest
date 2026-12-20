@@ -1,4 +1,4 @@
-// 26.2	2026-11-30T14:24:23.900342	Model Definitions - twilightforest
+// 26.2	2026-12-20T15:10:47.844066	Model Definitions - twilightforest
 bfc4b40d2c8daf9144a74758b5060ff35a20c7b8 assets/twilightforest/blockstates/acacia_banister.json
 a0fbbc14b1fcd6707dd2ffa827ab024c9f106422 assets/twilightforest/blockstates/acacia_drying_rack.json
 2ba5945264a026fc35aa113643919b494cf4406d assets/twilightforest/blockstates/alpha_yeti_boss_spawner.json
@@ -1843,6 +1843,7 @@ db6a9d6d158eb3a5a1a16b28d4489f3f480265b5 assets/twilightforest/models/block/lid/
 19842890142c3bb31401ac9da58087be97a76295 assets/twilightforest/models/block/lid/mangrove_log.json
 647c8d268e4884bae99a5adad83b55729420f558 assets/twilightforest/models/block/lid/mining_log.json
 6d4cf4d4748111a48745b1216ee0cf90df30c06c assets/twilightforest/models/block/lid/oak_log.json
+fa9b1f04c8da3dc414c4b0babb89783488699e02 assets/twilightforest/models/block/lid/pale_oak_log.json
 452d508621d48693bb31b93afb52d4155144efdd assets/twilightforest/models/block/lid/pumpkin.json
 70e3a5111dc6b8526ad109dced7e46f378677b46 assets/twilightforest/models/block/lid/sorting_log.json
 6000c4fffd48f4a6cc1b09d7403863051974e1ef assets/twilightforest/models/block/lid/spruce_log.json
@@ -1858,6 +1859,7 @@ ed61da99c2d720bcc4accc4041eb4af3ff37b01b assets/twilightforest/models/block/lid/
 18de1925a507b375246dc7d4ee16328355bf2eb5 assets/twilightforest/models/block/lid/stripped_mangrove_log.json
 63b1f5ac883e4b08627d9e5e97595fe87cdfc673 assets/twilightforest/models/block/lid/stripped_mining_log.json
 a2fbab2a89e8996c546ca79e99f79e92961ad456 assets/twilightforest/models/block/lid/stripped_oak_log.json
+659c6b354b7ecf79232a316efc50cf62a24c8de1 assets/twilightforest/models/block/lid/stripped_pale_oak_log.json
 0312afc5eace15f88c8b3cbc4f378dc2573b2188 assets/twilightforest/models/block/lid/stripped_sorting_log.json
 1b13a84d58337e1bb7b0212c229ec077d779e3e8 assets/twilightforest/models/block/lid/stripped_spruce_log.json
 145c186d3d81026460a889f8090b0f209d145f4b assets/twilightforest/models/block/lid/stripped_time_log.json
