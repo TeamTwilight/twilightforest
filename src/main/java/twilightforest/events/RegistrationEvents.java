@@ -455,6 +455,10 @@ public class RegistrationEvents {
 			fireblock.setFlammable(TFBlocks.HOLLOW_CHERRY_LOG_CLIMBABLE.get(), 5, 5);
 			fireblock.setFlammable(TFBlocks.CHERRY_BANISTER.get(), 5, 20);
 			fireblock.setFlammable(TFBlocks.BAMBOO_BANISTER.get(), 5, 20);
+			fireblock.setFlammable(TFBlocks.PALE_OAK_BANISTER.get(), 5, 20);
+			fireblock.setFlammable(TFBlocks.HOLLOW_PALE_OAK_LOG_HORIZONTAL.get(), 5, 5);
+			fireblock.setFlammable(TFBlocks.HOLLOW_PALE_OAK_LOG_VERTICAL.get(), 5, 5);
+			fireblock.setFlammable(TFBlocks.HOLLOW_PALE_OAK_LOG_CLIMBABLE.get(), 5, 5);
 
 			GiantToolGroupingModifier.CONVERSIONS.put(Blocks.COBBLESTONE, TFBlocks.GIANT_COBBLESTONE.get().asItem());
 			GiantToolGroupingModifier.CONVERSIONS.put(Blocks.OAK_LOG, TFBlocks.GIANT_LOG.get().asItem());
