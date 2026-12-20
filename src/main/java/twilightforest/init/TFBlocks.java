@@ -343,7 +343,7 @@ public class TFBlocks {
 	public static final DeferredBlock<DryingRackBlock> VANGROVE_DRYING_RACK = registerWithItem("vangrove_drying_rack", DryingRackBlock::new, () -> copyAndScaleProperties(Blocks.MANGROVE_SLAB, 0.5F));
 	public static final DeferredBlock<DryingRackBlock> BAMBOO_DRYING_RACK = registerWithItem("bamboo_drying_rack", DryingRackBlock::new, () -> copyAndScaleProperties(Blocks.BAMBOO_SLAB, 0.5F));
 	public static final DeferredBlock<DryingRackBlock> CHERRY_DRYING_RACK = registerWithItem("cherry_drying_rack", DryingRackBlock::new, () -> copyAndScaleProperties(Blocks.CHERRY_SLAB, 0.5F));
-	public static final DeferredBlock<DryingRackBlock> PALE_OAK_DRYING_RACK = registerWithItem("pale_oak_drying_rack", DryingRackBlock::new, () -> copyAndScaleProperties(Blocks.CHERRY_SLAB, 0.5F));
+	public static final DeferredBlock<DryingRackBlock> PALE_OAK_DRYING_RACK = registerWithItem("pale_oak_drying_rack", DryingRackBlock::new, () -> copyAndScaleProperties(Blocks.PALE_OAK_SLAB, 0.5F));
 
 	public static final BlockBehaviour.Properties TWILIGHT_OAK_LOG_PROPS = logProperties(MapColor.WOOD, MapColor.PODZOL).strength(2.0F).sound(SoundType.WOOD);
 	public static final BlockBehaviour.Properties CANOPY_LOG_PROPS = logProperties(MapColor.PODZOL, MapColor.COLOR_BROWN).strength(2.0F).sound(SoundType.WOOD);
