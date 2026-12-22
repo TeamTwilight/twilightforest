@@ -1,7 +1,6 @@
 package twilightforest.world.components.structures.icetower;
 
 import com.mojang.datafixers.util.Pair;
-import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -27,20 +26,18 @@ import twilightforest.world.components.structures.TFStructureComponentOld;
 import twilightforest.world.components.structures.UtilityPiece;
 import twilightforest.world.components.structures.icetower.floordecorators.FloorParts;
 import twilightforest.world.components.structures.icetower.floordecorators.FloorTypesAuroraPalace;
+import twilightforest.world.components.structures.icetower.floordecorators.FloorWith3x3Map;
 import twilightforest.world.components.structures.lichtower.TowerWingComponent;
 
 import java.awt.*;
 import java.util.*;
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 
 public class IceTowerWingComponent extends TowerWingComponent {
 
 	protected static final int SIZE = 11;
 	private static final int RANGE = (int) (SIZE * 2.5F);
-	private static final int FLOOR_PLAN_MAX_TRIES = 10000;
 
 	boolean hasBase = false;
 	protected int treasureFloor = -1;
@@ -253,7 +250,7 @@ public class IceTowerWingComponent extends TowerWingComponent {
 
 	protected void makeFloorsForTower(WorldGenLevel world, RandomSource decoRNG, BoundingBox sbb) {
 		int floorHeight = 10;
-		int floors = this.height / floorHeight;
+		int floors = height / floorHeight;
 		int topFloor = floors - 1;
 
 		Rotation ladderDir = Rotation.COUNTERCLOCKWISE_90;
@@ -272,102 +269,116 @@ public class IceTowerWingComponent extends TowerWingComponent {
 			}
 			downLadderDir = ladderDir.getRotated(Rotation.CLOCKWISE_90);
 
-			if (this instanceof IceTowerBossWingComponent) {
-				decorateFloor(world, decoRNG, i, i * floorHeight, (i + 1) * floorHeight, ladderDir, downLadderDir, sbb);
-			} else {
-				decorateFloor(world, decoRNG, floor.getFirst(), i, i * floorHeight, (i + 1) * floorHeight, ladderDir, downLadderDir, sbb);
-			}
+			decorateFloor(world, decoRNG, floor.getFirst(), i, i * floorHeight, (i + 1) * floorHeight, ladderDir, downLadderDir, sbb);
 		}
 	}
 
 	private List<Pair<FloorTypesAuroraPalace, Integer>> createFloorPlan(int floorCount, RandomSource decoRNG, BoundingBox sbb) {
 		List<Pair<FloorTypesAuroraPalace, Integer>> plan = new ArrayList<>();
-		int tries = 0;
+		if (floorCount <= 0)
+			return plan;
+
+		List<Set<FloorParts>> doorsByFloor = new ArrayList<>(floorCount + 1);
+		for (int floor = 0; floor <= floorCount; floor++) {
+			doorsByFloor.add(getPartsBlockedByDoors(floor * 10, (floor + 1) * 10 - 1));
+		}
 
 		// we generate top to bottom because top floor is special and has requirements for anchors
-		Set<FloorParts> topBlockedPartsInit = new HashSet<>(FloorTypesAuroraPalace.TOP.getFloorWith3x3Map().getBlockedFloorParts());
-		Set<FloorParts> doorBlockedPartsInit = getPartsBlockedByDoors(
-			floorCount * 10,  // 10 is always the height of the floor
-			(floorCount + 1) * 10
-		);
-		topBlockedPartsInit.addAll(doorBlockedPartsInit);
-		Set<FloorParts> bottomBlockedPartsInit = getPartsBlockedByDoors(
-			(floorCount - 1) * 10,  // 10 is always the height of the floor
-			floorCount * 10
-		);
-
-		Set<FloorParts> doorBlockedParts;
-		Set<FloorParts> topBlockedParts = new HashSet<>(topBlockedPartsInit);
-		Set<FloorParts> bottomBlockedParts = new HashSet<>(bottomBlockedPartsInit);
-
-		while (plan.size() < floorCount) {
-			if (tries > FLOOR_PLAN_MAX_TRIES) {
-				topBlockedParts.clear();
-				bottomBlockedParts.clear();
-				TwilightForestMod.LOGGER.error("Unable to generate floor plan for aurora palace at {}. Please report mod version, coords, and seed to Twilight Forest devs", sbb.getCenter());
+		Set<FloorParts> initialTopBlocked = rotateFloorParts(FloorTypesAuroraPalace.TOP.getFloorWith3x3Map().getBlockedFloorParts(), 0);
+		if (!fillFloorPlan(plan, floorCount, initialTopBlocked, doorsByFloor, decoRNG)) {
+			TwilightForestMod.LOGGER.error("Unable to generate floor plan for aurora palace at {}. Please report mod version, coords, and seed to Twilight Forest devs", sbb.getCenter());
+			plan.clear();
+			for (int i = 0; i < floorCount; i++) {
+				plan.add(new Pair<>(FloorTypesAuroraPalace.QUAD_PILLAR_STAIRS, 0));
 			}
-			Set<FloorParts> finalTopBlockedParts = topBlockedParts;
-			Set<FloorParts> finalBottomBlockedParts = bottomBlockedParts;
-
-			Map<FloorTypesAuroraPalace, List<Integer>> possibleFloors = Arrays.stream(FloorTypesAuroraPalace.values())
-				.collect(Collectors.toMap(
-					floorType -> floorType,
-					floorType -> getAllowedRotations(floorType, finalTopBlockedParts, finalBottomBlockedParts))
-				);
-
-			possibleFloors.entrySet().removeIf(entry -> entry.getValue().isEmpty());
-			possibleFloors.remove(FloorTypesAuroraPalace.TOP);
-			if (possibleFloors.isEmpty()) {
-				plan.clear();
-				topBlockedParts = topBlockedPartsInit;
-				bottomBlockedParts = bottomBlockedPartsInit;
-				tries++;
-				continue;
-			}
-
-			FloorTypesAuroraPalace chosenType = WorldUtil.getRandomElementWithWeights(
-				possibleFloors.keySet().stream()
-					.map(floorType -> new Pair<>(floorType, floorType.getWeight()))
-					.collect(Collectors.toList()),
-				decoRNG);
-			int chosenRotation = Util.getRandom(possibleFloors.get(chosenType), decoRNG);
-			plan.add(new Pair<>(chosenType, chosenRotation));
-
-			topBlockedParts = chosenType.getFloorWith3x3Map().getBlockedFloorParts()
-				.stream()
-				.map(part -> part.rotateClockwise(chosenRotation))
-				.collect(Collectors.toSet());
-			doorBlockedParts = getPartsBlockedByDoors(
-				(floorCount - plan.size()) * 10,
-				(floorCount - plan.size() + 1) * 10
-			);
-			topBlockedParts.addAll(doorBlockedParts);
-			bottomBlockedParts = getPartsBlockedByDoors(
-				(floorCount - plan.size() - 1) * 10,  // 10 is always the height of the floor
-				(floorCount - plan.size()) * 10
-			);
 		}
 
 		return plan;
 	}
 
-	private List<Integer> getAllowedRotations(FloorTypesAuroraPalace floorType, Set<FloorParts> topBlockedParts, Set<FloorParts> bottomBlockedParts) {
-		return IntStream.range(0, 4)
-			.filter(rotation -> isRotationAllowed(floorType, rotation, topBlockedParts, bottomBlockedParts))
-			.boxed()
-			.collect(Collectors.toList());
+	private boolean fillFloorPlan(
+		List<Pair<FloorTypesAuroraPalace, Integer>> plan,
+		int floorCount,
+		Set<FloorParts> upperFloorBlockedParts,
+		List<Set<FloorParts>> doorsByFloor,
+		RandomSource decoRNG
+	) {
+		if (plan.size() >= floorCount)
+			return true;
+
+		int currentFloor = floorCount - 1 - plan.size();
+		Set<FloorParts> upperDoorParts = doorsByFloor.get(currentFloor + 1);
+		Set<FloorParts> lowerDoorParts = doorsByFloor.get(currentFloor);
+
+		Map<FloorTypesAuroraPalace, List<Integer>> possibleFloors = new EnumMap<>(FloorTypesAuroraPalace.class);
+		for (FloorTypesAuroraPalace floorType : FloorTypesAuroraPalace.values()) {
+			if (floorType == FloorTypesAuroraPalace.TOP)
+				continue;
+
+			List<Integer> rotations = getAllowedRotations(floorType, upperFloorBlockedParts, upperDoorParts, lowerDoorParts);
+			if (!rotations.isEmpty())
+				possibleFloors.put(floorType, rotations);
+		}
+
+		while (!possibleFloors.isEmpty()) {
+			List<Pair<FloorTypesAuroraPalace, Float>> weightedTypes = new ArrayList<>(possibleFloors.size());
+			for (FloorTypesAuroraPalace floorType : possibleFloors.keySet()) {
+				weightedTypes.add(new Pair<>(floorType, floorType.getWeight()));
+			}
+
+			FloorTypesAuroraPalace chosenType = WorldUtil.getRandomElementWithWeights(weightedTypes, decoRNG);
+			List<Integer> rotations = possibleFloors.get(chosenType);
+
+			while (!rotations.isEmpty()) {
+				int chosenRotation = rotations.remove(decoRNG.nextInt(rotations.size()));
+				plan.add(new Pair<>(chosenType, chosenRotation));
+
+				Set<FloorParts> nextUpperFloorBlockedParts = rotateFloorParts(chosenType.getFloorWith3x3Map().getBlockedFloorParts(), chosenRotation);
+				if (fillFloorPlan(plan, floorCount, nextUpperFloorBlockedParts, doorsByFloor, decoRNG))
+					return true;
+
+				plan.removeLast();
+			}
+
+			possibleFloors.remove(chosenType);
+		}
+
+		return false;
 	}
 
-	private boolean isRotationAllowed(FloorTypesAuroraPalace floorType, int rotation, Set<FloorParts> topBlockedParts, Set<FloorParts> bottomBlockedParts) {
-		Set<FloorParts> requiredParts = floorType.getFloorWith3x3Map().getRequiredFloorParts()
-			.stream()
-			.map(part -> part.rotateClockwise(rotation))
-			.collect(Collectors.toSet());
-		Set<FloorParts> rotatedBlockedParts = floorType.getFloorWith3x3Map().getBlockedFloorParts()
-			.stream()
-			.map(part -> part.rotateClockwise(rotation))
-			.collect(Collectors.toSet());
-		return Collections.disjoint(requiredParts, topBlockedParts) && Collections.disjoint(rotatedBlockedParts, new HashSet<>(bottomBlockedParts));
+	private List<Integer> getAllowedRotations(
+		FloorTypesAuroraPalace floorType,
+		Set<FloorParts> upperFloorBlockedParts,
+		Set<FloorParts> upperDoorParts,
+		Set<FloorParts> lowerDoorParts
+	) {
+		List<Integer> allowed = new ArrayList<>(4);
+		for (int rotation = 0; rotation < 4; rotation++) {
+			if (isRotationAllowed(floorType, rotation, upperFloorBlockedParts, upperDoorParts, lowerDoorParts))
+				allowed.add(rotation);
+		}
+		return allowed;
+	}
+
+	private boolean isRotationAllowed(
+		FloorTypesAuroraPalace floorType,
+		int rotation,
+		Set<FloorParts> upperFloorBlockedParts,
+		Set<FloorParts> upperDoorParts,
+		Set<FloorParts> lowerDoorParts
+	) {
+		FloorWith3x3Map floorMap = floorType.getFloorWith3x3Map();
+		return Collections.disjoint(rotateFloorParts(floorMap.getRequiredFloorParts(), rotation), upperFloorBlockedParts)
+			&& Collections.disjoint(rotateFloorParts(floorMap.getUpperDoorBlockedParts(), rotation), upperDoorParts)
+			&& Collections.disjoint(rotateFloorParts(floorMap.getLowerDoorBlockedParts(), rotation), lowerDoorParts);
+	}
+
+	private static Set<FloorParts> rotateFloorParts(List<FloorParts> parts, int rotation) {
+		Set<FloorParts> rotated = EnumSet.noneOf(FloorParts.class);
+		for (FloorParts part : parts) {
+			rotated.add(part.rotateClockwise(rotation));
+		}
+		return rotated;
 	}
 
 	private Direction getChestDirection(Rotation rotation) {
@@ -467,12 +478,13 @@ public class IceTowerWingComponent extends TowerWingComponent {
 			new int[]{7, 7, 10, 10}
 		);
 
-		return parts.stream()
-			.filter(part -> !isNoDoorAreaRotated(
-				coordinates.get(parts.indexOf(part))[0], bottom, coordinates.get(parts.indexOf(part))[1],
-				coordinates.get(parts.indexOf(part))[2], top, coordinates.get(parts.indexOf(part))[3], Rotation.NONE)
-			)
-			.collect(Collectors.toSet());
+		Set<FloorParts> blocked = EnumSet.noneOf(FloorParts.class);
+		for (int i = 0; i < parts.size(); i++) {
+			int[] coord = coordinates.get(i);
+			if (!isNoDoorAreaRotated(coord[0], bottom, coord[1], coord[2], top, coord[3], Rotation.NONE))
+				blocked.add(parts.get(i));
+		}
+		return blocked;
 	}
 
 	protected void decorateTopFloor(WorldGenLevel world, RandomSource rand, int floor, int bottom, int top, Rotation ladderUpDir, Rotation ladderDownDir, BoundingBox sbb) {

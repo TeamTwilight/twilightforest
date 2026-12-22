@@ -23,5 +23,10 @@ public class FloorPillarPlatforms extends FloorWith3x3Map {
 			FloorParts.PILLARS
 		);
 	}
+
+	@Override
+	public List<FloorParts> getLowerDoorBlockedParts() {
+		return List.of();
+	}
 }
 
