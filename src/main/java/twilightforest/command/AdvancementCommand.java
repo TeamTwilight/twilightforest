@@ -3,28 +3,23 @@ package twilightforest.command;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import net.minecraft.advancements.*;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.toasts.AdvancementToast;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import net.minecraft.advancements.AdvancementType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.fml.loading.FMLEnvironment;
-
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import net.neoforged.neoforge.network.PacketDistributor;
+import twilightforest.network.ShowDebugAdvancementToastPacket;
 
 @tamaized.beanification.Component
 public class AdvancementCommand {
-	private static final Identifier MOCK_ADVANCEMENT_ID = Identifier.fromNamespaceAndPath("twilightforest", "mock_advancement");
+	private final SimpleCommandExceptionType ERROR_NOT_RUN_BY_PLAYER = new SimpleCommandExceptionType(Component.translatable("commands.tffeature.not_player"));
 	private static final Component DEFAULT_TITLE = Component.translatable("commands.tffeature.advancement.title");
 	private static final Component DEFAULT_DESCRIPTION = Component.translatable("commands.tffeature.advancement.description");
 	private static final ItemStackTemplate DEFAULT_ICON = new ItemStackTemplate(Items.BARRIER);
@@ -49,25 +44,15 @@ public class AdvancementCommand {
 			);
 	}
 
-	private int execute(CommandContext<CommandSourceStack> ctx, Component title, Component description, ItemStackTemplate icon, AdvancementType type) {
-		if (FMLEnvironment.getDist() == Dist.CLIENT)
-			ClientToastHelper.showToast(ctx, title, description, icon, type);
-		return Command.SINGLE_SUCCESS;
-	}
-
-	@OnlyIn(Dist.CLIENT)
-	private static final class ClientToastHelper {
-		private static void showToast(CommandContext<CommandSourceStack> ctx, Component title, Component description, ItemStackTemplate icon, AdvancementType type) {
-			Minecraft minecraft = Minecraft.getInstance();
-			if (minecraft.level == null) {
-				ctx.getSource().sendFailure(Component.literal("Client level is not available."));
-				return;  // should never happen
-			}
-			DisplayInfo display = new DisplayInfo(icon, title, description, Optional.empty(), type, true, false, false);
-			Advancement mockAdvancement = new Advancement(Optional.empty(), Optional.of(display), AdvancementRewards.EMPTY, Map.of(), new AdvancementRequirements(List.of()), false);
-			AdvancementHolder holder = new AdvancementHolder(MOCK_ADVANCEMENT_ID, mockAdvancement);
-			minecraft.gui.toastManager().addToast(new AdvancementToast(holder));
-			ctx.getSource().sendSuccess(() -> Component.literal("Displayed mock advancement toast: ").append(title), false);
+	private int execute(CommandContext<CommandSourceStack> ctx, Component title, Component description, ItemStackTemplate icon, AdvancementType type) throws CommandSyntaxException {
+		CommandSourceStack source = ctx.getSource();
+		if (!(source.getEntity() instanceof ServerPlayer serverPlayer)) {
+			source.sendFailure(Component.translatable("commands.tffeature.not_player"));
+			throw ERROR_NOT_RUN_BY_PLAYER.create();
 		}
+
+		PacketDistributor.sendToPlayer(serverPlayer, new ShowDebugAdvancementToastPacket(title, description, icon, type));
+		source.sendSuccess(() -> Component.translatable("commands.tffeature.advancement.success", title), false);
+		return Command.SINGLE_SUCCESS;
 	}
 }

@@ -231,6 +231,7 @@ public class RegistrationEvents {
 		registrar.playToClient(SyncQuestsPacket.TYPE, SyncQuestsPacket.STREAM_CODEC, SyncQuestsPacket::handle);
 		registrar.playToClient(TravellersWingsStatePacket.TYPE, TravellersWingsStatePacket.STREAM_CODEC, TravellersWingsStatePacket::handle);
 		registrar.playToClient(CreatePortalItemEmitterPacket.TYPE, CreatePortalItemEmitterPacket.STREAM_CODEC, CreatePortalItemEmitterPacket::handle);
+		registrar.playToClient(ShowDebugAdvancementToastPacket.TYPE, ShowDebugAdvancementToastPacket.STREAM_CODEC, ShowDebugAdvancementToastPacket::handle);
 	}
 
 	public void init(FMLCommonSetupEvent evt) {

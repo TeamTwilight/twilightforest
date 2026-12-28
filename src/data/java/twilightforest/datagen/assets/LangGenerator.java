@@ -110,6 +110,7 @@ public class LangGenerator extends TFLangProvider {
 
 		this.addCommand("advancement.title", "Default Title");
 		this.addCommand("advancement.description", "Default Description");
+		this.addCommand("advancement.success", "Displayed mock advancement toast: %s");
 
 		this.addGameRule(TFGameRules.ENFORCED_PROGRESSION_RULE, "Twilight Forest: Enforced Progression");
 		this.addGameRuleDescription(TFGameRules.ENFORCED_PROGRESSION_RULE, "Some Twilight Forest biomes are locked until you defeat certain bosses in the dimension. Check your advancements for the progression order.");
