@@ -4,10 +4,10 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import twilightforest.config.ConfigComments;
 import twilightforest.datagen.helpers.TFLangProvider;
+import twilightforest.init.*;
 import twilightforest.init.custom.MagicPaintingVariants;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.tags.TFItemTags;
-import twilightforest.init.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -107,6 +107,9 @@ public class LangGenerator extends TFLangProvider {
 		this.addCommand("ability_modifier", "Abilities cannot be added or removed from Traveller's Gear");
 		this.addCommand("added_modifier", "Added %s to %s!");
 		this.addCommand("removed_modifier", "Removed %s from %s!");
+
+		this.addCommand("advancement.title", "Default Title");
+		this.addCommand("advancement.description", "Default Description");
 
 		this.addGameRule(TFGameRules.ENFORCED_PROGRESSION_RULE, "Twilight Forest: Enforced Progression");
 		this.addGameRuleDescription(TFGameRules.ENFORCED_PROGRESSION_RULE, "Some Twilight Forest biomes are locked until you defeat certain bosses in the dimension. Check your advancements for the progression order.");

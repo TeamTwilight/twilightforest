@@ -733,6 +733,8 @@
   "block.twilightforest.zombie_skull_candle": "Zombie Skull Candle",
   "commands.tffeature.ability_modifier": "Abilities cannot be added or removed from Traveller's Gear",
   "commands.tffeature.added_modifier": "Added %s to %s!",
+  "commands.tffeature.advancement.description": "Default Description",
+  "commands.tffeature.advancement.title": "Default Title",
   "commands.tffeature.biomepng.counts_header": "Approximate biome-block counts within a %sx%s region",
   "commands.tffeature.biomepng.progress": "%s%% Done mapping",
   "commands.tffeature.biomepng.save_failed": "Could not save image! Please report this!",

@@ -1,6 +1,7 @@
 package twilightforest.command;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -8,7 +9,10 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.item.ItemArgument;
+import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStackTemplate;
 import tamaized.beanification.Autowired;
 
 @tamaized.beanification.Component
@@ -59,6 +63,27 @@ public class TFCommand {
 	@Autowired
 	private TFTeleportCommand tfTeleportCommand;
 
+	@Autowired
+	private AdvancementCommand advancementCommand;
+
+	public static Component parseTextArg(CommandContext<CommandSourceStack> ctx, String name, Component fallback) {
+		try {
+			String value = StringArgumentType.getString(ctx, name);
+			return value.isBlank() ? fallback : Component.literal(value);
+		} catch (IllegalArgumentException ignored) {
+			return fallback;
+		}
+	}
+
+	public static ItemStackTemplate parseIconArg(CommandContext<CommandSourceStack> ctx, String name, ItemStackTemplate fallback) {
+		try {
+			ItemInput input = ItemArgument.getItem(ctx, name);
+			return new ItemStackTemplate(input.item(), input.components());
+		} catch (IllegalArgumentException ignored) {
+			return fallback;
+		}
+	}
+
 	public void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> structureBranch = Commands.literal("structure_util")
 			.then(displayPiecesCommand.register())
@@ -69,6 +94,7 @@ public class TFCommand {
 
 		LiteralArgumentBuilder<CommandSourceStack> builder = Commands.literal("twilightforest")
 			.executes(this::run)
+			.then(advancementCommand.register())
 			.then(tfTeleportCommand.register())
 			.then(centerCommand.register())
 			.then(mapLocatorCommand.register())
