@@ -13,6 +13,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilde
 import org.jspecify.annotations.Nullable;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFStructurePieceTypes;
+import twilightforest.util.RotationUtil;
 
 public class IceTowerBossWingComponent extends IceTowerWingComponent {
 
@@ -31,6 +32,25 @@ public class IceTowerBossWingComponent extends IceTowerWingComponent {
 	@Override
 	protected boolean shouldHaveBase(StructurePiecesBuilder list, RandomSource rand) {
 		return false;
+	}
+
+	@Override
+	protected void makeFloorsForTower(WorldGenLevel world, RandomSource decoRNG, BoundingBox sbb) {
+		int floorHeight = 10;
+		int floors = height / floorHeight;
+		int topFloor = floors - 1;
+
+		Rotation ladderDir = Rotation.COUNTERCLOCKWISE_90;
+		Rotation downLadderDir = ladderDir.getRotated(Rotation.CLOCKWISE_90);
+
+		decorateTopFloor(world, decoRNG, topFloor, topFloor * floorHeight, (topFloor * floorHeight) + floorHeight, ladderDir, downLadderDir, sbb);
+
+		for (int i = floors - 2; i >= 0; i--) {
+			placeFloor(world, decoRNG, sbb, floorHeight, i);
+			ladderDir = RotationUtil.ROTATIONS[decoRNG.nextInt(RotationUtil.ROTATIONS.length)];
+			downLadderDir = ladderDir.getRotated(Rotation.CLOCKWISE_90);
+			decorateFloor(world, decoRNG, i, i * floorHeight, (i + 1) * floorHeight, ladderDir, downLadderDir, sbb);
+		}
 	}
 
 	/**

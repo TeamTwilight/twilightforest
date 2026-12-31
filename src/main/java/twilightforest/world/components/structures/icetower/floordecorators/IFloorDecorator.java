@@ -11,4 +11,12 @@ public interface IFloorDecorator {
 	default List<FloorParts> getRequiredFloorParts() {
 		return new ArrayList<FloorParts>();
 	}
+
+	default List<FloorParts> getUpperDoorBlockedParts() {
+		return getRequiredFloorParts();
+	}
+
+	default List<FloorParts> getLowerDoorBlockedParts() {
+		return getBlockedFloorParts();
+	}
 }
