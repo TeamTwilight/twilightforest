@@ -10,8 +10,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import twilightforest.TwilightForestMod;
 
@@ -32,17 +30,9 @@ public record ShowDebugAdvancementToastPacket(Component title, Component descrip
 	private static final Identifier MOCK_ADVANCEMENT_ID = TwilightForestMod.prefix("mock_advancement");
 
 	public static void handle(ShowDebugAdvancementToastPacket message, IPayloadContext ctx) {
-		ctx.enqueueWork(() -> ClientHandler.showToast(message));
-	}
-
-	@Override
-	public Type<? extends CustomPacketPayload> type() {
-		return TYPE;
-	}
-
-	@OnlyIn(Dist.CLIENT)
-	private static final class ClientHandler {
-		private static void showToast(ShowDebugAdvancementToastPacket message) {
+		if (ctx.flow().isServerbound())
+			return;
+		ctx.enqueueWork(() -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			if (minecraft.level == null) {
 				return;
@@ -51,6 +41,11 @@ public record ShowDebugAdvancementToastPacket(Component title, Component descrip
 			Advancement mockAdvancement = new Advancement(Optional.empty(), Optional.of(display), AdvancementRewards.EMPTY, Map.of(), new AdvancementRequirements(List.of()), false);
 			AdvancementHolder holder = new AdvancementHolder(MOCK_ADVANCEMENT_ID, mockAdvancement);
 			minecraft.gui.toastManager().addToast(new AdvancementToast(holder));
-		}
+		});
+	}
+
+	@Override
+	public Type<? extends CustomPacketPayload> type() {
+		return TYPE;
 	}
 }
