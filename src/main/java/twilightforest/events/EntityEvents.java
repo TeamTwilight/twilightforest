@@ -413,7 +413,7 @@ public class EntityEvents {
 
 				final int index = getSpawnListIndexAt(start, pos);
 				if (index < 0)
-					return;
+					continue;
 
 				landmark.getSpawnableMonsterList(index)
 					.unwrap()
