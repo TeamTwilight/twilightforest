@@ -29,18 +29,22 @@ public record ShowDebugAdvancementToastPacket(Component title, Component descrip
 	);
 	private static final Identifier MOCK_ADVANCEMENT_ID = TwilightForestMod.prefix("mock_advancement");
 
+	@SuppressWarnings("Convert2Lambda")
 	public static void handle(ShowDebugAdvancementToastPacket message, IPayloadContext ctx) {
 		if (ctx.flow().isServerbound())
 			return;
-		ctx.enqueueWork(() -> {
-			Minecraft minecraft = Minecraft.getInstance();
-			if (minecraft.level == null) {
-				return;
+		ctx.enqueueWork(new Runnable() {
+			@Override
+			public void run() {
+				Minecraft minecraft = Minecraft.getInstance();
+				if (minecraft.level == null) {
+					return;
+				}
+				DisplayInfo display = new DisplayInfo(message.icon(), message.title(), message.description(), Optional.empty(), message.advancementType(), true, false, false);
+				Advancement mockAdvancement = new Advancement(Optional.empty(), Optional.of(display), AdvancementRewards.EMPTY, Map.of(), new AdvancementRequirements(List.of()), false);
+				AdvancementHolder holder = new AdvancementHolder(MOCK_ADVANCEMENT_ID, mockAdvancement);
+				minecraft.gui.toastManager().addToast(new AdvancementToast(holder));
 			}
-			DisplayInfo display = new DisplayInfo(message.icon(), message.title(), message.description(), Optional.empty(), message.advancementType(), true, false, false);
-			Advancement mockAdvancement = new Advancement(Optional.empty(), Optional.of(display), AdvancementRewards.EMPTY, Map.of(), new AdvancementRequirements(List.of()), false);
-			AdvancementHolder holder = new AdvancementHolder(MOCK_ADVANCEMENT_ID, mockAdvancement);
-			minecraft.gui.toastManager().addToast(new AdvancementToast(holder));
 		});
 	}
 
